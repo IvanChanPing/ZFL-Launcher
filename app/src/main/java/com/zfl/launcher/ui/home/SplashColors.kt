@@ -2,7 +2,7 @@ package com.zfl.launcher.ui.home
 
 import android.content.Context
 import android.graphics.drawable.ColorDrawable
-import androidx.annotation.StyleableRes
+import android.util.TypedValue
 import androidx.compose.ui.graphics.Color
 import com.zfl.launcher.data.AppInfo
 import kotlinx.coroutines.Dispatchers
@@ -23,10 +23,6 @@ import java.util.concurrent.ConcurrentHashMap
  * Verification: needs a device; host tests cannot resolve another app's theme.
  */
 internal object SplashColors {
-    // Ascending attribute ids, as obtainStyledAttributes requires; the indices below match it.
-    @StyleableRes private val ATTRS = intArrayOf(android.R.attr.windowBackground, android.R.attr.windowSplashScreenBackground)
-    @StyleableRes private const val WINDOW_BACKGROUND = 0
-    @StyleableRes private const val SPLASH_BACKGROUND = 1
     private const val NONE = 0
     private val cache = ConcurrentHashMap<String, Int>()
 
@@ -40,14 +36,25 @@ internal object SplashColors {
         val activity = app.info.activityInfo
         val target = context.createPackageContext(activity.packageName, 0)
         target.setTheme(activity.themeResource)
-        val values = target.obtainStyledAttributes(ATTRS)
-        try {
-            val splash = values.getColor(SPLASH_BACKGROUND, NONE)
+        // One attribute at a time through the theme (no TypedArray indices).
+        val value = TypedValue()
+        val theme = target.theme
+        if (theme.resolveAttribute(android.R.attr.windowSplashScreenBackground, value, true)) {
+            val splash = when {
+                value.isColorType -> value.data
+                value.resourceId != 0 -> target.getColor(value.resourceId)
+                else -> NONE
+            }
             if (opaque(splash)) return@runCatching splash
-            val window = values.getDrawable(WINDOW_BACKGROUND)
-            if (window is ColorDrawable && window.alpha == 255 && opaque(window.color)) window.color else NONE
-        } finally {
-            values.recycle()
+        }
+        if (!theme.resolveAttribute(android.R.attr.windowBackground, value, true)) return@runCatching NONE
+        when {
+            value.isColorType -> if (opaque(value.data)) value.data else NONE
+            value.resourceId != 0 -> {
+                val window = target.getDrawable(value.resourceId)
+                if (window is ColorDrawable && window.alpha == 255 && opaque(window.color)) window.color else NONE
+            }
+            else -> NONE
         }
     }.getOrDefault(NONE)
 
