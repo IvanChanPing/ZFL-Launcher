@@ -31,3 +31,5 @@
 - Resolves each app's splash/window background colour via Theme.resolveAttribute per attribute, dropping the TypedArray index constants.
 
 - App card keeps the icon at its own shape with one uniform scale, centred on the card, instead of stretching it across the whole card; preview CI signs with a fixed debug keystore so each preview installs over the last one.
+
+- CI restores a fixed debug keystore from a repo secret so every preview APK has the same signature and installs over the previous one.
