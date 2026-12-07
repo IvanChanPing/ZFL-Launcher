@@ -133,22 +133,24 @@ class AppLaunchSequenceTest {
                 last = r
             }
         }
-        // Every card lands when the first (centre) ring lands: 350 ms, the same for every page size.
-        assertEquals(350, LaunchMotion.CARD_CLOSE_MS)
-        for (maxRing in 0..6) {
-            assertEquals(1f, LaunchMotion.cardReturnRemaining(maxRing, 0f), 0f)
-            assertEquals(0f, LaunchMotion.cardReturnRemaining(maxRing, 350f), 0f)
+        // A grid icon's card lands with its own ring: never later than the grid, earlier for inner rings.
+        for (maxRing in 0..6) for (ring in 0..maxRing) {
+            // The outer ring keeps the grid card (sparse scenes have a 650 ms floor); inner rings end with their ring.
+            val end = if (ring >= maxRing) LaunchMotion.sceneDuration(maxRing)
+                else minOf(LaunchMotion.sceneDuration(maxRing), LaunchMotion.delay(ring) + LaunchMotion.duration(ring))
+            assertEquals(1f, LaunchMotion.cardReturnRemaining(ring, maxRing, 0f), 0f)
+            assertEquals(0f, LaunchMotion.cardReturnRemaining(ring, maxRing, end.toFloat()), 0f)
+            assertTrue(end <= LaunchMotion.sceneDuration(maxRing))
             var last = 1f
-            for (t in 0..350 step 5) {
-                val r = LaunchMotion.cardReturnRemaining(maxRing, t.toFloat())
+            for (t in 0..end step 5) {
+                val r = LaunchMotion.cardReturnRemaining(ring, maxRing, t.toFloat())
                 assertTrue(r <= last + 1e-6f)
                 last = r
             }
-            // Same curve as the centre ring's icons.
-            assertEquals(LaunchMotion.remaining(0, 120f), LaunchMotion.cardReturnRemaining(maxRing, 120f), 1e-5f)
         }
-        // Live-tuned values: a shorter close ends sooner; a longer one never outlasts the grid.
-        assertEquals(0f, LaunchMotion.cardReturnRemaining(3, 200f, closeMs = 200), 0f)
-        assertEquals(0f, LaunchMotion.cardReturnRemaining(3, LaunchMotion.sceneDuration(3).toFloat(), closeMs = 3000), 0f)
+        assertEquals(350f, LaunchMotion.delay(0).toFloat() + LaunchMotion.duration(0), 0f)
+        assertEquals(0f, LaunchMotion.cardReturnRemaining(0, 3, 350f), 0f)
+        // Dock (no ring) keeps the outer-ring card.
+        assertEquals(LaunchMotion.synchronizedReturnRemaining(3, 200f), LaunchMotion.cardReturnRemaining(null, 3, 200f), 0f)
     }
 }

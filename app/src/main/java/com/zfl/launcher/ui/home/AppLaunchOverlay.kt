@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import com.zfl.launcher.settings.LocalSettingsState
 import com.zfl.launcher.ui.shape.iconOutline
 import kotlinx.coroutines.coroutineScope
@@ -37,7 +38,8 @@ import kotlin.math.roundToInt
  *     paused/stopped (removing it at dispatch flashed Home before the app drew).
  *  3. Return: the card stays full until Home is resumed, focused and laid out (35 ms minimum,
  *     48 ms stable), then shrinks into the icon while siblings fly back in by ring, on ONE
- *     clock: the card lands with the first (centre) ring of icons, whichever icon was tapped.
+ *     clock: the card follows its own icon's ring curve and lands with that ring (dock icons:
+ *     the outer ring's curve, landing on the grid's final frame).
  * Contract: generation-checked; a new tap, pause before dispatch, rotation or disposal never
  * dispatches an old tap. If Home is not paused within 3 s of dispatch the card is released.
  * Verification: host sequence/readiness tests; Android build + on-device look still required.
@@ -98,8 +100,9 @@ internal fun AppLaunchOverlay() {
                     target = landing
                     press.snapTo(1f)
                     host.markReturnPlayed()
+                    val ring = request.source.ring
                     host.runGrid(outward = false) { elapsed, maxRing ->
-                        returnRemaining = LaunchMotion.cardReturnRemaining(maxRing, elapsed, LiveTuning.cardCloseMs, LiveTuning.cardClosePower)
+                        returnRemaining = LaunchMotion.cardReturnRemaining(ring, maxRing, elapsed)
                     }
                 }
                 host.finish(stage.generation)
@@ -131,7 +134,9 @@ internal fun AppLaunchOverlay() {
         val outline = iconOutline(width, height, pending.source.corner * remaining)
         // The icon keeps its own shape: one uniform scale (the smaller axis, like FIT_CENTER),
         // centred on the card, so it never stretches into a full-screen block of artwork.
-        val uniform = minOf(scaleX, scaleY)
+        // It grows no larger than the app's own splash icon (SPLASH_ICON_DP), so the full card
+        // hands over to the splash with the icon at the same size instead of snapping smaller.
+        val uniform = minOf(scaleX, scaleY, SPLASH_ICON_DP.dp.toPx() / icon.width)
         val artW = icon.width * uniform
         val artH = icon.height * uniform
         val artOutline = iconOutline(artW, artH, pending.source.corner)
@@ -150,3 +155,6 @@ internal fun AppLaunchOverlay() {
         }
     }
 }
+
+/** Size of the icon on the platform splash screen (icon with background: 240 x 240 dp). */
+private const val SPLASH_ICON_DP = 240f
