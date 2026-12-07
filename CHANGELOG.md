@@ -17,3 +17,5 @@
 - 2026-12-07 17:15 — App card return now shares the sibling-icon clock (card lands on the grid's final frame, no separate 300 ms animator); card colour moved to Tokens.AppCardColor; comments no longer cite outside sources. Addresses the upstream closing review (Compose-only, no bitmaps/AndroidView, no hardcoded colour, no draw blocking, settle check, resume zoom kept as fallback). Host tests extended; Android build/device test pending.
 
 - App card return now runs on the same clock as the sibling icons and lands on the grid's final frame; the card colour comes from Tokens.AppCardColor.
+
+- Updates AppLaunchSequenceTest so the scene-2 remaining-time check expects completion at 1115ms (45 + 1070).

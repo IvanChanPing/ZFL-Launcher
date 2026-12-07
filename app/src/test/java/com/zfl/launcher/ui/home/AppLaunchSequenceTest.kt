@@ -118,7 +118,7 @@ class AppLaunchSequenceTest {
         assertEquals(1015, LaunchMotion.sceneDuration(4)) // 45 + 1470 - 500
         assertEquals(650, LaunchMotion.sceneDuration(0))
         assertEquals(1f, LaunchMotion.remaining(2, 0f), 0f)
-        assertEquals(0f, LaunchMotion.remaining(2, 1100f), 0f)
+        assertEquals(0f, LaunchMotion.remaining(2, 1115f), 0f) // 45 + 1070
         assertEquals(1f, LaunchMotion.stripRemaining(299f, 1015), 0f)
         assertEquals(0.5f, LaunchMotion.AccelerateDecelerate.transform(0.5f), 1e-6f)
         // The card starts full, lands exactly when the grid ends, and never moves backwards.
