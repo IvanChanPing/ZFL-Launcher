@@ -81,14 +81,10 @@ object Tokens {
     val MenuBackground = Color(0xF21C1C1E)
     /** App card fallback when an app's splash colour is unknown (AppLaunchOverlay, SplashColors). */
     val AppCardColor = Color(0xFFFFFFFF)
-    /** App card: growth fraction where the card colour starts moving from the icon to the splash. */
-    const val AppCardFadeStart = 0f
-    /** App card: growth fraction where the card colour is fully the splash colour (close: reverse). */
-    const val AppCardFadeEnd = 1f
-    /** App card: corners ease from the icon's rounding to square as (1 - growth) ^ this. */
-    const val AppCardCornerPower = 2f
-    /** Largest icon on the app card: the platform splash icon size (icon with background). */
-    val AppCardIconMax = 240.dp
+    /** App card: growth fraction where the growing icon starts changing into the splash colour. */
+    const val AppCardFadeStart = 0.5f
+    /** App card: growth fraction where the card is fully the splash colour (close: the reverse). */
+    const val AppCardFadeEnd = 0.85f
     val MenuStroke = Color.White.copy(alpha = 0.16f)
     val MenuWidth = 230.dp
     val MenuItemHeight = 40.dp
