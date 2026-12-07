@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-07 23:40 — Faster close: the app card now shrinks on its own icon's ring curve and lands together with the icons around it, instead of following the outermost ring and waiting for the whole grid (a centre icon's card now lands at 350 ms, ring 1 at 780 ms; previously 855 ms on a 3-ring page). The other icons' fly-in timing is unchanged; dock icons keep the old card timing. Host test added.
+
 - 2026-12-07 21:40 — TEMPORARY diagnostics: SplashColors logs each app's theme, splash and window background values plus the resolved card colour (tag ZFLSPLASH) and uploads them to the box (imelog/zfl-splash), to find why the app card stays white. To be removed once the cause is fixed.
 
 - 2026-12-07 18:30 — Fixed preview signer, take two: d8eee9c's APK was still signed with a different key (938a09d0...), because writing ~/.android/debug.keystore did not reach the debug build. CI now passes the keystore path as ZFL_DEBUG_KEYSTORE_FILE and the debug signingConfig reads it explicitly (expected signer 2e32612d...d834).

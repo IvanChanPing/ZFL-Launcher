@@ -133,5 +133,22 @@ class AppLaunchSequenceTest {
                 last = r
             }
         }
+        // A grid icon's card lands with its own ring: never later than the grid, earlier for inner rings.
+        for (maxRing in 0..6) for (ring in 0..maxRing) {
+            val end = minOf(LaunchMotion.sceneDuration(maxRing), LaunchMotion.delay(ring) + LaunchMotion.duration(ring))
+            assertEquals(1f, LaunchMotion.cardReturnRemaining(ring, maxRing, 0f), 0f)
+            assertEquals(0f, LaunchMotion.cardReturnRemaining(ring, maxRing, end.toFloat()), 0f)
+            assertTrue(end <= LaunchMotion.sceneDuration(maxRing))
+            var last = 1f
+            for (t in 0..end step 5) {
+                val r = LaunchMotion.cardReturnRemaining(ring, maxRing, t.toFloat())
+                assertTrue(r <= last + 1e-6f)
+                last = r
+            }
+        }
+        assertEquals(350f, LaunchMotion.delay(0).toFloat() + LaunchMotion.duration(0), 0f)
+        assertEquals(0f, LaunchMotion.cardReturnRemaining(0, 3, 350f), 0f)
+        // Dock (no ring) keeps the outer-ring card.
+        assertEquals(LaunchMotion.synchronizedReturnRemaining(3, 200f), LaunchMotion.cardReturnRemaining(null, 3, 200f), 0f)
     }
 }
