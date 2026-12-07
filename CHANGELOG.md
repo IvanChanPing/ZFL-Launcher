@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-07 18:30 — Fixed preview signer, take two: d8eee9c's APK was still signed with a different key (938a09d0...), because writing ~/.android/debug.keystore did not reach the debug build. CI now passes the keystore path as ZFL_DEBUG_KEYSTORE_FILE and the debug signingConfig reads it explicitly (expected signer 2e32612d...d834).
+
 - 2026-12-07 17:55 — App card keeps the icon at its own shape: one uniform scale, centred on the card, instead of stretching the artwork to the whole card (the open and return showed a full-screen stretched icon in the 13:43 and 13:47 recordings; the demo shows a square, centred icon). Preview CI now restores a fixed debug keystore from the ZFL_DEBUG_KEYSTORE_BASE64 secret (signer SHA-256 2E:32:61:2D...D8:34), so each preview installs over the last one. Device look pending.
 
 - 2026-12-07 14:52 — Original Compose launch/return overlay replaces rejected integration on a clean upstream base; generation and readiness regression tests pass. No Android build/UI/performance verification; no publication.
@@ -33,3 +35,5 @@
 - App card keeps the icon at its own shape with one uniform scale, centred on the card, instead of stretching it across the whole card; preview CI signs with a fixed debug keystore so each preview installs over the last one.
 
 - CI restores a fixed debug keystore from a repo secret so every preview APK has the same signature and installs over the previous one.
+
+- Preview CI passes the fixed debug keystore path as ZFL_DEBUG_KEYSTORE_FILE and the debug signingConfig uses it explicitly, so preview APKs carry the same signer (2e32612d...d834) and install over the previous one.

@@ -21,7 +21,18 @@ android {
     // CI signs releases with the project keystore passed through the environment; local
     // release builds without it fall back to the debug key.
     val releaseKeystore = providers.environmentVariable("ZFL_KEYSTORE_FILE").orNull
+    // Preview CI passes one fixed debug keystore so every preview APK has the same signer and
+    // installs over the last one; without it the platform's default debug key is used.
+    val debugKeystore = providers.environmentVariable("ZFL_DEBUG_KEYSTORE_FILE").orNull
     signingConfigs {
+        if (debugKeystore != null) {
+            getByName("debug") {
+                storeFile = file(debugKeystore)
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
         if (releaseKeystore != null) {
             create("release") {
                 storeFile = file(releaseKeystore)
