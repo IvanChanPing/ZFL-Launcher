@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,8 +20,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import android.content.res.Configuration
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import com.zfl.launcher.ui.theme.Tokens
 import com.zfl.launcher.data.AppEntry
 import com.zfl.launcher.data.AppInfo
 import com.zfl.launcher.data.HomeEntry
@@ -36,6 +42,8 @@ internal class AppLaunchSource(val bounds: WindowBounds) {
     var enabled: Boolean = false
     var corner: Float = 0f
     var artwork: () -> ImageBitmap? = { null }
+    /** The app's own splash background (see SplashColors); null until resolved or if unknown. */
+    var splash: Color? = null
 }
 
 internal data class AppLaunchRequest(
@@ -43,6 +51,8 @@ internal data class AppLaunchRequest(
     val bounds: Rect,
     val image: ImageBitmap,
     val launch: () -> Boolean,
+    /** Card fill: the app's splash background, else Tokens.AppCardColor. */
+    val color: Color,
 )
 
 /**
@@ -135,7 +145,7 @@ internal class AppLaunchTransitions {
         val image = source.artwork() ?: return false
         sequence.begin()
         returnPlayed = false
-        request = AppLaunchRequest(source, bounds, image, launch)
+        request = AppLaunchRequest(source, bounds, image, launch, source.splash ?: Tokens.AppCardColor)
         publish()
         return true
     }
@@ -199,6 +209,12 @@ internal fun RegisterAppLaunchSource(entry: HomeEntry, slot: IconSlot, bounds: W
         source.enabled = enabled && app != null
         source.corner = corner
         source.artwork = { app?.let { loader.cached(it, sizePx) } }
+    }
+    // Resolve off the main thread while the icon is on screen, so a tap never waits for it.
+    val context = LocalContext.current
+    val night = LocalConfiguration.current.uiMode and Configuration.UI_MODE_NIGHT_MASK
+    LaunchedEffect(source, app?.key, app?.iconVersion, night) {
+        source.splash = app?.let { SplashColors.resolve(context.applicationContext, it, night) }
     }
     DisposableEffect(host, source) {
         host.sources.add(source)

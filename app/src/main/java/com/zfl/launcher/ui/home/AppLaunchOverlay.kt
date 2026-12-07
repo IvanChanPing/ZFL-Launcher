@@ -21,7 +21,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.IntSize
 import com.zfl.launcher.settings.LocalSettingsState
 import com.zfl.launcher.ui.shape.iconOutline
-import com.zfl.launcher.ui.theme.Tokens
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -42,7 +41,8 @@ import kotlin.math.roundToInt
  * Contract: generation-checked; a new tap, pause before dispatch, rotation or disposal never
  * dispatches an old tap. If Home is not paused within 3 s of dispatch the card is released.
  * Verification: host sequence/readiness tests; Android build + on-device look still required.
- * Visual: whiteAppCard — rounded white card, icon stretched with it, corners flatten at the edges.
+ * Visual: appCard — rounded card in the app's own splash colour (white if unknown), icon stretched
+ * with it, corners flatten at the edges; the app's splash then appears on the same colour.
  */
 @Composable
 internal fun AppLaunchOverlay() {
@@ -131,7 +131,7 @@ internal fun AppLaunchOverlay() {
         val outline = iconOutline(width, height, pending.source.corner * remaining)
         translate(centerX - width / 2f, centerY - height / 2f) {
             clipPath(outline) {
-                drawRect(Tokens.AppCardColor, size = Size(width, height))
+                drawRect(pending.color, size = Size(width, height))
                 // The icon stretches with the card, as in the reference ImageView scale.
                 drawImage(
                     pending.image,

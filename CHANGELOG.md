@@ -19,3 +19,7 @@
 - App card return now runs on the same clock as the sibling icons and lands on the grid's final frame; the card colour comes from Tokens.AppCardColor.
 
 - Updates AppLaunchSequenceTest so the scene-2 remaining-time check expects completion at 1115ms (45 + 1070).
+
+- 2026-12-07 17:40 — App card now uses each app's own splash background colour (activity theme windowSplashScreenBackground, else a plain windowBackground; white token fallback), resolved off the main thread per visible icon and cached by component/user/app version/night mode, so the card blends straight into the app's splash. New SplashColors.kt. Device check pending.
+
+- App launch card now uses the app's own splash background colour (windowSplashScreenBackground, else a plain windowBackground, else white), resolved off the main thread and cached per component/user/version/night mode.
