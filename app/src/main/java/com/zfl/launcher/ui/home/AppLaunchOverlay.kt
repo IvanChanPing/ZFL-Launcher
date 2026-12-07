@@ -41,8 +41,8 @@ import kotlin.math.roundToInt
  * Contract: generation-checked; a new tap, pause before dispatch, rotation or disposal never
  * dispatches an old tap. If Home is not paused within 3 s of dispatch the card is released.
  * Verification: host sequence/readiness tests; Android build + on-device look still required.
- * Visual: appCard — rounded card in the app's own splash colour (white if unknown), icon stretched
- * with it, corners flatten at the edges; the app's splash then appears on the same colour.
+ * Visual: appCard — rounded card in the app's own splash colour (white if unknown), icon centred
+ * at its own shape, corners flatten at the edges; the app's splash then appears on the same colour.
  */
 @Composable
 internal fun AppLaunchOverlay() {
@@ -129,14 +129,23 @@ internal fun AppLaunchOverlay() {
         val py = if (fullY > 1f) (scaleY - 1f) / (fullY - 1f) else 1f
         val remaining = 1f - maxOf(px, py).coerceIn(0f, 1f)
         val outline = iconOutline(width, height, pending.source.corner * remaining)
+        // The icon keeps its own shape: one uniform scale (the smaller axis, like FIT_CENTER),
+        // centred on the card, so it never stretches into a full-screen block of artwork.
+        val uniform = minOf(scaleX, scaleY)
+        val artW = icon.width * uniform
+        val artH = icon.height * uniform
+        val artOutline = iconOutline(artW, artH, pending.source.corner)
         translate(centerX - width / 2f, centerY - height / 2f) {
             clipPath(outline) {
                 drawRect(pending.color, size = Size(width, height))
-                // The icon stretches with the card, as in the reference ImageView scale.
-                drawImage(
-                    pending.image,
-                    dstSize = IntSize(width.roundToInt().coerceAtLeast(1), height.roundToInt().coerceAtLeast(1)),
-                )
+                translate((width - artW) / 2f, (height - artH) / 2f) {
+                    clipPath(artOutline) {
+                        drawImage(
+                            pending.image,
+                            dstSize = IntSize(artW.roundToInt().coerceAtLeast(1), artH.roundToInt().coerceAtLeast(1)),
+                        )
+                    }
+                }
             }
         }
     }

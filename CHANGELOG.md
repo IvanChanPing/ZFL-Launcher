@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-07 17:55 — App card keeps the icon at its own shape: one uniform scale, centred on the card, instead of stretching the artwork to the whole card (the open and return showed a full-screen stretched icon in the 13:43 and 13:47 recordings; the demo shows a square, centred icon). Preview CI now restores a fixed debug keystore from the ZFL_DEBUG_KEYSTORE_BASE64 secret (signer SHA-256 2E:32:61:2D...D8:34), so each preview installs over the last one. Device look pending.
+
 - 2026-12-07 14:52 — Original Compose launch/return overlay replaces rejected integration on a clean upstream base; generation and readiness regression tests pass. No Android build/UI/performance verification; no publication.
 
 - 2026-12-07 15:03 — Configure fork CI preview package com.zfl.launcher.preview and named APK artifact; syntax checks passed; no hosted build yet.
@@ -27,3 +29,5 @@
 - Fixes the lint failure in SplashColors by reading the window and splash background colours through named @StyleableRes indices instead of plain numbers.
 
 - Resolves each app's splash/window background colour via Theme.resolveAttribute per attribute, dropping the TypedArray index constants.
+
+- App card keeps the icon at its own shape with one uniform scale, centred on the card, instead of stretching it across the whole card; preview CI signs with a fixed debug keystore so each preview installs over the last one.
