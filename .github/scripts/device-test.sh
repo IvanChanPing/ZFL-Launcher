@@ -33,20 +33,30 @@ for k, (x, y) in found.items():
 PY
 cat "$OUT/targets.txt"
 
-i=0
-while read -r name x y; do
-  i=$((i + 1)); [ "$i" -gt 4 ] && break
-  adb shell screenrecord --time-limit 9 "/sdcard/rec-$i.mp4" &
-  rec=$!
-  sleep 1
-  adb shell input tap "$x" "$y"
-  sleep 3.5
-  adb exec-out screencap -p > "$OUT/app-$i-$name-open.png"
-  adb shell input keyevent KEYCODE_HOME
-  wait "$rec"
-  adb pull "/sdcard/rec-$i.mp4" "$OUT/rec-$i-$name.mp4"
-  sleep 2
-done < "$OUT/targets.txt"
+# One pass per theme. adb reads stdin, so the target list goes in on fd 3 (a plain `while read`
+# loop stopped after the first app because adb swallowed the rest of the list).
+run_apps() {
+  mode=$1
+  i=0
+  while read -r name x y <&3; do
+    i=$((i + 1)); [ "$i" -gt 4 ] && break
+    adb shell screenrecord --time-limit 8 "/sdcard/rec-$mode-$i.mp4" </dev/null &
+    rec=$!
+    sleep 1
+    adb shell input tap "$x" "$y" </dev/null
+    sleep 3.5
+    adb exec-out screencap -p > "$OUT/app-$mode-$i-$name-open.png" </dev/null
+    adb shell input keyevent KEYCODE_HOME </dev/null
+    wait "$rec"
+    adb pull "/sdcard/rec-$mode-$i.mp4" "$OUT/rec-$mode-$i-$name.mp4" </dev/null
+    sleep 2
+  done 3< "$OUT/targets.txt"
+}
+run_apps light
+adb shell cmd uimode night yes </dev/null
+sleep 6; shot 03-home-dark
+run_apps dark
+adb shell cmd uimode night no </dev/null
 
 adb logcat -d -s ZFLSPLASH:I > "$OUT/zflsplash.log"
 adb logcat -d > "$OUT/logcat.txt"
