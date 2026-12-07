@@ -95,7 +95,6 @@ private fun TuneSlider(
 }
 
 private fun ms(v: Float): String = "${v.roundToInt()} ms"
-private fun percent(v: Float): String = "${(v * 100).roundToInt()}%"
 private fun decimal(v: Float): String = String.format(Locale.US, "%.2f", v)
 private fun times(v: Float): String = String.format(Locale.US, "%.2f×", v)
 private fun corner(v: Float): String = if (v < 0.5f) "Screen" else "${v.roundToInt()} dp"
