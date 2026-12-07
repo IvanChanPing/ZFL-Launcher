@@ -168,14 +168,15 @@ class AppLaunchSequenceTest {
         }
     }
 
-    @Test fun cardCornerStartsAsIconAndFlattensAsCardStretches() {
-        // Square card (the pressed icon): the icon's own corner.
-        assertEquals(0.22f, LaunchMotion.cardCornerRatio(100f, 100f, 0.22f), 1e-5f)
-        // Full portrait screen: square corners.
-        assertEquals(0f, LaunchMotion.cardCornerRatio(1080f, 2400f, 0.22f), 0f)
-        // The card corner never exceeds the enlarged icon's corner arc minus the cropped overhang.
-        val w = 100f; val h = 120f
-        val r = LaunchMotion.cardCornerRatio(w, h, 0.22f) * w
-        assertEquals(h * 0.22f - (h - w) / 2f, r, 1e-3f)
+    @Test fun cardCornerEasesFromIconRoundingToSquare() {
+        assertEquals(0.22f, LaunchMotion.cardCornerRatio(0f, 0.22f, 2f), 1e-6f)
+        assertEquals(0.055f, LaunchMotion.cardCornerRatio(0.5f, 0.22f, 2f), 1e-6f)
+        assertEquals(0f, LaunchMotion.cardCornerRatio(1f, 0.22f, 2f), 0f)
+        var last = 1f
+        for (i in 0..100) {
+            val r = LaunchMotion.cardCornerRatio(i / 100f, 0.22f, 2f)
+            assertTrue(r <= last)
+            last = r
+        }
     }
 }

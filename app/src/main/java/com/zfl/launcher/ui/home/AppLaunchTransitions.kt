@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import android.content.res.Configuration
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -57,8 +58,10 @@ internal data class AppLaunchRequest(
     val bounds: Rect,
     val image: ImageBitmap,
     val launch: () -> Boolean,
-    /** Card fill: the app's splash background, else Tokens.AppCardColor. */
+    /** Card fill at full screen: the app's splash background, else Tokens.AppCardColor. */
     val color: Color,
+    /** Card fill on the icon: the icon's own edge colour, else [color]. */
+    val iconColor: Color,
 )
 
 /**
@@ -151,7 +154,8 @@ internal class AppLaunchTransitions {
         val image = source.artwork() ?: return false
         sequence.begin()
         returnPlayed = false
-        request = AppLaunchRequest(source, bounds, image, launch, source.splash ?: Tokens.AppCardColor)
+        val splash = source.splash ?: Tokens.AppCardColor
+        request = AppLaunchRequest(source, bounds, image, launch, splash, iconEdgeColor(image) ?: splash)
         publish()
         return true
     }
@@ -266,3 +270,35 @@ internal fun LaunchGridCell(
         contentAlignment = Alignment.TopCenter,
     ) { CompositionLocalProvider(LocalLaunchRing provides ring) { content() } }
 }
+
+/**
+ * Average colour of the icon's opaque edge, sampled at 16 points on a ring just inside its
+ * rounded shape (the cached icon is masked, so its corners are transparent). Used as the app
+ * card's starting colour so the card first reads as the icon. Null when nothing opaque is found
+ * or the bitmap cannot be read; the caller then uses the splash colour.
+ */
+private fun iconEdgeColor(image: ImageBitmap): Color? = runCatching {
+    val bitmap = image.asAndroidBitmap()
+    val w = bitmap.width
+    val h = bitmap.height
+    var r = 0
+    var g = 0
+    var b = 0
+    var n = 0
+    for (i in 0 until EDGE_SAMPLES) {
+        val angle = i * 2.0 * Math.PI / EDGE_SAMPLES
+        val x = (w / 2.0 + Math.cos(angle) * w * EDGE_RADIUS).toInt().coerceIn(0, w - 1)
+        val y = (h / 2.0 + Math.sin(angle) * h * EDGE_RADIUS).toInt().coerceIn(0, h - 1)
+        val p = bitmap.getPixel(x, y)
+        if (android.graphics.Color.alpha(p) < 250) continue
+        r += android.graphics.Color.red(p)
+        g += android.graphics.Color.green(p)
+        b += android.graphics.Color.blue(p)
+        n++
+    }
+    if (n == 0) null else Color(r / n, g / n, b / n)
+}.getOrNull()
+
+private const val EDGE_SAMPLES = 16
+/** Ring radius as a fraction of the icon size: inside the masked corners, outside most logos. */
+private const val EDGE_RADIUS = 0.42
