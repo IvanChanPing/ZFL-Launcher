@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-08 00:10 — Faster close: the app card now lands when the first (centre) ring of icons lands, whichever icon was tapped (350 ms, same curve as those icons). The close time and curve can be tuned live on preview builds from a settings file on the box (zfl-tuning.json, re-read every 2 s; release builds ignore it). The per-ring card timing from the previous change is removed. Host test updated.
+
 - 2026-12-07 23:40 — Faster close: the app card now shrinks on its own icon's ring curve and lands together with the icons around it, instead of following the outermost ring and waiting for the whole grid (a centre icon's card now lands at 350 ms, ring 1 at 780 ms; previously 855 ms on a 3-ring page). The other icons' fly-in timing is unchanged; dock icons keep the old card timing. Host test added.
 
 - 2026-12-07 21:40 — TEMPORARY diagnostics: SplashColors logs each app's theme, splash and window background values plus the resolved card colour (tag ZFLSPLASH) and uploads them to the box (imelog/zfl-splash), to find why the app card stays white. To be removed once the cause is fixed.

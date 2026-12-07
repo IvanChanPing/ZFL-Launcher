@@ -6,7 +6,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -38,9 +37,6 @@ import kotlin.math.abs
 
 internal val LocalAppLaunchTransitions = staticCompositionLocalOf<AppLaunchTransitions?> { null }
 
-/** Ring of the home-grid cell an icon sits in (LaunchGridCell); null outside the grid (dock). */
-internal val LocalLaunchRing = staticCompositionLocalOf<Int?> { null }
-
 internal class AppLaunchSource(val bounds: WindowBounds) {
     var app: AppInfo? = null
     var enabled: Boolean = false
@@ -48,8 +44,6 @@ internal class AppLaunchSource(val bounds: WindowBounds) {
     var artwork: () -> ImageBitmap? = { null }
     /** The app's own splash background (see SplashColors); null until resolved or if unknown. */
     var splash: Color? = null
-    /** Home-grid ring of this icon; null for the dock. The return card follows this ring's curve. */
-    var ring: Int? = null
 }
 
 internal data class AppLaunchRequest(
@@ -209,13 +203,11 @@ internal fun RegisterAppLaunchSource(entry: HomeEntry, slot: IconSlot, bounds: W
     val app = (entry as? AppEntry)?.app
     val sizePx = with(LocalDensity.current) { slot.iconSize.roundToPx() }.coerceAtLeast(1)
     val corner = LocalSettingsState.current.iconCorner
-    val ring = LocalLaunchRing.current
     val source = remember(host, entry.id, bounds) { AppLaunchSource(bounds) }
     SideEffect {
         source.app = app
         source.enabled = enabled && app != null
         source.corner = corner
-        source.ring = ring
         source.artwork = { app?.let { loader.cached(it, sizePx) } }
     }
     // Resolve off the main thread while the icon is on screen, so a tap never waits for it.
@@ -264,5 +256,5 @@ internal fun LaunchGridCell(
             transformOrigin = pivot
         },
         contentAlignment = Alignment.TopCenter,
-    ) { CompositionLocalProvider(LocalLaunchRing provides ring) { content() } }
+    ) { content() }
 }

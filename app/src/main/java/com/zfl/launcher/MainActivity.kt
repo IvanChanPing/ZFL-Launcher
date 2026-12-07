@@ -122,6 +122,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)
+        com.zfl.launcher.ui.home.LiveTuning.start(this)
         pendingPhotoWidget = savedInstanceState?.getString(KEY_PENDING_PHOTO)
         pendingWidget = savedInstanceState?.let(PendingAppWidget::restore)
 

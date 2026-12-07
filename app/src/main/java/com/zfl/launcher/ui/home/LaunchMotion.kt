@@ -10,7 +10,7 @@ import kotlin.math.cos
  * Invocation: AppLaunchOverlay (card), AppLaunchTransitions (grid clock), IconGrid and the dock.
  * Contract: the card presses to 0.84 then grows (150 + 150 ms, AccelerateDecelerate); sibling
  * icons fly outward over 450 ms and back in by ring; the dock rises after 300 ms. On return the
- * card has no clock of its own: it follows its icon's ring and lands with it (dock: outer ring).
+ * card has no clock of its own: it lands with the first (centre) ring of icons.
  * All times are milliseconds and scale with the system animator duration setting.
  * Verification: AppLaunchSequenceTest covers the pure functions; pixels need a device.
  * Visual: center icons settle first, outer rings later, dock last.
@@ -31,6 +31,10 @@ internal object LaunchMotion {
 
     private val DELAYS = intArrayOf(0, 30, 45, 45, 45, 45, 45)
     private val DURATIONS = intArrayOf(350, 750, 1070, 1310, 1470, 1550, 1550)
+    /** The card lands with the first (centre) ring of icons. */
+    val CARD_CLOSE_MS = DELAYS[0] + DURATIONS[0]
+    /** Same curve shape as the icons' fly-in, ((1 - t)^8). */
+    const val CARD_CLOSE_POWER = 8f
 
     /** Android's AccelerateDecelerateInterpolator as a Compose easing. */
     val AccelerateDecelerate = Easing { x -> (cos((x + 1) * PI) / 2.0 + 0.5).toFloat() }
@@ -78,18 +82,16 @@ internal object LaunchMotion {
     }
 
     /**
-     * Card return progress for an icon in grid ring [sourceRing] (null = dock), on the same grid
-     * clock as the siblings. A grid icon's card uses exactly its own ring's curve, so it lands
-     * together with the icons around it instead of waiting for the outermost ring; the end is
-     * capped at the scene end like every ring. The dock keeps the outer-ring card (dock rises last).
+     * Card return progress (1 = full screen, 0 = on its icon) at [elapsed] ms of the grid return.
+     * Every card lands when the first (centre) ring of icons lands: the centre ring's curve over
+     * [closeMs] (default = that ring's landing time), whichever icon was tapped. Capped at the
+     * scene end. [closeMs] and [power] can be tuned live on preview builds (LiveTuning).
      */
-    fun cardReturnRemaining(sourceRing: Int?, maxRing: Int, elapsed: Float): Float {
-        if (sourceRing == null || sourceRing >= maxRing) return synchronizedReturnRemaining(maxRing, elapsed)
-        val end = minOf(sceneDuration(maxRing), delay(sourceRing) + duration(sourceRing)).toFloat()
+    fun cardReturnRemaining(maxRing: Int, elapsed: Float, closeMs: Int = CARD_CLOSE_MS, power: Float = CARD_CLOSE_POWER): Float {
+        val end = minOf(sceneDuration(maxRing), closeMs).toFloat()
         if (elapsed <= 0f) return 1f
         if (elapsed >= end) return 0f
-        val tail = remaining(sourceRing, end)
-        return clamp((remaining(sourceRing, elapsed) - tail) / (1f - tail))
+        return Math.pow(1.0 - elapsed / end, power.toDouble()).toFloat()
     }
 
     fun stripRemaining(elapsed: Float, sceneDuration: Int): Float {

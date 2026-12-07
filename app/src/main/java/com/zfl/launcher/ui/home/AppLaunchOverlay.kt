@@ -37,8 +37,7 @@ import kotlin.math.roundToInt
  *     paused/stopped (removing it at dispatch flashed Home before the app drew).
  *  3. Return: the card stays full until Home is resumed, focused and laid out (35 ms minimum,
  *     48 ms stable), then shrinks into the icon while siblings fly back in by ring, on ONE
- *     clock: the card follows its own icon's ring curve and lands with that ring (dock icons:
- *     the outer ring's curve, landing on the grid's final frame).
+ *     clock: the card lands with the first (centre) ring of icons, whichever icon was tapped.
  * Contract: generation-checked; a new tap, pause before dispatch, rotation or disposal never
  * dispatches an old tap. If Home is not paused within 3 s of dispatch the card is released.
  * Verification: host sequence/readiness tests; Android build + on-device look still required.
@@ -99,9 +98,8 @@ internal fun AppLaunchOverlay() {
                     target = landing
                     press.snapTo(1f)
                     host.markReturnPlayed()
-                    val ring = request.source.ring
                     host.runGrid(outward = false) { elapsed, maxRing ->
-                        returnRemaining = LaunchMotion.cardReturnRemaining(ring, maxRing, elapsed)
+                        returnRemaining = LaunchMotion.cardReturnRemaining(maxRing, elapsed, LiveTuning.cardCloseMs, LiveTuning.cardClosePower)
                     }
                 }
                 host.finish(stage.generation)
