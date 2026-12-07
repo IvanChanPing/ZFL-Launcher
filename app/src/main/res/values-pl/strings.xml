@@ -15,6 +15,7 @@
     <string name="action_cancel">Anuluj</string>
     <string name="action_save">Zapisz</string>
     <string name="settings_title">Ustawienia</string>
+    <string name="open_launcher">Otwórz launcher</string>
     <string name="default_home_select">Wybierz domyślny ekran główny</string>
     <string name="default_home_active">ZFL jest Twoim ekranem głównym</string>
     <string name="row_general">Ogólne</string>

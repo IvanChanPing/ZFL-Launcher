@@ -15,6 +15,7 @@
     <string name="action_cancel">Annulla</string>
     <string name="action_save">Salva</string>
     <string name="settings_title">Impostazioni</string>
+    <string name="open_launcher">Apri launcher</string>
     <string name="default_home_select">Scegli la schermata Home predefinita</string>
     <string name="default_home_active">ZFL è la tua schermata Home</string>
     <string name="row_general">Generali</string>

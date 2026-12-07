@@ -15,6 +15,7 @@
     <string name="action_cancel">Скасувати</string>
     <string name="action_save">Зберегти</string>
     <string name="settings_title">Налаштування</string>
+    <string name="open_launcher">Відкрити лаунчер</string>
     <string name="default_home_select">Вибрати типовий головний екран</string>
     <string name="default_home_active">ZFL — ваш головний екран</string>
     <string name="row_general">Загальні</string>

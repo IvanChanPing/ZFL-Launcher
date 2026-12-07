@@ -23,6 +23,7 @@
 
     <!-- Settings: main page -->
     <string name="settings_title">Settings</string>
+    <string name="open_launcher">Open launcher</string>
     <string name="default_home_select">Select default home screen</string>
     <string name="default_home_active">ZFL is your home screen</string>
     <string name="row_general">General</string>

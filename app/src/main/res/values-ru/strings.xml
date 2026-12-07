@@ -17,6 +17,7 @@
     <string name="action_save">Сохранить</string>
 
     <string name="settings_title">Настройки</string>
+    <string name="open_launcher">Открыть лаунчер</string>
     <string name="default_home_select">Сделать рабочим столом по умолчанию</string>
     <string name="default_home_active">ZFL — ваш рабочий стол</string>
     <string name="row_general">Основные</string>

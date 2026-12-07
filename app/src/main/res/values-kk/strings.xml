@@ -15,6 +15,7 @@
     <string name="action_cancel">Бас тарту</string>
     <string name="action_save">Сақтау</string>
     <string name="settings_title">Баптаулар</string>
+    <string name="open_launcher">Лаунчерді ашу</string>
     <string name="default_home_select">Әдепкі басты экранды таңдау</string>
     <string name="default_home_active">ZFL — сіздің басты экраныңыз</string>
     <string name="row_general">Жалпы</string>

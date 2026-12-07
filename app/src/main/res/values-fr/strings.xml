@@ -15,6 +15,7 @@
     <string name="action_cancel">Annuler</string>
     <string name="action_save">Enregistrer</string>
     <string name="settings_title">Réglages</string>
+    <string name="open_launcher">Ouvrir le lanceur</string>
     <string name="default_home_select">Choisir l’écran d’accueil par défaut</string>
     <string name="default_home_active">ZFL est votre écran d’accueil</string>
     <string name="row_general">Général</string>

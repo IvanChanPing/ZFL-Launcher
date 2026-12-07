@@ -15,6 +15,7 @@
     <string name="action_cancel">Скасаваць</string>
     <string name="action_save">Захаваць</string>
     <string name="settings_title">Налады</string>
+    <string name="open_launcher">Адкрыць лаўнчар</string>
     <string name="default_home_select">Выбраць стандартны галоўны экран</string>
     <string name="default_home_active">ZFL — ваш галоўны экран</string>
     <string name="row_general">Агульныя</string>

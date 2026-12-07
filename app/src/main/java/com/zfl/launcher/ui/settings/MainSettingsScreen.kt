@@ -11,6 +11,7 @@ import androidx.compose.material.icons.rounded.DriveFileRenameOutline
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Gavel
 import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PictureInPictureAlt
@@ -69,6 +70,14 @@ fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate
         item { SectionHeader(stringResource(R.string.settings_section_home)) }
         item {
             SettingsCard {
+                // Open launcher — green home glyph, first row in the Home section.
+                // Always available; the Activity callback opens Home without requesting its role.
+                NavRow(
+                    Icons.Rounded.Home,
+                    stringResource(R.string.open_launcher),
+                    onClick = actions::openLauncher,
+                    tileColor = SettingsStyle.Tile.Green,
+                )
                 NavRow(
                     Icons.Rounded.Dock,
                     stringResource(R.string.row_home_screen),

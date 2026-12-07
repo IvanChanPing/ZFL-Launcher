@@ -211,6 +211,8 @@ interface SettingsActions {
     val isHomeRoleAvailable: Boolean
 
     fun requestDefaultHome()
+    /** Open this app's home activity explicitly, without asking for the default Home role. */
+    fun openLauncher(): Unit
     fun requestWallpaperAccess()
     fun requestIslandWindowAccess(): Unit
     /** App info, where Android lifts "restricted settings" for apps installed from a file. */

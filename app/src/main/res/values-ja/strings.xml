@@ -14,6 +14,7 @@
     <string name="action_cancel">キャンセル</string>
     <string name="action_save">保存</string>
     <string name="settings_title">設定</string>
+    <string name="open_launcher">ランチャーを開く</string>
     <string name="default_home_select">デフォルトのホーム画面を選択</string>
     <string name="default_home_active">ZFL がホーム画面に設定されています</string>
     <string name="row_general">一般</string>

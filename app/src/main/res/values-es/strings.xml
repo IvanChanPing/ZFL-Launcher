@@ -15,6 +15,7 @@
     <string name="action_cancel">Cancelar</string>
     <string name="action_save">Guardar</string>
     <string name="settings_title">Ajustes</string>
+    <string name="open_launcher">Abrir lanzador</string>
     <string name="default_home_select">Elegir pantalla de inicio predeterminada</string>
     <string name="default_home_active">ZFL es tu pantalla de inicio</string>
     <string name="row_general">General</string>

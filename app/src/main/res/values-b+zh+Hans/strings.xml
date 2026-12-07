@@ -14,6 +14,7 @@
     <string name="action_cancel">取消</string>
     <string name="action_save">保存</string>
     <string name="settings_title">设置</string>
+    <string name="open_launcher">打开启动器</string>
     <string name="default_home_select">选择默认主屏幕</string>
     <string name="default_home_active">ZFL 已设为主屏幕</string>
     <string name="row_general">通用</string>

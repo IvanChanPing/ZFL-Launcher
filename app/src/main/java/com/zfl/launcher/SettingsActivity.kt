@@ -123,6 +123,22 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
         }
     }
 
+    /**
+     * Purpose: open ZFL Home without changing the user's default launcher.
+     * Invocation: the main settings menu's Open launcher row.
+     * Contract: explicit in-app component, including preview builds; no role request or chooser.
+     * Verification: source/intent review; actual device tap pending.
+     * Visual: leaves settings for ZFL's home grid; the system Home action keeps its current default.
+     */
+    override fun openLauncher(): Unit {
+        startActivity(
+            Intent(this, MainActivity::class.java)
+                .setAction(Intent.ACTION_MAIN)
+                .addCategory(Intent.CATEGORY_HOME)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+    }
+
     override fun requestWallpaperAccess() {
         val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, "package:$packageName".toUri())
         runCatching { startActivity(intent) }
