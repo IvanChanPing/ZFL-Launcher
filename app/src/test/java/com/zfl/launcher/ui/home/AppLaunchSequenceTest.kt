@@ -153,4 +153,29 @@ class AppLaunchSequenceTest {
         // Dock (no ring) keeps the outer-ring card.
         assertEquals(LaunchMotion.synchronizedReturnRemaining(3, 200f), LaunchMotion.cardReturnRemaining(null, 3, 200f), 0f)
     }
+
+    @Test fun cardTurnsFromIconToColourPastHalfway() {
+        assertEquals(0f, LaunchMotion.cardColorFade(0f, 0.5f, 0.85f), 0f)
+        assertEquals(0f, LaunchMotion.cardColorFade(0.5f, 0.5f, 0.85f), 0f)
+        assertEquals(0.5f, LaunchMotion.cardColorFade(0.675f, 0.5f, 0.85f), 1e-5f)
+        assertEquals(1f, LaunchMotion.cardColorFade(0.85f, 0.5f, 0.85f), 0f)
+        assertEquals(1f, LaunchMotion.cardColorFade(1f, 0.5f, 0.85f), 0f)
+        var last = 0f
+        for (i in 0..100) {
+            val f = LaunchMotion.cardColorFade(i / 100f, 0.5f, 0.85f)
+            assertTrue(f >= last)
+            last = f
+        }
+    }
+
+    @Test fun cardCornerStartsAsIconAndFlattensAsCardStretches() {
+        // Square card (the pressed icon): the icon's own corner.
+        assertEquals(0.22f, LaunchMotion.cardCornerRatio(100f, 100f, 0.22f), 1e-5f)
+        // Full portrait screen: square corners.
+        assertEquals(0f, LaunchMotion.cardCornerRatio(1080f, 2400f, 0.22f), 0f)
+        // The card corner never exceeds the enlarged icon's corner arc minus the cropped overhang.
+        val w = 100f; val h = 120f
+        val r = LaunchMotion.cardCornerRatio(w, h, 0.22f) * w
+        assertEquals(h * 0.22f - (h - w) / 2f, r, 1e-3f)
+    }
 }

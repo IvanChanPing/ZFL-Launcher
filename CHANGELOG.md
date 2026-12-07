@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-08 00:30 — App card is now the icon itself: on open the tapped icon grows (one even scale, cropped, never stretched) and from halfway changes into the app's splash colour while it keeps growing, fully coloured at 85%; closing is the exact reverse. No separate colour card grows out from behind the icon any more. Corners follow the enlarged icon's own corner, so they flatten early instead of staying round until the card is nearly full. The 240 dp icon-size cap is removed (the icon no longer sits on the card). New host tests for the colour change and corner curve.
+
 - 2026-12-07 23:40 — Removed the temporary splash-colour logging (no more uploads to the box). The card icon size limit (240 dp) now lives in Tokens as AppCardIconMax, per the project rule that sizes come from Tokens.
 
 - 2026-12-07 23:05 — Back to the per-icon close (each card lands with its own ring of icons): the "land with the first ring" close felt too fast on the phone, so it and its live close-time tuning are undone. The icon on the app card now grows only to the size of the app's own splash icon (240 dp) instead of the full screen width, so it no longer jumps smaller when the app appears (phone recordings: card icon was about 1.9x the splash icon).

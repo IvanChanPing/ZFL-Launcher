@@ -18,6 +18,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import com.zfl.launcher.settings.LocalSettingsState
 import com.zfl.launcher.ui.shape.iconOutline
@@ -31,8 +32,10 @@ import kotlin.math.roundToInt
  * Purpose: the white "app card" open/return animation (Settings → open/close animation).
  * Invocation: HomeScreen's last child, above HomeOverlays. Started by MainActivity.launchFromIcon.
  * Sequence:
- *  1. Tap: the tapped icon hides; a white card with that icon presses to 0.84 (150 ms), then
- *     grows to fill the screen (150 ms), both AccelerateDecelerate. Sibling icons fly outward.
+ *  1. Tap: the tapped icon hides; the icon itself presses to 0.84 (150 ms), then grows to fill
+ *     the screen (150 ms), both AccelerateDecelerate. From halfway (Tokens.AppCardFadeStart) the
+ *     growing icon turns into the app's splash colour, solid by Tokens.AppCardFadeEnd. Sibling
+ *     icons fly outward.
  *  2. Full card: the app is launched with a clip-reveal from the full-screen card and the icon
  *     splash style, so the app's splash appears over the card. The card STAYS full while Home is
  *     paused/stopped (removing it at dispatch flashed Home before the app drew).
@@ -43,8 +46,9 @@ import kotlin.math.roundToInt
  * Contract: generation-checked; a new tap, pause before dispatch, rotation or disposal never
  * dispatches an old tap. If Home is not paused within 3 s of dispatch the card is released.
  * Verification: host sequence/readiness tests; Android build + on-device look still required.
- * Visual: appCard — rounded card in the app's own splash colour (white if unknown), icon centred
- * at its own shape, corners flatten at the edges; the app's splash then appears on the same colour.
+ * Visual: appCard — the tapped icon grows (one uniform scale, cropped on the long axis, never
+ * stretched) and changes into the app's splash colour (white if unknown) past halfway; its corners
+ * flatten early; the app's splash then appears on that colour. Closing is the exact reverse.
  */
 @Composable
 internal fun AppLaunchOverlay() {
@@ -127,30 +131,26 @@ internal fun AppLaunchOverlay() {
         val height = icon.height * scaleY
         val centerX = icon.center.x + (size.width / 2f - icon.center.x) * g
         val centerY = icon.center.y + (size.height / 2f - icon.center.y) * g
-        // Reference IconOverlayView: corners flatten as the card's scale approaches full screen.
-        val px = if (fullX > 1f) (scaleX - 1f) / (fullX - 1f) else 1f
-        val py = if (fullY > 1f) (scaleY - 1f) / (fullY - 1f) else 1f
-        val remaining = 1f - maxOf(px, py).coerceIn(0f, 1f)
-        val outline = iconOutline(width, height, pending.source.corner * remaining)
-        // The icon keeps its own shape: one uniform scale (the smaller axis, like FIT_CENTER),
-        // centred on the card, so it never stretches into a full-screen block of artwork.
-        // It grows no larger than the app's own splash icon (Tokens.AppCardIconMax), so the full card
-        // hands over to the splash with the icon at the same size instead of snapping smaller.
-        val uniform = minOf(scaleX, scaleY, Tokens.AppCardIconMax.toPx() / icon.width)
-        val artW = icon.width * uniform
-        val artH = icon.height * uniform
-        val artOutline = iconOutline(artW, artH, pending.source.corner)
+        // The card IS the icon: one uniform scale that covers the card (cropped on the long axis,
+        // never stretched). From AppCardFadeStart it changes into the splash colour while it keeps
+        // growing; no separate colour card grows behind it. Close runs the same path in reverse.
+        val fade = LaunchMotion.cardColorFade(g, Tokens.AppCardFadeStart, Tokens.AppCardFadeEnd)
+        // Corners follow the enlarged icon's own corner (so its masked corners never show Home),
+        // which flattens as soon as the card is longer than the icon's corner; square once coloured.
+        val outline = iconOutline(width, height, LaunchMotion.cardCornerRatio(width, height, pending.source.corner) * (1f - fade))
+        val cover = maxOf(scaleX, scaleY)
+        val artW = icon.width * cover
+        val artH = icon.height * cover
         translate(centerX - width / 2f, centerY - height / 2f) {
             clipPath(outline) {
-                drawRect(pending.color, size = Size(width, height))
-                translate((width - artW) / 2f, (height - artH) / 2f) {
-                    clipPath(artOutline) {
-                        drawImage(
-                            pending.image,
-                            dstSize = IntSize(artW.roundToInt().coerceAtLeast(1), artH.roundToInt().coerceAtLeast(1)),
-                        )
-                    }
+                if (fade < 1f) {
+                    drawImage(
+                        pending.image,
+                        dstOffset = IntOffset(((width - artW) / 2f).roundToInt(), ((height - artH) / 2f).roundToInt()),
+                        dstSize = IntSize(artW.roundToInt().coerceAtLeast(1), artH.roundToInt().coerceAtLeast(1)),
+                    )
                 }
+                if (fade > 0f) drawRect(pending.color.copy(alpha = pending.color.alpha * fade), size = Size(width, height))
             }
         }
     }

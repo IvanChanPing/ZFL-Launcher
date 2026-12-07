@@ -92,6 +92,28 @@ internal object LaunchMotion {
         return clamp((remaining(sourceRing, elapsed) - tail) / (1f - tail))
     }
 
+    /**
+     * App card colour change: 0 = the icon, 1 = the splash colour, rising linearly between growth
+     * [start] and [end] (growth 0 = on the icon, 1 = full screen; close runs it backwards).
+     */
+    fun cardColorFade(growth: Float, start: Float, end: Float): Float =
+        if (end <= start) (if (growth >= end) 1f else 0f) else clamp((growth - start) / (end - start))
+
+    /**
+     * Corner ratio (of the card's short side) while the enlarged icon covers a [width] x [height]
+     * card. The icon is a square of the long side, cropped on the other axis, so its own corner
+     * ([iconRatio] of its side) only reaches the card corner minus the cropped overhang. Keeping the
+     * card corner inside that arc means the icon's transparent corners never show; it reaches 0 as
+     * soon as the overhang covers the corner, so the corners flatten early in the growth.
+     */
+    fun cardCornerRatio(width: Float, height: Float, iconRatio: Float): Float {
+        val short = minOf(width, height)
+        val long = maxOf(width, height)
+        if (short <= 0f) return 0f
+        val radius = long * iconRatio.coerceIn(0f, 0.5f) - (long - short) / 2f
+        return (radius / short).coerceIn(0f, 0.5f)
+    }
+
     fun stripRemaining(elapsed: Float, sceneDuration: Int): Float {
         val inverse = 1f - clamp((elapsed - STRIP_START_MS) / maxOf(1f, (sceneDuration - STRIP_START_MS).toFloat()))
         val square = inverse * inverse
