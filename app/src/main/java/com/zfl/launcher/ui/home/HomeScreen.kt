@@ -61,12 +61,6 @@ import com.zfl.launcher.ui.theme.Haptics
 /** Actions that need an Activity: launching apps and opening system screens. */
 interface LauncherActions {
     fun launch(app: AppInfo, bounds: Rect)
-    /** Purpose: explicitly identify a workspace/dock/folder tap for the optional card.
-     * Invocation: iconCallbacks only. Contract: other sources keep launch; alternate hosts fall
-     * back to it. Verification: caller/source checks; Android acceptance pending.
-     * Visual: the card begins at the tapped HomeIcon rather than a coincident search result.
-     */
-    fun launchFromIcon(app: AppInfo, bounds: Rect) = launch(app, bounds)
     fun launchShortcut(shortcut: ShortcutInfo, bounds: Rect)
     fun openAppInfo(app: AppInfo)
     fun uninstall(app: AppInfo)
@@ -90,8 +84,6 @@ interface LauncherActions {
 /**
  * Root of the launcher UI: swipeable pages, the page pill, the glass dock, and the layers
  * above them (edit bar, open folder, long-press menu, the icon being dragged).
- * AppLaunchOverlay is the last root child, outside HomeBlur; it never suppresses this content
- * or disables the existing resume effect. Its drawing contract and validation live at its owner.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -417,7 +409,6 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
         )
 
         DraggedIcon(drag)
-        AppLaunchOverlay()
     }
     }
 }

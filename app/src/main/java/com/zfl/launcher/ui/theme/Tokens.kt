@@ -8,8 +8,6 @@ import androidx.compose.ui.unit.sp
 object Tokens {
     val IconSize = 70.dp
     const val IconCornerRatio = 0.225f
-    /** Return-card geometry must remain attached across multiple 60 Hz frames; Home never waits. */
-    const val AppLaunchSettleMs = 48L
     /** Default margins of the home grid, and the largest ones offered in settings. */
     val GridSidePadding = 22.dp
     val GridTopPadding = 12.dp
