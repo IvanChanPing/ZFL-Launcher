@@ -8,7 +8,10 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.zfl.launcher"
+        // Purpose: let fork CI install alongside upstream without renaming Kotlin classes.
+        // Invocation: CI passes -PzflApplicationId; ordinary builds retain the upstream ID.
+        // Contract: namespace stays stable. Verification: DSL syntax; CI checks the built APK ID.
+        applicationId = providers.gradleProperty("zflApplicationId").getOrElse("com.zfl.launcher")
         minSdk = 31
         targetSdk = 37
         versionCode = 3
