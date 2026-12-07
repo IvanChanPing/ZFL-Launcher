@@ -25,12 +25,9 @@ import com.zfl.launcher.ui.search.SearchCallbacks
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-/** Purpose: connect icon gestures to the view model and drag controller for one [source].
- * Invocation: workspace, dock and folder HomeIcon callbacks.
- * Contract: app taps outside edit mode use the same immediate launch route as search/library;
- * close an open folder before dispatch. Long-press and drag keep their existing behavior.
- * Verification: exercise taps from all three areas and return using Back/Home.
- * Visual: Android opens the app; no separate dark card is drawn over the launcher.
+/** Connects icon gestures to the view model and the drag controller for one [source].
+ * App taps use LauncherActions.launchFromIcon so only workspace/dock/folder icons opt into
+ * the card; search, library and widget dispatch keep launch. Android acceptance is pending.
  */
 internal fun iconCallbacks(
     vm: LauncherViewModel,
@@ -42,7 +39,7 @@ internal fun iconCallbacks(
         when (entry) {
             is AppEntry -> if (!vm.editMode.value) {
                 if (source == DragSource.Folder) vm.closeFolder()
-                actions.launch(entry.app, iconBounds)
+                actions.launchFromIcon(entry.app, iconBounds)
             }
             is FolderEntry -> vm.openFolder(entry.id, iconBounds)
             is PlaceholderEntry, is PageWidgetEntry -> Unit
