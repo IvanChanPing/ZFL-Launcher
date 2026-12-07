@@ -121,38 +121,21 @@ class AppLaunchSequenceTest {
         assertEquals(0f, LaunchMotion.remaining(2, 1115f), 0f) // 45 + 1070
         assertEquals(1f, LaunchMotion.stripRemaining(299f, 1015), 0f)
         assertEquals(0.5f, LaunchMotion.AccelerateDecelerate.transform(0.5f), 1e-6f)
-        // The card starts full, lands exactly when the grid ends, and never moves backwards.
-        for (ring in 0..6) {
-            val end = LaunchMotion.sceneDuration(ring)
-            assertEquals(1f, LaunchMotion.synchronizedReturnRemaining(ring, 0f), 0f)
-            assertEquals(0f, LaunchMotion.synchronizedReturnRemaining(ring, end.toFloat()), 0f)
+        // Every card (centre, edge or dock) closes on the centre ring's curve, stretched.
+        val cardEnd = kotlin.math.ceil(350f * LaunchMotion.CARD_CLOSE_STRETCH).toInt()
+        for (maxRing in 0..6) {
+            assertTrue(cardEnd <= LaunchMotion.sceneDuration(maxRing))
+            assertEquals(1f, LaunchMotion.cardReturnRemaining(maxRing, 0f), 0f)
+            assertEquals(0f, LaunchMotion.cardReturnRemaining(maxRing, cardEnd.toFloat()), 0f)
             var last = 1f
-            for (t in 0..end step 5) {
-                val r = LaunchMotion.synchronizedReturnRemaining(ring, t.toFloat())
-                assertTrue(r <= last + 1e-6f)
-                last = r
-            }
-        }
-        // A grid icon's card lands with its own ring: never later than the grid, earlier for inner rings.
-        for (maxRing in 0..6) for (ring in 0..maxRing) {
-            // The outer ring keeps the grid card (sparse scenes have a 650 ms floor); inner rings end with their ring.
-            val end = if (ring >= maxRing) LaunchMotion.sceneDuration(maxRing)
-                else minOf(LaunchMotion.sceneDuration(maxRing), kotlin.math.ceil((LaunchMotion.delay(ring) + LaunchMotion.duration(ring)) * LaunchMotion.CARD_CLOSE_STRETCH).toInt())
-            assertEquals(1f, LaunchMotion.cardReturnRemaining(ring, maxRing, 0f), 0f)
-            assertEquals(0f, LaunchMotion.cardReturnRemaining(ring, maxRing, end.toFloat()), 0f)
-            assertTrue(end <= LaunchMotion.sceneDuration(maxRing))
-            var last = 1f
-            for (t in 0..end step 5) {
-                val r = LaunchMotion.cardReturnRemaining(ring, maxRing, t.toFloat())
+            for (t in 0..cardEnd step 5) {
+                val r = LaunchMotion.cardReturnRemaining(maxRing, t.toFloat())
                 assertTrue(r <= last + 1e-6f)
                 last = r
             }
         }
         assertEquals(350f, LaunchMotion.delay(0).toFloat() + LaunchMotion.duration(0), 0f)
-        assertEquals(0f, LaunchMotion.cardReturnRemaining(0, 3, 350f * LaunchMotion.CARD_CLOSE_STRETCH), 0f)
-        assertTrue(LaunchMotion.cardReturnRemaining(0, 3, 350f) > 0f)
-        // Dock (no ring) keeps the outer-ring card.
-        assertEquals(LaunchMotion.synchronizedReturnRemaining(3, 200f), LaunchMotion.cardReturnRemaining(null, 3, 200f), 0f)
+        assertTrue(LaunchMotion.cardReturnRemaining(3, 350f) > 0f)
     }
 
     @Test fun cardTurnsFromIconToColourPastHalfway() {

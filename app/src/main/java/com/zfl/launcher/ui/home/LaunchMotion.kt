@@ -10,7 +10,7 @@ import kotlin.math.cos
  * Invocation: AppLaunchOverlay (card), AppLaunchTransitions (grid clock), IconGrid and the dock.
  * Contract: the card presses to 0.84 then grows (150 + 150 ms, AccelerateDecelerate); sibling
  * icons fly outward over 450 ms and back in by ring; the dock rises after 300 ms. On return the
- * card has no clock of its own: it follows its icon's ring and lands with it (dock: outer ring).
+ * card has no clock of its own: wherever its icon sits it closes on the centre ring's curve.
  * All times are milliseconds and scale with the system animator duration setting.
  * Verification: AppLaunchSequenceTest covers the pure functions; pixels need a device.
  * Visual: center icons settle first, outer rings later, dock last.
@@ -67,31 +67,16 @@ internal object LaunchMotion {
 
     /**
      * Card return progress (1 = full screen, 0 = on its icon) at [elapsed] ms of the grid return.
-     * Uses the outer ring's curve; the scene ends before that ring's tail, so the tail is removed
-     * and the range renormalized. A sparse scene's 650 ms floor stretches only the card's sampling.
+     * Every card, centre, edge or dock, closes on the centre ring's curve stretched by
+     * [CARD_CLOSE_STRETCH] (about 525 ms), so edge icons no longer wait for their slow outer ring;
+     * capped at the scene end. The icons around it keep their own ring timing.
      */
-    fun synchronizedReturnRemaining(maxRing: Int, elapsed: Float): Float {
-        val end = sceneDuration(maxRing)
+    fun cardReturnRemaining(maxRing: Int, elapsed: Float): Float {
+        val end = minOf(sceneDuration(maxRing).toFloat(), (delay(0) + duration(0)) * CARD_CLOSE_STRETCH)
         if (elapsed <= 0f) return 1f
         if (elapsed >= end) return 0f
-        val span = minOf(end, delay(maxRing) + duration(maxRing)).toFloat()
-        val tail = remaining(maxRing, span)
-        return clamp((remaining(maxRing, elapsed * span / end) - tail) / (1f - tail))
-    }
-
-    /**
-     * Card return progress for an icon in grid ring [sourceRing] (null = dock), on the same grid
-     * clock as the siblings. A grid icon's card uses exactly its own ring's curve, so it lands
-     * together with the icons around it instead of waiting for the outermost ring; the end is
-     * capped at the scene end like every ring. The dock keeps the outer-ring card (dock rises last).
-     */
-    fun cardReturnRemaining(sourceRing: Int?, maxRing: Int, elapsed: Float): Float {
-        if (sourceRing == null || sourceRing >= maxRing) return synchronizedReturnRemaining(maxRing, elapsed)
-        val end = minOf(sceneDuration(maxRing).toFloat(), (delay(sourceRing) + duration(sourceRing)) * CARD_CLOSE_STRETCH)
-        if (elapsed <= 0f) return 1f
-        if (elapsed >= end) return 0f
-        val tail = remaining(sourceRing, end / CARD_CLOSE_STRETCH)
-        return clamp((remaining(sourceRing, elapsed / CARD_CLOSE_STRETCH) - tail) / (1f - tail))
+        val tail = remaining(0, end / CARD_CLOSE_STRETCH)
+        return clamp((remaining(0, elapsed / CARD_CLOSE_STRETCH) - tail) / (1f - tail))
     }
 
     /**
