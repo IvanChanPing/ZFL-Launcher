@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-08 01:20 — Open and close are slower and the card corners are never sharp. Open: press and grow are 225 ms each (were 150). Close: a grid icon's card runs its own ring's curve stretched 1.5x (a centre icon now lands at about 525 ms instead of 350); the icons around it keep their timing. Corners ease from the icon's rounding to the phone screen's own corner radius (read from the display, 24 dp if it reports none) and back on close, never sharper than the enlarged icon's own corner. The icon-to-splash-colour look of the previous build is unchanged (the icon-stays version, 81ddfa7, is undone). Host tests updated.
+
 - 2026-12-08 00:30 — App card is now the icon itself: on open the tapped icon grows (one even scale, cropped, never stretched) and from halfway changes into the app's splash colour while it keeps growing, fully coloured at 85%; closing is the exact reverse. No separate colour card grows out from behind the icon any more. Corners follow the enlarged icon's own corner, so they flatten early instead of staying round until the card is nearly full. The 240 dp icon-size cap is removed (the icon no longer sits on the card). New host tests for the colour change and corner curve.
 
 - 2026-12-07 23:40 — Removed the temporary splash-colour logging (no more uploads to the box). The card icon size limit (240 dp) now lives in Tokens as AppCardIconMax, per the project rule that sizes come from Tokens.

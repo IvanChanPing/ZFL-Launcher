@@ -1,5 +1,6 @@
 package com.zfl.launcher.ui.home
 
+import android.view.RoundedCorner
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -18,6 +19,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import com.zfl.launcher.settings.LocalSettingsState
@@ -48,7 +50,8 @@ import kotlin.math.roundToInt
  * Verification: host sequence/readiness tests; Android build + on-device look still required.
  * Visual: appCard — the tapped icon grows (one uniform scale, cropped on the long axis, never
  * stretched) and changes into the app's splash colour (white if unknown) past halfway; its corners
- * flatten early; the app's splash then appears on that colour. Closing is the exact reverse.
+ * are never sharp: they ease from the icon's rounding to the phone screen's own corner radius and
+ * back on close. The app's splash then appears on that colour. Closing is the exact reverse.
  */
 @Composable
 internal fun AppLaunchOverlay() {
@@ -114,6 +117,7 @@ internal fun AppLaunchOverlay() {
             else -> Unit
         }
     }
+    val view = LocalView.current
     Canvas(Modifier.fillMaxSize().then(host.rootBounds.modifier).graphicsLayer()) {
         // Drawn through Opening, Dispatched, Away and Returning: Home never shows between the
         // full card and the app, and the card is still full when Home comes back.
@@ -135,9 +139,19 @@ internal fun AppLaunchOverlay() {
         // never stretched). From AppCardFadeStart it changes into the splash colour while it keeps
         // growing; no separate colour card grows behind it. Close runs the same path in reverse.
         val fade = LaunchMotion.cardColorFade(g, Tokens.AppCardFadeStart, Tokens.AppCardFadeEnd)
-        // Corners follow the enlarged icon's own corner (so its masked corners never show Home),
-        // which flattens as soon as the card is longer than the icon's corner; square once coloured.
-        val outline = iconOutline(width, height, LaunchMotion.cardCornerRatio(width, height, pending.source.corner) * (1f - fade))
+        // Corners are never sharp: they ease from the icon's rounding to the phone screen's corner
+        // radius (Display rounded corner, else Tokens.AppCardScreenCorner), never sharper than the
+        // enlarged icon's own corner so its masked corners never show Home.
+        val short = minOf(width, height)
+        val screenCorner = view.rootWindowInsets?.getRoundedCorner(RoundedCorner.POSITION_TOP_LEFT)?.radius
+            ?.toFloat()?.takeIf { it > 0f } ?: Tokens.AppCardScreenCorner.toPx()
+        val cornerPx = LaunchMotion.cardCornerPx(
+            growth = g,
+            startPx = minOf(icon.width, icon.height) * press.value * pending.source.corner,
+            endPx = screenCorner,
+            minimumPx = LaunchMotion.cardCornerRatio(width, height, pending.source.corner) * short,
+        )
+        val outline = iconOutline(width, height, (cornerPx / short).coerceAtMost(0.5f))
         val cover = maxOf(scaleX, scaleY)
         val artW = icon.width * cover
         val artH = icon.height * cover

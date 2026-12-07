@@ -137,7 +137,7 @@ class AppLaunchSequenceTest {
         for (maxRing in 0..6) for (ring in 0..maxRing) {
             // The outer ring keeps the grid card (sparse scenes have a 650 ms floor); inner rings end with their ring.
             val end = if (ring >= maxRing) LaunchMotion.sceneDuration(maxRing)
-                else minOf(LaunchMotion.sceneDuration(maxRing), LaunchMotion.delay(ring) + LaunchMotion.duration(ring))
+                else minOf(LaunchMotion.sceneDuration(maxRing), kotlin.math.ceil((LaunchMotion.delay(ring) + LaunchMotion.duration(ring)) * LaunchMotion.CARD_CLOSE_STRETCH).toInt())
             assertEquals(1f, LaunchMotion.cardReturnRemaining(ring, maxRing, 0f), 0f)
             assertEquals(0f, LaunchMotion.cardReturnRemaining(ring, maxRing, end.toFloat()), 0f)
             assertTrue(end <= LaunchMotion.sceneDuration(maxRing))
@@ -149,7 +149,8 @@ class AppLaunchSequenceTest {
             }
         }
         assertEquals(350f, LaunchMotion.delay(0).toFloat() + LaunchMotion.duration(0), 0f)
-        assertEquals(0f, LaunchMotion.cardReturnRemaining(0, 3, 350f), 0f)
+        assertEquals(0f, LaunchMotion.cardReturnRemaining(0, 3, 350f * LaunchMotion.CARD_CLOSE_STRETCH), 0f)
+        assertTrue(LaunchMotion.cardReturnRemaining(0, 3, 350f) > 0f)
         // Dock (no ring) keeps the outer-ring card.
         assertEquals(LaunchMotion.synchronizedReturnRemaining(3, 200f), LaunchMotion.cardReturnRemaining(null, 3, 200f), 0f)
     }
@@ -177,5 +178,14 @@ class AppLaunchSequenceTest {
         val w = 100f; val h = 120f
         val r = LaunchMotion.cardCornerRatio(w, h, 0.22f) * w
         assertEquals(h * 0.22f - (h - w) / 2f, r, 1e-3f)
+    }
+
+    @Test fun cardCornerIsNeverSharp() {
+        // Starts at the icon's corner, ends at the screen corner, never below the minimum.
+        assertEquals(30f, LaunchMotion.cardCornerPx(0f, 30f, 120f, 0f), 1e-4f)
+        assertEquals(75f, LaunchMotion.cardCornerPx(0.5f, 30f, 120f, 0f), 1e-4f)
+        assertEquals(120f, LaunchMotion.cardCornerPx(1f, 30f, 120f, 0f), 1e-4f)
+        assertEquals(60f, LaunchMotion.cardCornerPx(0.1f, 30f, 120f, 60f), 1e-4f)
+        for (i in 0..100) assertTrue(LaunchMotion.cardCornerPx(i / 100f, 30f, 120f, 0f) >= 30f)
     }
 }

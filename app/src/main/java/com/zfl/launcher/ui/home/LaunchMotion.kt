@@ -17,8 +17,10 @@ import kotlin.math.cos
  */
 internal object LaunchMotion {
     const val PRESS_SCALE = 0.84f
-    /** Half of ValueAnimator's 300 ms default, per stage (press, then grow). */
-    const val CARD_STAGE_MS = 150
+    /** Per open stage (press, then grow); 225 ms each (was 150) for a slower open. */
+    const val CARD_STAGE_MS = 225
+    /** A grid icon's card return runs its own ring's curve stretched by this (slower close). */
+    const val CARD_CLOSE_STRETCH = 1.5f
     const val OPEN_MS = 450
     const val STRIP_START_MS = 300
     const val RETURN_DELAY_MS = 35L
@@ -85,11 +87,11 @@ internal object LaunchMotion {
      */
     fun cardReturnRemaining(sourceRing: Int?, maxRing: Int, elapsed: Float): Float {
         if (sourceRing == null || sourceRing >= maxRing) return synchronizedReturnRemaining(maxRing, elapsed)
-        val end = minOf(sceneDuration(maxRing), delay(sourceRing) + duration(sourceRing)).toFloat()
+        val end = minOf(sceneDuration(maxRing).toFloat(), (delay(sourceRing) + duration(sourceRing)) * CARD_CLOSE_STRETCH)
         if (elapsed <= 0f) return 1f
         if (elapsed >= end) return 0f
-        val tail = remaining(sourceRing, end)
-        return clamp((remaining(sourceRing, elapsed) - tail) / (1f - tail))
+        val tail = remaining(sourceRing, end / CARD_CLOSE_STRETCH)
+        return clamp((remaining(sourceRing, elapsed / CARD_CLOSE_STRETCH) - tail) / (1f - tail))
     }
 
     /**
@@ -113,6 +115,14 @@ internal object LaunchMotion {
         val radius = long * iconRatio.coerceIn(0f, 0.5f) - (long - short) / 2f
         return (radius / short).coerceIn(0f, 0.5f)
     }
+
+    /**
+     * App card corner radius in px: eases from the icon's corner [startPx] to the phone screen's
+     * corner [endPx] with growth (0 = on the icon, 1 = full screen), never sharper than
+     * [minimumPx] (the enlarged icon's own corner, so its masked corners never show Home).
+     */
+    fun cardCornerPx(growth: Float, startPx: Float, endPx: Float, minimumPx: Float): Float =
+        maxOf(minimumPx, startPx + (endPx - startPx) * clamp(growth))
 
     fun stripRemaining(elapsed: Float, sceneDuration: Int): Float {
         val inverse = 1f - clamp((elapsed - STRIP_START_MS) / maxOf(1f, (sceneDuration - STRIP_START_MS).toFloat()))
