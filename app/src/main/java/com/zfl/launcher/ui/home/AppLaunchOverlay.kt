@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -14,13 +15,13 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.IntSize
 import com.zfl.launcher.settings.LocalSettingsState
 import com.zfl.launcher.ui.shape.iconOutline
+import com.zfl.launcher.ui.theme.Tokens
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -29,14 +30,15 @@ import kotlin.math.roundToInt
 /**
  * Purpose: the white "app card" open/return animation (Settings → open/close animation).
  * Invocation: HomeScreen's last child, above HomeOverlays. Started by MainActivity.launchFromIcon.
- * Sequence (same as the approved launcher-combined-animations runtime and its demo video):
+ * Sequence:
  *  1. Tap: the tapped icon hides; a white card with that icon presses to 0.84 (150 ms), then
  *     grows to fill the screen (150 ms), both AccelerateDecelerate. Sibling icons fly outward.
  *  2. Full card: the app is launched with a clip-reveal from the full-screen card and the icon
  *     splash style, so the app's splash appears over the card. The card STAYS full while Home is
  *     paused/stopped (removing it at dispatch flashed Home before the app drew).
  *  3. Return: the card stays full until Home is resumed, focused and laid out (35 ms minimum,
- *     48 ms stable), then shrinks into the icon (300 ms) while siblings fly back in by ring.
+ *     48 ms stable), then shrinks into the icon while siblings fly back in by ring, on ONE
+ *     clock: the card follows the outer ring's curve and lands on the grid's final frame.
  * Contract: generation-checked; a new tap, pause before dispatch, rotation or disposal never
  * dispatches an old tap. If Home is not paused within 3 s of dispatch the card is released.
  * Verification: host sequence/readiness tests; Android build + on-device look still required.
@@ -52,6 +54,8 @@ internal fun AppLaunchOverlay() {
     val press = remember(stage.generation) { Animatable(1f) }
     val growth = remember(stage.generation) { Animatable(if (stage.phase == AppLaunchPhase.Opening) 0f else 1f) }
     var target by remember(stage.generation) { mutableStateOf<Rect?>(null) }
+    // Return progress written by the shared grid clock (1 = full screen, 0 = on the icon).
+    var returnRemaining by remember(stage.generation) { mutableFloatStateOf(1f) }
     LaunchedEffect(stage, settings.openCloseAnimation, settings.resumeAnimation) {
         if (request == null) return@LaunchedEffect
         when (stage.phase) {
@@ -94,9 +98,8 @@ internal fun AppLaunchOverlay() {
                     target = landing
                     press.snapTo(1f)
                     host.markReturnPlayed()
-                    coroutineScope {
-                        launch { host.runGrid(outward = false) }
-                        growth.animateTo(0f, tween(LaunchMotion.CARD_RETURN_MS, easing = LaunchMotion.AccelerateDecelerate))
+                    host.runGrid(outward = false) { elapsed, maxRing ->
+                        returnRemaining = LaunchMotion.synchronizedReturnRemaining(maxRing, elapsed)
                     }
                 }
                 host.finish(stage.generation)
@@ -114,7 +117,7 @@ internal fun AppLaunchOverlay() {
         if (icon.width <= 0f || icon.height <= 0f) return@Canvas
         val fullX = size.width / icon.width
         val fullY = size.height / icon.height
-        val g = growth.value.coerceIn(0f, 1f)
+        val g = (if (target != null) returnRemaining else growth.value).coerceIn(0f, 1f)
         val scaleX = press.value + (fullX - press.value) * g
         val scaleY = press.value + (fullY - press.value) * g
         val width = icon.width * scaleX
@@ -128,7 +131,7 @@ internal fun AppLaunchOverlay() {
         val outline = iconOutline(width, height, pending.source.corner * remaining)
         translate(centerX - width / 2f, centerY - height / 2f) {
             clipPath(outline) {
-                drawRect(Color.White, size = Size(width, height))
+                drawRect(Tokens.AppCardColor, size = Size(width, height))
                 // The icon stretches with the card, as in the reference ImageView scale.
                 drawImage(
                     pending.image,

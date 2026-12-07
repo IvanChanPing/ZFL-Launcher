@@ -8,9 +8,9 @@ import kotlin.math.cos
 /**
  * Purpose: the tuned timing of the app open/return motion, kept as plain numbers.
  * Invocation: AppLaunchOverlay (card), AppLaunchTransitions (grid clock), IconGrid and the dock.
- * Contract: values match the approved launcher-combined-animations runtime exactly: the card
- * presses to 0.84 then grows (150 + 150 ms) and returns in 300 ms, all AccelerateDecelerate;
- * sibling icons fly outward over 450 ms and back in by ring; the dock rises after 300 ms.
+ * Contract: the card presses to 0.84 then grows (150 + 150 ms, AccelerateDecelerate); sibling
+ * icons fly outward over 450 ms and back in by ring; the dock rises after 300 ms. On return the
+ * card has no clock of its own: it follows the outer ring's curve and lands on the grid's last frame.
  * All times are milliseconds and scale with the system animator duration setting.
  * Verification: AppLaunchSequenceTest covers the pure functions; pixels need a device.
  * Visual: center icons settle first, outer rings later, dock last.
@@ -19,8 +19,6 @@ internal object LaunchMotion {
     const val PRESS_SCALE = 0.84f
     /** Half of ValueAnimator's 300 ms default, per stage (press, then grow). */
     const val CARD_STAGE_MS = 150
-    /** The card's return uses the full 300 ms default. */
-    const val CARD_RETURN_MS = 300
     const val OPEN_MS = 450
     const val STRIP_START_MS = 300
     const val RETURN_DELAY_MS = 35L
@@ -63,6 +61,20 @@ internal object LaunchMotion {
         val inverse = 1f - clamp((elapsed - delay(ring)) / duration(ring))
         val square = inverse * inverse
         return square * square * square * square
+    }
+
+    /**
+     * Card return progress (1 = full screen, 0 = on its icon) at [elapsed] ms of the grid return.
+     * Uses the outer ring's curve; the scene ends before that ring's tail, so the tail is removed
+     * and the range renormalized. A sparse scene's 650 ms floor stretches only the card's sampling.
+     */
+    fun synchronizedReturnRemaining(maxRing: Int, elapsed: Float): Float {
+        val end = sceneDuration(maxRing)
+        if (elapsed <= 0f) return 1f
+        if (elapsed >= end) return 0f
+        val span = minOf(end, delay(maxRing) + duration(maxRing)).toFloat()
+        val tail = remaining(maxRing, span)
+        return clamp((remaining(maxRing, elapsed * span / end) - tail) / (1f - tail))
     }
 
     fun stripRemaining(elapsed: Float, sceneDuration: Int): Float {

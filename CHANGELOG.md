@@ -13,3 +13,7 @@
 - 2026-12-07 16:40 — Restore the app card open/return animation and make it match the approved demo: white card presses to 0.84 then fills the screen (150+150 ms), the tapped icon hides, sibling icons fly out/in by ring and the dock drops/rises; the card stays full until Home is paused, the app opens with a clip-reveal from the full card plus its icon splash, and on return the card waits for Home focus (35 ms min, 48 ms stable) then shrinks into the icon (300 ms). Fixes the Home flash, the second app zoom, the overlap with the closing app, the visible duplicate icon and the dark border. ZFL's resume zoom is skipped only when the card return plays. Host tests updated; Android build and on-device look pending.
 
 - Restores the white app card open/return animation (press to 0.84, fill screen, clip-reveal launch with icon splash, focus-gated 300 ms shrink back into the icon), and skips ZFL's resume zoom only when the card return plays.
+
+- 2026-12-07 17:15 — App card return now shares the sibling-icon clock (card lands on the grid's final frame, no separate 300 ms animator); card colour moved to Tokens.AppCardColor; comments no longer cite outside sources. Addresses the upstream closing review (Compose-only, no bitmaps/AndroidView, no hardcoded colour, no draw blocking, settle check, resume zoom kept as fallback). Host tests extended; Android build/device test pending.
+
+- App card return now runs on the same clock as the sibling icons and lands on the grid's final frame; the card colour comes from Tokens.AppCardColor.

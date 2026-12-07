@@ -78,22 +78,25 @@ internal class AppLaunchTransitions {
     private var gridDuration = 0
 
     /**
-     * Purpose: one linear clock for the sibling icons and dock, as in the reference runtime.
+     * Purpose: one linear clock for the sibling icons, dock and (on return) the app card.
      * Invocation: AppLaunchOverlay, in parallel with the card (outward on open, inward on return).
      * Contract: picks the visible home grid; none visible = no sibling motion. Cancellation
      * (new tap, pause, rotation) always restores every cell. Reads happen in draw only.
      */
-    suspend fun runGrid(outward: Boolean) {
+    suspend fun runGrid(outward: Boolean, onFrame: (elapsed: Float, maxRing: Int) -> Unit = { _, _ -> }) {
         val root = rootBounds.current()
-        val scene = scenes.firstOrNull { val b = it.bounds.current(); b.width > 0f && root.contains(b.center) } ?: return
-        gridDuration = LaunchMotion.sceneDuration(scene.maxRing)
+        val scene = scenes.firstOrNull { val b = it.bounds.current(); b.width > 0f && root.contains(b.center) }
+        if (scene == null && outward) return
+        val maxRing = scene?.maxRing ?: 0
+        gridDuration = LaunchMotion.sceneDuration(maxRing)
         val length = if (outward) LaunchMotion.OPEN_MS else gridDuration
         gridElapsed = 0f
         activeScene = scene
-        gridMode = if (outward) GridMotion.Out else GridMotion.In
+        if (scene != null) gridMode = if (outward) GridMotion.Out else GridMotion.In
         try {
             animate(0f, length.toFloat(), animationSpec = tween(length, easing = LinearEasing)) { value, _ ->
                 gridElapsed = value
+                onFrame(value, maxRing)
             }
         } finally {
             gridMode = GridMotion.None

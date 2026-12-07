@@ -313,7 +313,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
         val source = bounds.toAndroidRect()
         val options = if (fromOverlay) {
             // The app card already fills the screen: reveal the app from that full card (no
-            // second zoom) and show its icon splash over it, as the reference runtime does.
+            // second zoom) and show its icon splash over it.
             val root = window.decorView
             ActivityOptions.makeClipRevealAnimation(root, 0, 0, maxOf(1, root.width), maxOf(1, root.height)).apply {
                 if (Build.VERSION.SDK_INT >= 33) setSplashScreenStyle(android.window.SplashScreen.SPLASH_SCREEN_STYLE_ICON)

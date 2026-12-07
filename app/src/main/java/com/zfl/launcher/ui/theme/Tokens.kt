@@ -79,6 +79,8 @@ object Tokens {
     const val GlassStrokeBottomAlpha = 0.5f
 
     val MenuBackground = Color(0xF21C1C1E)
+    /** Opaque app card that grows from a tapped icon and lands back on it (AppLaunchOverlay). */
+    val AppCardColor = Color(0xFFFFFFFF)
     val MenuStroke = Color.White.copy(alpha = 0.16f)
     val MenuWidth = 230.dp
     val MenuItemHeight = 40.dp

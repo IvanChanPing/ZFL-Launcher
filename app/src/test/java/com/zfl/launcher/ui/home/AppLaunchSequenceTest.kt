@@ -121,5 +121,17 @@ class AppLaunchSequenceTest {
         assertEquals(0f, LaunchMotion.remaining(2, 1100f), 0f)
         assertEquals(1f, LaunchMotion.stripRemaining(299f, 1015), 0f)
         assertEquals(0.5f, LaunchMotion.AccelerateDecelerate.transform(0.5f), 1e-6f)
+        // The card starts full, lands exactly when the grid ends, and never moves backwards.
+        for (ring in 0..6) {
+            val end = LaunchMotion.sceneDuration(ring)
+            assertEquals(1f, LaunchMotion.synchronizedReturnRemaining(ring, 0f), 0f)
+            assertEquals(0f, LaunchMotion.synchronizedReturnRemaining(ring, end.toFloat()), 0f)
+            var last = 1f
+            for (t in 0..end step 5) {
+                val r = LaunchMotion.synchronizedReturnRemaining(ring, t.toFloat())
+                assertTrue(r <= last + 1e-6f)
+                last = r
+            }
+        }
     }
 }
