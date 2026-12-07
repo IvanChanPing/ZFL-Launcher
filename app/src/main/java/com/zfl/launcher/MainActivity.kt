@@ -15,6 +15,7 @@ import android.app.SearchManager
 import android.app.WallpaperColors
 import android.app.WallpaperManager
 import android.content.Context
+import android.content.res.Configuration
 import android.content.Intent
 import android.os.Build
 import android.content.pm.LauncherApps
@@ -60,6 +61,8 @@ import com.zfl.launcher.ui.glass.isLiquidGlassReady
 import com.zfl.launcher.ui.glass.resolveGlassMode
 import com.zfl.launcher.ui.glass.LocalGlassStyle
 import com.zfl.launcher.ui.home.HomeScreen
+import com.zfl.launcher.ui.home.AppLaunchTransitions
+import com.zfl.launcher.ui.home.LocalAppLaunchTransitions
 import com.zfl.launcher.ui.home.LauncherActions
 import com.zfl.launcher.ui.icon.BadgeSource
 import com.zfl.launcher.ui.icon.IconLoader
@@ -78,6 +81,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
 
     private val vm: LauncherViewModel by viewModels()
     private val launcherApps: LauncherApps by lazy { getSystemService(LauncherApps::class.java) }
+    private val appTransitions = AppLaunchTransitions()
 
     /** Photo widget waiting for the picker result; kept across process death. */
     private var pendingPhotoWidget: String? = null
@@ -144,6 +148,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
                 LocalGlassStyle provides settings.glassStyle(),
                 LocalGlassLight provides glassLight,
                 LocalAccent provides AccentColors.resolve(settings.dynamicColor, iconLoader.wallpaperColor),
+                LocalAppLaunchTransitions provides appTransitions,
             ) {
                 HomeScreen(vm, actions = this)
             }
@@ -193,6 +198,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
             leftHome = false
             vm.returnedHome.tryEmit(Unit)
         }
+        appTransitions.resume()
     }
 
     override fun onStart() {
@@ -202,6 +208,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
     }
 
     override fun onStop() {
+        appTransitions.pause()
         super.onStop()
         vm.appWidgets.stopListening()
         leftHome = true
@@ -243,8 +250,24 @@ class MainActivity : ComponentActivity(), LauncherActions {
     }
 
     override fun onDestroy() {
+        appTransitions.dispose()
         WallpaperManager.getInstance(this).removeOnColorsChangedListener(wallpaperListener)
         super.onDestroy()
+    }
+
+    /** Purpose: revoke pending taps on actual departure/configuration change.
+     * Invocation: Activity callbacks. Contract: issued launches can return; unissued work cannot
+     * run after interruption. Verification: host state tests; device lifecycle acceptance pending.
+     * Visual: no stale card survives a rotation or a canceled opening.
+     */
+    override fun onPause() {
+        appTransitions.pause()
+        super.onPause()
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        appTransitions.reset()
+        super.onConfigurationChanged(newConfig)
     }
 
     // region LauncherActions
@@ -261,9 +284,26 @@ class MainActivity : ComponentActivity(), LauncherActions {
     }
 
     override fun launch(app: AppInfo, bounds: Rect) {
+        appTransitions.reset()
+        launchApp(app, bounds, fromOverlay = false)
+    }
+
+    override fun launchFromIcon(app: AppInfo, bounds: Rect) {
+        if (vm.settings.state.value.openCloseAnimation && app.packageName != packageName &&
+            appTransitions.start(app, bounds) { launchApp(app, bounds, fromOverlay = true) }) return
+        launch(app, bounds)
+    }
+
+    /** Purpose: retain the sole profile-aware dispatch route after the optional Compose card.
+     * Invocation: launch directly or generation-checked overlay completion. Contract: validate
+     * the activity again at dispatch; return success to the transition owner and record once.
+     * Verification: source inspection; Android launch acceptance pending. Visual: overlay handoff
+     * suppresses a duplicate system zoom; other launch sources retain their original options.
+     */
+    private fun launchApp(app: AppInfo, bounds: Rect, fromOverlay: Boolean): Boolean {
         vm.launchStats.recordLaunch(app.key)
         val source = bounds.toAndroidRect()
-        val options = if (vm.settings.state.value.openCloseAnimation) {
+        val options = if (vm.settings.state.value.openCloseAnimation && !fromOverlay) {
             // The app grows out of its icon.
             ActivityOptions.makeScaleUpAnimation(
                 window.decorView, source.left, source.top, source.width(), source.height(),
@@ -271,12 +311,13 @@ class MainActivity : ComponentActivity(), LauncherActions {
         } else {
             ActivityOptions.makeCustomAnimation(this, 0, 0).toBundle()
         }
-        runCatching {
+        return runCatching {
             if (launcherApps.isActivityEnabled(app.component, app.user)) {
                 launcherApps.startMainActivity(app.component, app.user, source, options)
                 if (app.packageName != packageName) homeIntents.appLaunched()
-            }
-        }
+                true
+            } else false
+        }.getOrDefault(false)
     }
 
     override fun launchShortcut(shortcut: ShortcutInfo, bounds: Rect) {
