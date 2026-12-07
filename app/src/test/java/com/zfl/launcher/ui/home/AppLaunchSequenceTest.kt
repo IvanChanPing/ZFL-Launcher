@@ -120,22 +120,20 @@ class AppLaunchSequenceTest {
         assertEquals(1f, LaunchMotion.remaining(2, 0f), 0f)
         assertEquals(0f, LaunchMotion.remaining(2, 1115f), 0f) // 45 + 1070
         assertEquals(1f, LaunchMotion.stripRemaining(299f, 1015), 0f)
-        assertEquals(0.5f, LaunchMotion.AccelerateDecelerate.transform(0.5f), 1e-6f)
-        // Every card (centre, edge or dock) closes on the centre ring's curve, stretched.
-        val cardEnd = kotlin.math.ceil(350f * LaunchMotion.CARD_CLOSE_STRETCH).toInt()
-        for (maxRing in 0..6) {
-            assertTrue(cardEnd <= LaunchMotion.sceneDuration(maxRing))
-            assertEquals(1f, LaunchMotion.cardReturnRemaining(maxRing, 0f), 0f)
-            assertEquals(0f, LaunchMotion.cardReturnRemaining(maxRing, cardEnd.toFloat()), 0f)
-            var last = 1f
-            for (t in 0..cardEnd step 5) {
-                val r = LaunchMotion.cardReturnRemaining(maxRing, t.toFloat())
-                assertTrue(r <= last + 1e-6f)
-                last = r
-            }
+        // Every card (centre, edge or dock) closes over the tuned close time on the eased curve.
+        val cardEnd = LaunchMotion.cardCloseMs
+        assertEquals(525, cardEnd)
+        assertEquals(1f, LaunchMotion.cardReturnRemaining(0f), 0f)
+        assertEquals(0f, LaunchMotion.cardReturnRemaining(cardEnd.toFloat()), 0f)
+        var last = 1f
+        for (t in 0..cardEnd step 5) {
+            val r = LaunchMotion.cardReturnRemaining(t.toFloat())
+            assertTrue(r <= last + 1e-6f)
+            last = r
         }
+        // Eased: it starts gently (less than a tenth of the way after 5% of the time).
+        assertTrue(LaunchMotion.cardReturnRemaining(cardEnd * 0.05f) > 0.9f)
         assertEquals(350f, LaunchMotion.delay(0).toFloat() + LaunchMotion.duration(0), 0f)
-        assertTrue(LaunchMotion.cardReturnRemaining(3, 350f) > 0f)
     }
 
     @Test fun cardTurnsFromIconToColourPastHalfway() {

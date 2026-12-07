@@ -1,28 +1,27 @@
 package com.zfl.launcher.ui.home
 
-import androidx.compose.animation.core.Easing
-import kotlin.math.PI
+import com.zfl.launcher.settings.LaunchTuning
 import kotlin.math.abs
-import kotlin.math.cos
 
 /**
  * Purpose: the tuned timing of the app open/return motion, kept as plain numbers.
  * Invocation: AppLaunchOverlay (card), AppLaunchTransitions (grid clock), IconGrid and the dock.
- * Contract: the card presses to 0.84 then grows (150 + 150 ms, AccelerateDecelerate); sibling
- * icons fly outward over 450 ms and back in by ring; the dock rises after 300 ms. On return the
- * card has no clock of its own: wherever its icon sits it closes on the centre ring's curve.
+ * Contract: the card presses then grows (Settings → Animation tuning, [tuning]; defaults 0.84,
+ * 225 + 225 ms on a cubic-bezier ease); sibling icons fly outward over 450 ms and back in by ring;
+ * the dock drops after 300 ms. On return the card has its own eased curve ([cardReturnRemaining]).
  * All times are milliseconds and scale with the system animator duration setting.
  * Verification: AppLaunchSequenceTest covers the pure functions; pixels need a device.
  * Visual: center icons settle first, outer rings later, dock last.
  */
 internal object LaunchMotion {
-    const val PRESS_SCALE = 0.84f
-    /** Per open stage (press, then grow); 225 ms each (was 150) for a slower open. */
-    const val CARD_STAGE_MS = 225
-    /** A grid icon's card return runs its own ring's curve stretched by this (slower close). */
-    const val CARD_CLOSE_STRETCH = 1.5f
-    const val OPEN_MS = 450
-    const val STRIP_START_MS = 300
+    /** Live values from Settings → Animation tuning; AppLaunchOverlay keeps this current. */
+    @Volatile
+    var tuning: LaunchTuning = LaunchTuning()
+    private const val BASE_OPEN_MS = 450
+    private const val BASE_FLOOR_MS = 650
+    /** Sibling icons' outward time, scaled by the icon timing. */
+    val OPEN_MS: Int get() = (BASE_OPEN_MS * tuning.iconTime).toInt().coerceAtLeast(1)
+    val STRIP_START_MS: Int get() = tuning.dockDelayMs.toInt()
     const val RETURN_DELAY_MS = 35L
     /** Geometry must stay ready across two observations at least this far apart. */
     const val SETTLE_MS = 48L
@@ -34,12 +33,9 @@ internal object LaunchMotion {
     private val DELAYS = intArrayOf(0, 30, 45, 45, 45, 45, 45)
     private val DURATIONS = intArrayOf(350, 750, 1070, 1310, 1470, 1550, 1550)
 
-    /** Android's AccelerateDecelerateInterpolator as a Compose easing. */
-    val AccelerateDecelerate = Easing { x -> (cos((x + 1) * PI) / 2.0 + 0.5).toFloat() }
-
     fun clamp(x: Float): Float = x.coerceIn(0f, 1f)
-    fun delay(ring: Int): Int = DELAYS[ring.coerceIn(0, 6)]
-    fun duration(ring: Int): Int = DURATIONS[ring.coerceIn(0, 6)]
+    fun delay(ring: Int): Int = (DELAYS[ring.coerceIn(0, 6)] * tuning.iconTime).toInt()
+    fun duration(ring: Int): Int = (DURATIONS[ring.coerceIn(0, 6)] * tuning.iconTime).toInt().coerceAtLeast(1)
 
     fun centerRow(columns: Int, rows: Int): Int {
         if (columns == 4 && rows in 4..6) return if (rows == 6) 2 else 1
@@ -55,8 +51,8 @@ internal object LaunchMotion {
     }
 
     fun sceneDuration(maxRing: Int): Int {
-        val reference = delay(maxRing) + duration(maxRing) - 500
-        return if (reference > STRIP_START_MS) reference else 650
+        val reference = delay(maxRing) + duration(maxRing) - (500 * tuning.iconTime).toInt()
+        return if (reference > STRIP_START_MS) reference else (BASE_FLOOR_MS * tuning.iconTime).toInt()
     }
 
     fun remaining(ring: Int, elapsed: Float): Float {
@@ -67,17 +63,19 @@ internal object LaunchMotion {
 
     /**
      * Card return progress (1 = full screen, 0 = on its icon) at [elapsed] ms of the grid return.
-     * Every card, centre, edge or dock, closes on the centre ring's curve stretched by
-     * [CARD_CLOSE_STRETCH] (about 525 ms), so edge icons no longer wait for their slow outer ring;
-     * capped at the scene end. The icons around it keep their own ring timing.
+     * Every card, centre, edge or dock, closes over [LaunchTuning.closeMs] (525 ms) on the eased
+     * close curve ([LaunchTuning.closeEasing], cubic-bezier 0.4, 0, 0.2, 1): it starts gently and
+     * lands softly. The icons around it keep their own ring timing.
      */
-    fun cardReturnRemaining(maxRing: Int, elapsed: Float): Float {
-        val end = minOf(sceneDuration(maxRing).toFloat(), (delay(0) + duration(0)) * CARD_CLOSE_STRETCH)
+    fun cardReturnRemaining(elapsed: Float): Float {
+        val end = cardCloseMs.toFloat()
         if (elapsed <= 0f) return 1f
         if (elapsed >= end) return 0f
-        val tail = remaining(0, end / CARD_CLOSE_STRETCH)
-        return clamp((remaining(0, elapsed / CARD_CLOSE_STRETCH) - tail) / (1f - tail))
+        return 1f - tuning.closeEasing.transform(elapsed / end)
     }
+
+    /** Length of the card's close, in ms. */
+    val cardCloseMs: Int get() = tuning.closeMs.toInt().coerceAtLeast(1)
 
     /**
      * App card colour change: 0 = the icon, 1 = the splash colour, rising linearly between growth

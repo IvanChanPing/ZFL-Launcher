@@ -101,7 +101,8 @@ internal class AppLaunchTransitions {
         if (scene == null && outward) return
         val maxRing = scene?.maxRing ?: 0
         gridDuration = LaunchMotion.sceneDuration(maxRing)
-        val length = if (outward) LaunchMotion.OPEN_MS else gridDuration
+        // Inward, the clock also runs until the app card has closed (its own tuned length).
+        val length = if (outward) LaunchMotion.OPEN_MS else maxOf(gridDuration, LaunchMotion.cardCloseMs)
         gridElapsed = 0f
         activeScene = scene
         if (scene != null) gridMode = if (outward) GridMotion.Out else GridMotion.In
@@ -125,7 +126,7 @@ internal class AppLaunchTransitions {
     fun cellScale(ring: Int): Float {
         if (gridMode == GridMotion.None) return 1f
         val remaining = if (gridMode == GridMotion.Out && gridElapsed == 0f) 0f else LaunchMotion.remaining(ring, gridTime())
-        return 1f + (6 - ring) * remaining
+        return 1f + (6 - ring) * remaining * LaunchMotion.tuning.iconSpread
     }
 
     /** Inward, a ring is not drawn until its delay has passed. */

@@ -7,6 +7,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -22,6 +23,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import com.zfl.launcher.settings.LocalSettingsState
 import com.zfl.launcher.ui.shape.iconOutline
 import com.zfl.launcher.ui.theme.Tokens
@@ -34,17 +36,16 @@ import kotlin.math.roundToInt
  * Purpose: the white "app card" open/return animation (Settings → open/close animation).
  * Invocation: HomeScreen's last child, above HomeOverlays. Started by MainActivity.launchFromIcon.
  * Sequence:
- *  1. Tap: the tapped icon hides; the icon itself presses to 0.84 (150 ms), then grows to fill
- *     the screen (150 ms), both AccelerateDecelerate. From halfway (Tokens.AppCardFadeStart) the
- *     growing icon turns into the app's splash colour, solid by Tokens.AppCardFadeEnd. Sibling
- *     icons fly outward.
+ *  1. Tap: the tapped icon hides; the icon itself presses (0.84, 225 ms), then grows to fill the
+ *     screen (225 ms), both on the tuned open ease. From halfway (LaunchTuning.colorStart) the
+ *     growing icon turns into the app's splash colour, solid by LaunchTuning.colorEnd. Sibling
+ *     icons fly outward. Every number here is a slider in Settings → Animation tuning.
  *  2. Full card: the app is launched with a clip-reveal from the full-screen card and the icon
  *     splash style, so the app's splash appears over the card. The card STAYS full while Home is
  *     paused/stopped (removing it at dispatch flashed Home before the app drew).
  *  3. Return: the card stays full until Home is resumed, focused and laid out (35 ms minimum,
  *     48 ms stable), then shrinks into the icon while siblings fly back in by ring, on ONE
- *     clock: the card follows its own icon's ring curve and lands with that ring (dock icons:
- *     the outer ring's curve, landing on the grid's final frame).
+ *     clock: the card closes over LaunchTuning.closeMs (525 ms) on its eased close curve.
  * Contract: generation-checked; a new tap, pause before dispatch, rotation or disposal never
  * dispatches an old tap. If Home is not paused within 3 s of dispatch the card is released.
  * Verification: host sequence/readiness tests; Android build + on-device look still required.
@@ -55,10 +56,13 @@ import kotlin.math.roundToInt
  */
 @Composable
 internal fun AppLaunchOverlay() {
+    val settings = LocalSettingsState.current
+    // Settings → Animation tuning: every timing, curve and look value of this motion.
+    val tune = settings.launchTuning
+    SideEffect { LaunchMotion.tuning = tune }
     val host = LocalAppLaunchTransitions.current ?: return
     val stage = host.stage
     val request = host.request
-    val settings = LocalSettingsState.current
     // Card geometry: scale = lerp(press, full screen, growth); position follows growth.
     val press = remember(stage.generation) { Animatable(1f) }
     val growth = remember(stage.generation) { Animatable(if (stage.phase == AppLaunchPhase.Opening) 0f else 1f) }
@@ -76,8 +80,8 @@ internal fun AppLaunchOverlay() {
                 }
                 coroutineScope {
                     val siblings = launch { host.runGrid(outward = true) }
-                    press.animateTo(LaunchMotion.PRESS_SCALE, tween(LaunchMotion.CARD_STAGE_MS, easing = LaunchMotion.AccelerateDecelerate))
-                    growth.animateTo(1f, tween(LaunchMotion.CARD_STAGE_MS, easing = LaunchMotion.AccelerateDecelerate))
+                    press.animateTo(tune.pressScale, tween(tune.pressMs.toInt(), easing = tune.openEasing))
+                    growth.animateTo(1f, tween(tune.growMs.toInt(), easing = tune.openEasing))
                     withFrameNanos { } // Present the full card before the app is started over it.
                     host.dispatch(stage.generation)
                     siblings.cancel()
@@ -107,8 +111,8 @@ internal fun AppLaunchOverlay() {
                     target = landing
                     press.snapTo(1f)
                     host.markReturnPlayed()
-                    host.runGrid(outward = false) { elapsed, maxRing ->
-                        returnRemaining = LaunchMotion.cardReturnRemaining(maxRing, elapsed)
+                    host.runGrid(outward = false) { elapsed, _ ->
+                        returnRemaining = LaunchMotion.cardReturnRemaining(elapsed)
                     }
                 }
                 host.finish(stage.generation)
@@ -135,15 +139,16 @@ internal fun AppLaunchOverlay() {
         val centerX = icon.center.x + (size.width / 2f - icon.center.x) * g
         val centerY = icon.center.y + (size.height / 2f - icon.center.y) * g
         // The card IS the icon: one uniform scale that covers the card (cropped on the long axis,
-        // never stretched). From AppCardFadeStart it changes into the splash colour while it keeps
+        // never stretched). From LaunchTuning.colorStart it changes into the splash colour while it keeps
         // growing; no separate colour card grows behind it. Close runs the same path in reverse.
-        val fade = LaunchMotion.cardColorFade(g, Tokens.AppCardFadeStart, Tokens.AppCardFadeEnd)
+        val fade = LaunchMotion.cardColorFade(g, tune.colorStart, tune.colorEnd)
         // Corners are never sharp: they ease from the icon's rounding to the phone screen's corner
         // radius (Display rounded corner, else Tokens.AppCardScreenCorner), never sharper than the
         // enlarged icon's own corner so its masked corners never show Home.
         val short = minOf(width, height)
-        val screenCorner = view.rootWindowInsets?.getRoundedCorner(RoundedCorner.POSITION_TOP_LEFT)?.radius
-            ?.toFloat()?.takeIf { it > 0f } ?: Tokens.AppCardScreenCorner.toPx()
+        val screenCorner = if (tune.screenCornerDp >= 0.5f) tune.screenCornerDp.dp.toPx()
+            else view.rootWindowInsets?.getRoundedCorner(RoundedCorner.POSITION_TOP_LEFT)?.radius
+                ?.toFloat()?.takeIf { it > 0f } ?: Tokens.AppCardScreenCorner.toPx()
         val cornerPx = LaunchMotion.cardCornerPx(
             growth = g,
             startPx = minOf(icon.width, icon.height) * press.value * pending.source.corner,
