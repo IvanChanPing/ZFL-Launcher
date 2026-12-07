@@ -81,6 +81,8 @@ object Tokens {
     val MenuBackground = Color(0xF21C1C1E)
     /** App card fallback when an app's splash colour is unknown (AppLaunchOverlay, SplashColors). */
     val AppCardColor = Color(0xFFFFFFFF)
+    /** Largest icon on the app card: the platform splash icon size (icon with background). */
+    val AppCardIconMax = 240.dp
     val MenuStroke = Color.White.copy(alpha = 0.16f)
     val MenuWidth = 230.dp
     val MenuItemHeight = 40.dp

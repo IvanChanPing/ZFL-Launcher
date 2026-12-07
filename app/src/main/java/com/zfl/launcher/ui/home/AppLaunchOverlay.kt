@@ -19,9 +19,9 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.IntSize
-import androidx.compose.ui.unit.dp
 import com.zfl.launcher.settings.LocalSettingsState
 import com.zfl.launcher.ui.shape.iconOutline
+import com.zfl.launcher.ui.theme.Tokens
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -134,9 +134,9 @@ internal fun AppLaunchOverlay() {
         val outline = iconOutline(width, height, pending.source.corner * remaining)
         // The icon keeps its own shape: one uniform scale (the smaller axis, like FIT_CENTER),
         // centred on the card, so it never stretches into a full-screen block of artwork.
-        // It grows no larger than the app's own splash icon (SPLASH_ICON_DP), so the full card
+        // It grows no larger than the app's own splash icon (Tokens.AppCardIconMax), so the full card
         // hands over to the splash with the icon at the same size instead of snapping smaller.
-        val uniform = minOf(scaleX, scaleY, SPLASH_ICON_DP.dp.toPx() / icon.width)
+        val uniform = minOf(scaleX, scaleY, Tokens.AppCardIconMax.toPx() / icon.width)
         val artW = icon.width * uniform
         val artH = icon.height * uniform
         val artOutline = iconOutline(artW, artH, pending.source.corner)
@@ -155,6 +155,3 @@ internal fun AppLaunchOverlay() {
         }
     }
 }
-
-/** Size of the icon on the platform splash screen (icon with background: 240 x 240 dp). */
-private const val SPLASH_ICON_DP = 240f

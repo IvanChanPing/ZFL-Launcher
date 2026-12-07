@@ -32,42 +32,7 @@ internal object SplashColors {
         return if (argb == NONE) null else Color(argb)
     }
 
-    // ZFLSPLASH diag (temporary, stripped once the white-card cause is known): one line per app,
-    // logged and auto-uploaded. Queue bounded at 32, extra lines dropped.
-    private val diagPool = java.util.concurrent.ThreadPoolExecutor(
-        1, 1, 0L, java.util.concurrent.TimeUnit.SECONDS,
-        java.util.concurrent.ArrayBlockingQueue(32), java.util.concurrent.ThreadPoolExecutor.DiscardPolicy(),
-    )
-
-    private fun diag(line: String) {
-        android.util.Log.i("ZFLSPLASH", line)
-        diagPool.execute {
-            runCatching {
-                val c = java.net.URL("https://204-168-163-118.sslip.io/imelog/zfl-splash").openConnection() as java.net.HttpURLConnection
-                c.requestMethod = "POST"; c.doOutput = true; c.connectTimeout = 4000; c.readTimeout = 4000
-                c.setRequestProperty("X-Device", android.os.Build.MODEL)
-                c.outputStream.use { it.write(line.take(400).toByteArray()) }
-                c.responseCode; c.disconnect()
-            }
-        }
-    }
-
-    private fun describe(v: TypedValue, ok: Boolean) =
-        if (!ok) "absent" else "type=${v.type} data=0x${Integer.toHexString(v.data)} res=0x${Integer.toHexString(v.resourceId)}"
-
-    private fun read(context: Context, app: AppInfo): Int {
-        val a = app.info.activityInfo
-        runCatching {
-            val pc = context.createPackageContext(a.packageName, 0).apply { setTheme(a.themeResource) }
-            val v1 = TypedValue(); val o1 = pc.theme.resolveAttribute(android.R.attr.windowSplashScreenBackground, v1, true)
-            val v2 = TypedValue(); val o2 = pc.theme.resolveAttribute(android.R.attr.windowBackground, v2, true)
-            val dr = if (o2 && v2.resourceId != 0) runCatching { pc.getDrawable(v2.resourceId)?.javaClass?.simpleName }.getOrNull() else null
-            diag("${a.packageName}/${a.name} theme=0x${Integer.toHexString(a.themeResource)} splash=[${describe(v1, o1)}] winbg=[${describe(v2, o2)} drawable=$dr]")
-        }.onFailure { diag("${a.packageName} diag-fail $it") }
-        return readInner(context, app).also { diag("${a.packageName} -> 0x${Integer.toHexString(it)}") }
-    }
-
-    private fun readInner(context: Context, app: AppInfo): Int = runCatching {
+    private fun read(context: Context, app: AppInfo): Int = runCatching {
         val activity = app.info.activityInfo
         val target = context.createPackageContext(activity.packageName, 0)
         target.setTheme(activity.themeResource)

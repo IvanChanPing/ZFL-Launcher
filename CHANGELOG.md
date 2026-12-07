@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-07 23:40 — Removed the temporary splash-colour logging (no more uploads to the box). The card icon size limit (240 dp) now lives in Tokens as AppCardIconMax, per the project rule that sizes come from Tokens.
+
 - 2026-12-07 23:05 — Back to the per-icon close (each card lands with its own ring of icons): the "land with the first ring" close felt too fast on the phone, so it and its live close-time tuning are undone. The icon on the app card now grows only to the size of the app's own splash icon (240 dp) instead of the full screen width, so it no longer jumps smaller when the app appears (phone recordings: card icon was about 1.9x the splash icon).
 
 - 2026-12-07 23:40 — Faster close: the app card now shrinks on its own icon's ring curve and lands together with the icons around it, instead of following the outermost ring and waiting for the whole grid (a centre icon's card now lands at 350 ms, ring 1 at 780 ms; previously 855 ms on a 3-ring page). The other icons' fly-in timing is unchanged; dock icons keep the old card timing. Host test added.
