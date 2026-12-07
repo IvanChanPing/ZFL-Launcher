@@ -2,6 +2,7 @@ package com.zfl.launcher.ui.home
 
 import android.content.Context
 import android.graphics.drawable.ColorDrawable
+import androidx.annotation.StyleableRes
 import androidx.compose.ui.graphics.Color
 import com.zfl.launcher.data.AppInfo
 import kotlinx.coroutines.Dispatchers
@@ -22,8 +23,10 @@ import java.util.concurrent.ConcurrentHashMap
  * Verification: needs a device; host tests cannot resolve another app's theme.
  */
 internal object SplashColors {
-    // Ascending attribute ids, as obtainStyledAttributes requires.
-    private val ATTRS = intArrayOf(android.R.attr.windowBackground, android.R.attr.windowSplashScreenBackground)
+    // Ascending attribute ids, as obtainStyledAttributes requires; the indices below match it.
+    @StyleableRes private val ATTRS = intArrayOf(android.R.attr.windowBackground, android.R.attr.windowSplashScreenBackground)
+    @StyleableRes private const val WINDOW_BACKGROUND = 0
+    @StyleableRes private const val SPLASH_BACKGROUND = 1
     private const val NONE = 0
     private val cache = ConcurrentHashMap<String, Int>()
 
@@ -39,9 +42,9 @@ internal object SplashColors {
         target.setTheme(activity.themeResource)
         val values = target.obtainStyledAttributes(ATTRS)
         try {
-            val splash = values.getColor(1, NONE)
+            val splash = values.getColor(SPLASH_BACKGROUND, NONE)
             if (opaque(splash)) return@runCatching splash
-            val window = values.getDrawable(0)
+            val window = values.getDrawable(WINDOW_BACKGROUND)
             if (window is ColorDrawable && window.alpha == 255 && opaque(window.color)) window.color else NONE
         } finally {
             values.recycle()

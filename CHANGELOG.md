@@ -23,3 +23,5 @@
 - 2026-12-07 17:40 — App card now uses each app's own splash background colour (activity theme windowSplashScreenBackground, else a plain windowBackground; white token fallback), resolved off the main thread per visible icon and cached by component/user/app version/night mode, so the card blends straight into the app's splash. New SplashColors.kt. Device check pending.
 
 - App launch card now uses the app's own splash background colour (windowSplashScreenBackground, else a plain windowBackground, else white), resolved off the main thread and cached per component/user/version/night mode.
+
+- Fixes the lint failure in SplashColors by reading the window and splash background colours through named @StyleableRes indices instead of plain numbers.
