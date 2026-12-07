@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-07 21:40 — TEMPORARY diagnostics: SplashColors logs each app's theme, splash and window background values plus the resolved card colour (tag ZFLSPLASH) and uploads them to the box (imelog/zfl-splash), to find why the app card stays white. To be removed once the cause is fixed.
+
 - 2026-12-07 18:30 — Fixed preview signer, take two: d8eee9c's APK was still signed with a different key (938a09d0...), because writing ~/.android/debug.keystore did not reach the debug build. CI now passes the keystore path as ZFL_DEBUG_KEYSTORE_FILE and the debug signingConfig reads it explicitly (expected signer 2e32612d...d834).
 
 - 2026-12-07 17:55 — App card keeps the icon at its own shape: one uniform scale, centred on the card, instead of stretching the artwork to the whole card (the open and return showed a full-screen stretched icon in the 13:43 and 13:47 recordings; the demo shows a square, centred icon). Preview CI now restores a fixed debug keystore from the ZFL_DEBUG_KEYSTORE_BASE64 secret (signer SHA-256 2E:32:61:2D...D8:34), so each preview installs over the last one. Device look pending.
