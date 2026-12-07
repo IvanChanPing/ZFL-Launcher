@@ -135,7 +135,9 @@ class AppLaunchSequenceTest {
         }
         // A grid icon's card lands with its own ring: never later than the grid, earlier for inner rings.
         for (maxRing in 0..6) for (ring in 0..maxRing) {
-            val end = minOf(LaunchMotion.sceneDuration(maxRing), LaunchMotion.delay(ring) + LaunchMotion.duration(ring))
+            // The outer ring keeps the grid card (sparse scenes have a 650 ms floor); inner rings end with their ring.
+            val end = if (ring >= maxRing) LaunchMotion.sceneDuration(maxRing)
+                else minOf(LaunchMotion.sceneDuration(maxRing), LaunchMotion.delay(ring) + LaunchMotion.duration(ring))
             assertEquals(1f, LaunchMotion.cardReturnRemaining(ring, maxRing, 0f), 0f)
             assertEquals(0f, LaunchMotion.cardReturnRemaining(ring, maxRing, end.toFloat()), 0f)
             assertTrue(end <= LaunchMotion.sceneDuration(maxRing))
