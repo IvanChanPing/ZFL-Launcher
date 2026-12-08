@@ -20,8 +20,8 @@ import kotlin.math.roundToInt
  * Invocation: SettingsRoute.LaunchTuning, from the orange "Animation tuning" row in main settings.
  * Contract: each slider shows a one-line description under its title, keeps its dragged value
  * locally and saves once released; the home screen uses the new values on the next open/close.
- * "Reset to defaults" restores the shipped values. Labels are English-only (developer page,
- * translatable="false" in values/strings.xml).
+ * "Reset to defaults" restores the shipped values. Labels are in strings.xml, translated like
+ * the rest of the app (values-*/strings.xml).
  */
 @Composable
 fun LaunchTuningScreen(vm: SettingsViewModel, onBack: () -> Unit) {

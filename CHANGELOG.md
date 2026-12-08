@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-08 04:30 — Animation tuning page translated: all 41 labels and descriptions now exist in every app language (be, de, es, fr, it, ja, kk, pl, pt, ru, sr, tr, uk, zh-Hans) like the rest of the settings; the page ships in the same PR as the animation.
+
 - 2026-12-08 04:10 — Every slider on the Animation tuning page now has a one-line description under its title (labels kept in strings.xml, English only for this developer page). Review fixes: splash colours are read from the app as installed for the icon's own user (work-profile apps no longer fall back to white); the colour cache is bounded, keyed by the whole configuration, and no longer keeps transient failures; the card outline reuses one path instead of allocating every frame; the open/close timing defaults now live in Tokens (values unchanged); LauncherActions.launchFromIcon declares its Unit return type.
 
 - 2026-12-08 03:30 — New "Per-ring close" switch in Settings → Animation tuning → Close. When on, each app card closes with its own ring of icons like the earlier builds: the middle icon lands at the Close time, edge and dock icons later together with the icons around them (the close easing sliders are not used). Off (default) keeps the same eased close for every icon. Host tests cover both.
