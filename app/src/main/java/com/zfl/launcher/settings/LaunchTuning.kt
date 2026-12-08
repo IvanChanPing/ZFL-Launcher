@@ -3,6 +3,7 @@ package com.zfl.launcher.settings
 import android.content.SharedPreferences
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
+import com.zfl.launcher.ui.theme.Tokens
 
 /**
  * Purpose: every tunable number of the app open/close card animation (Settings → Animation tuning).
@@ -12,25 +13,25 @@ import androidx.compose.animation.core.Easing
  */
 data class LaunchTuning(
     /** Open, stage 1: the icon presses down. */
-    val pressMs: Float = 225f,
+    val pressMs: Float = Tokens.AppLaunchPressMs.toFloat(),
     /** Size the icon presses down to (1 = no press). */
-    val pressScale: Float = 0.84f,
+    val pressScale: Float = Tokens.AppLaunchPressScale,
     /** Open, stage 2: the card grows to full screen. */
-    val growMs: Float = 225f,
+    val growMs: Float = Tokens.AppLaunchGrowMs.toFloat(),
     val openX1: Float = 0.37f,
     val openY1: Float = 0f,
     val openX2: Float = 0.63f,
     val openY2: Float = 1f,
     /** Close: the card shrinks back into its icon. */
-    val closeMs: Float = 525f,
+    val closeMs: Float = Tokens.AppLaunchCloseMs.toFloat(),
     val closeX1: Float = 0.4f,
     val closeY1: Float = 0f,
     val closeX2: Float = 0.2f,
     val closeY2: Float = 1f,
     /** Card growth (0 = icon, 1 = full screen) where the icon starts turning into the splash colour. */
-    val colorStart: Float = 0.5f,
+    val colorStart: Float = Tokens.AppCardFadeStart,
     /** Card growth where it is fully the splash colour. */
-    val colorEnd: Float = 0.85f,
+    val colorEnd: Float = Tokens.AppCardFadeEnd,
     /** Corner radius at full screen in dp; 0 = the phone screen's own corner. */
     val screenCornerDp: Float = 0f,
     /** Speed of the other icons flying out and back in (2 = twice as long). */
@@ -38,7 +39,7 @@ data class LaunchTuning(
     /** How far the other icons fly out (0 = they stay put). */
     val iconSpread: Float = 1f,
     /** When the dock starts to drop away, in ms (before the icon timing above). */
-    val dockDelayMs: Float = 300f,
+    val dockDelayMs: Float = Tokens.AppLaunchDockDelayMs.toFloat(),
     /**
      * Per-ring close: each card shrinks on its own icon's ring curve (centre fast, edge and dock
      * slower, landing with the icons around it), scaled by [closeMs]; the close easing is not used.

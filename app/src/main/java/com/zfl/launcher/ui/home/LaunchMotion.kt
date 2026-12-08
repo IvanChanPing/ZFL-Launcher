@@ -1,6 +1,7 @@
 package com.zfl.launcher.ui.home
 
 import com.zfl.launcher.settings.LaunchTuning
+import com.zfl.launcher.ui.theme.Tokens
 import kotlin.math.abs
 
 /**
@@ -17,21 +18,12 @@ internal object LaunchMotion {
     /** Live values from Settings → Animation tuning; AppLaunchOverlay keeps this current. */
     @Volatile
     var tuning: LaunchTuning = LaunchTuning()
-    private const val BASE_OPEN_MS = 450
-    private const val BASE_FLOOR_MS = 650
-    /** Sibling icons' outward time, scaled by the icon timing. */
-    val OPEN_MS: Int get() = (BASE_OPEN_MS * tuning.iconTime).toInt().coerceAtLeast(1)
+    /** Sibling icons' outward time (Tokens.AppLaunchSpreadMs), scaled by the icon timing. */
+    val OPEN_MS: Int get() = (Tokens.AppLaunchSpreadMs * tuning.iconTime).toInt().coerceAtLeast(1)
     val STRIP_START_MS: Int get() = tuning.dockDelayMs.toInt()
-    const val RETURN_DELAY_MS = 35L
-    /** Geometry must stay ready across two observations at least this far apart. */
-    const val SETTLE_MS = 48L
-    /** Longest wait for a return target; only skips the optional motion. */
-    const val VISUAL_WAIT_MS = 1500L
-    /** A dispatched launch that never pauses Home releases the full card after this long. */
-    const val DEPART_WAIT_MS = 3000L
 
-    private val DELAYS = intArrayOf(0, 30, 45, 45, 45, 45, 45)
-    private val DURATIONS = intArrayOf(350, 750, 1070, 1310, 1470, 1550, 1550)
+    private val DELAYS = Tokens.AppLaunchRingDelaysMs
+    private val DURATIONS = Tokens.AppLaunchRingDurationsMs
 
     fun clamp(x: Float): Float = x.coerceIn(0f, 1f)
     fun delay(ring: Int): Int = (DELAYS[ring.coerceIn(0, 6)] * tuning.iconTime).toInt()
@@ -51,8 +43,8 @@ internal object LaunchMotion {
     }
 
     fun sceneDuration(maxRing: Int): Int {
-        val reference = delay(maxRing) + duration(maxRing) - (500 * tuning.iconTime).toInt()
-        return if (reference > STRIP_START_MS) reference else (BASE_FLOOR_MS * tuning.iconTime).toInt()
+        val reference = delay(maxRing) + duration(maxRing) - (Tokens.AppLaunchSceneTrimMs * tuning.iconTime).toInt()
+        return if (reference > STRIP_START_MS) reference else (Tokens.AppLaunchSceneFloorMs * tuning.iconTime).toInt()
     }
 
     fun remaining(ring: Int, elapsed: Float): Float {

@@ -68,7 +68,7 @@ interface LauncherActions {
      * back to it. Verification: caller/source checks; Android acceptance pending.
      * Visual: the card begins at the tapped HomeIcon rather than a coincident search result.
      */
-    fun launchFromIcon(app: AppInfo, bounds: Rect) = launch(app, bounds)
+    fun launchFromIcon(app: AppInfo, bounds: Rect): Unit = launch(app, bounds)
     fun launchShortcut(shortcut: ShortcutInfo, bounds: Rect)
     fun openAppInfo(app: AppInfo)
     fun uninstall(app: AppInfo)

@@ -23,7 +23,6 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import android.content.res.Configuration
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -225,9 +224,10 @@ internal fun RegisterAppLaunchSource(entry: HomeEntry, slot: IconSlot, bounds: W
     }
     // Resolve off the main thread while the icon is on screen, so a tap never waits for it.
     val context = LocalContext.current
-    val night = LocalConfiguration.current.uiMode and Configuration.UI_MODE_NIGHT_MASK
-    LaunchedEffect(source, app?.key, app?.iconVersion, night) {
-        source.splash = app?.let { SplashColors.resolve(context.applicationContext, it, night) }
+    // Any resource qualifier (night mode, size, density, locale) can change the colour.
+    val configKey = LocalConfiguration.current.hashCode()
+    LaunchedEffect(source, app?.key, app?.iconVersion, configKey) {
+        source.splash = app?.let { SplashColors.resolve(context.applicationContext, it, configKey) }
     }
     DisposableEffect(host, source) {
         host.sources.add(source)

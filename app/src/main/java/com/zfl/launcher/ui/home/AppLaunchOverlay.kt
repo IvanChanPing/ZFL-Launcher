@@ -17,6 +17,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
@@ -90,7 +91,7 @@ internal fun AppLaunchOverlay() {
             AppLaunchPhase.Dispatched -> {
                 // Home normally pauses within a few hundred ms. A launch that never takes over
                 // must not leave a white screen on top of Home.
-                delay(LaunchMotion.DEPART_WAIT_MS)
+                delay(Tokens.AppLaunchDepartWaitMs)
                 host.finish(stage.generation)
             }
             AppLaunchPhase.Returning -> {
@@ -99,7 +100,7 @@ internal fun AppLaunchOverlay() {
                     return@LaunchedEffect
                 }
                 val began = withFrameNanos { it / 1_000_000 }
-                val readiness = AppEntryReadiness(began, LaunchMotion.SETTLE_MS, LaunchMotion.RETURN_DELAY_MS, LaunchMotion.VISUAL_WAIT_MS)
+                val readiness = AppEntryReadiness(began, Tokens.AppLaunchSettleMs, Tokens.AppLaunchReturnDelayMs, Tokens.AppLaunchVisualWaitMs)
                 var decision = AppEntryDecision.Wait
                 while (decision == AppEntryDecision.Wait) {
                     val now = withFrameNanos { it / 1_000_000 }
@@ -122,6 +123,8 @@ internal fun AppLaunchOverlay() {
         }
     }
     val view = LocalView.current
+    // One Path refilled every frame (no per-frame allocation).
+    val outlinePath = remember { Path() }
     Canvas(Modifier.fillMaxSize().then(host.rootBounds.modifier).graphicsLayer()) {
         // Drawn through Opening, Dispatched, Away and Returning: Home never shows between the
         // full card and the app, and the card is still full when Home comes back.
@@ -156,7 +159,7 @@ internal fun AppLaunchOverlay() {
             endPx = screenCorner,
             minimumPx = LaunchMotion.cardCornerRatio(width, height, pending.source.corner) * short,
         )
-        val outline = iconOutline(width, height, (cornerPx / short).coerceAtMost(0.5f))
+        val outline = iconOutline(width, height, (cornerPx / short).coerceAtMost(0.5f), outlinePath)
         val cover = maxOf(scaleX, scaleY)
         val artW = icon.width * cover
         val artH = icon.height * cover

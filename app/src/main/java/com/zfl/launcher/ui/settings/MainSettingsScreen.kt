@@ -145,7 +145,7 @@ fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate
                 // Orange "Animation tuning" row: opens the slider page for the app open/close motion.
                 NavRow(
                     Icons.Rounded.Tune,
-                    "Animation tuning",
+                    stringResource(R.string.tune_title),
                     onClick = { navigate(SettingsRoute.LaunchTuning) },
                     tileColor = SettingsStyle.Tile.Orange,
                 )
