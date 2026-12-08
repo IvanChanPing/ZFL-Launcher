@@ -432,7 +432,7 @@
     <string name="tune_dock_delay">Затрымка дока</string>
     <string name="tune_dock_delay_desc">Колькі док чакае, перш чым апусціцца пры адкрыцці праграмы.</string>
     <string name="tune_splash_fit">Значок памеру застаўкі</string>
-    <string name="tune_splash_fit_desc">Значок заканчваецца ў памеры застаўкі праграмы (тэкст як 77 не раздзімаецца): маленькая копія праяўляецца, пакуль картка набывае колер праграмы.</string>
+    <string name="tune_splash_fit_desc">Значок застаецца ў памеры застаўкі праграмы (тэкст як 77 не раздзімаецца), на сваім колеры фону, які пераходзіць у колер праграмы.</string>
     <string name="tune_splash_icon">Памер значка застаўкі</string>
     <string name="tune_splash_icon_desc">Памер значка на застаўцы праграмы, для параметра Значок памеру застаўкі.</string>
     <string name="tune_reset">Скінуць да прадвызначаных</string>

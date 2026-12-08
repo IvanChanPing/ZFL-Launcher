@@ -428,7 +428,7 @@
     <string name="tune_dock_delay">Atraso da dock</string>
     <string name="tune_dock_delay_desc">Quanto tempo a dock espera antes de descer ao abrir uma aplicação.</string>
     <string name="tune_splash_fit">Ícone no tamanho do ecrã inicial</string>
-    <string name="tune_splash_fit_desc">O ícone acaba no tamanho que o ecrã inicial da aplicação mostra (texto como 77 não é ampliado): uma cópia pequena aparece enquanto o cartão passa à cor da aplicação.</string>
+    <string name="tune_splash_fit_desc">O ícone fica no tamanho que o ecrã inicial da aplicação mostra (texto como 77 não é ampliado), sobre a sua própria cor de fundo, que passa à cor da aplicação.</string>
     <string name="tune_splash_icon">Tamanho do ícone inicial</string>
     <string name="tune_splash_icon_desc">Tamanho do ícone no ecrã inicial da aplicação, usado por Ícone no tamanho do ecrã inicial.</string>
     <string name="tune_reset">Repor predefinições</string>

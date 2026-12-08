@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -167,17 +168,13 @@ internal fun AppLaunchOverlay() {
         val artH = icon.height * cover
         translate(centerX - width / 2f, centerY - height / 2f) {
             clipPath(outline) {
-                if (fade < 1f) {
-                    drawImage(
-                        pending.image,
-                        dstOffset = IntOffset(((width - artW) / 2f).roundToInt(), ((height - artH) / 2f).roundToInt()),
-                        dstSize = IntSize(artW.roundToInt().coerceAtLeast(1), artH.roundToInt().coerceAtLeast(1)),
-                    )
-                }
-                if (fade > 0f) drawRect(pending.color.copy(alpha = pending.color.alpha * fade), size = Size(width, height))
-                // Animation tuning "Icon at splash size": a centred copy of the icon, capped at the
-                // splash icon size, fades in with the colour so the card ends like the app's splash.
-                if (tune.splashIconFit && fade > 0f) {
+                if (tune.splashIconFit) {
+                    // Animation tuning "Icon at splash size": the card is the icon's own background
+                    // colour turning into the splash colour (colorStart..colorEnd; on close it stays
+                    // the icon colour), with the icon on top at its own size, capped at the splash
+                    // icon size, so artwork such as "77" is never blown up.
+                    val base = pending.iconColor ?: pending.color
+                    drawRect(lerp(base, pending.color, fade), size = Size(width, height))
                     val fit = minOf(cover, tune.splashIconDp.dp.toPx() / maxOf(icon.width, icon.height))
                     val fitW = icon.width * fit
                     val fitH = icon.height * fit
@@ -185,8 +182,16 @@ internal fun AppLaunchOverlay() {
                         pending.image,
                         dstOffset = IntOffset(((width - fitW) / 2f).roundToInt(), ((height - fitH) / 2f).roundToInt()),
                         dstSize = IntSize(fitW.roundToInt().coerceAtLeast(1), fitH.roundToInt().coerceAtLeast(1)),
-                        alpha = fade,
                     )
+                } else {
+                    if (fade < 1f) {
+                        drawImage(
+                            pending.image,
+                            dstOffset = IntOffset(((width - artW) / 2f).roundToInt(), ((height - artH) / 2f).roundToInt()),
+                            dstSize = IntSize(artW.roundToInt().coerceAtLeast(1), artH.roundToInt().coerceAtLeast(1)),
+                        )
+                    }
+                    if (fade > 0f) drawRect(pending.color.copy(alpha = pending.color.alpha * fade), size = Size(width, height))
                 }
             }
         }

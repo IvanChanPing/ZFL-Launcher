@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-08 11:10 — "Icon at splash size" reworked: the card is now the icon's own background colour (sampled from the icon's edge) that blends into the app's splash colour as it grows, with the icon drawn on top at its own size, capped at the splash icon size. The blown-up icon and the fading copy are gone in this mode; on close the card stays the icon colour with the icon at its size. Description updated in all languages.
+
 - 2026-12-08 10:55 — Close starts at zero colour alpha: the closing card is the plain app icon from the first frame and shrinks into place, with no app-colour layer, no splash-size icon and nothing fading in (the earlier close faded from the app colour back to the icon). Open is unchanged.
 
 - 2026-12-08 06:45 — New close defaults from the phone tuning: Close time 512 ms (was 525) and close easing cubic-bezier(0.13, 0.15, 0.02, 1) (was 0.4, 0, 0.2, 1); Per-ring close stays off. Reset to defaults now gives these values. Host tests updated.

@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -58,7 +59,48 @@ internal data class AppLaunchRequest(
     val launch: () -> Boolean,
     /** Card fill: the app's splash background, else Tokens.AppCardColor. */
     val color: Color,
+    /** The icon's own background colour (see iconBackgroundColor); null if it cannot be read. */
+    val iconColor: Color? = null,
 )
+
+/**
+ * Average colour of the icon's own background: opaque pixels on a square ring 12% in from each
+ * edge, inside any mask's rounded corners. Used by Animation tuning "Icon at splash size" as the
+ * card colour before it turns into the splash colour. Null for a hardware bitmap (pixels cannot
+ * be read) or when the ring has no opaque pixel. About 130 pixel reads, once per tap.
+ */
+internal fun iconBackgroundColor(image: ImageBitmap): Color? {
+    val bitmap = image.asAndroidBitmap()
+    if (bitmap.config == android.graphics.Bitmap.Config.HARDWARE) return null
+    val w = bitmap.width
+    val h = bitmap.height
+    if (w < 4 || h < 4) return null
+    val l = (w * 0.12f).toInt()
+    val t = (h * 0.12f).toInt()
+    val r = w - 1 - l
+    val b = h - 1 - t
+    var red = 0L
+    var green = 0L
+    var blue = 0L
+    var n = 0
+    fun add(x: Int, y: Int) {
+        val p = bitmap.getPixel(x, y)
+        if ((p ushr 24) >= 200) {
+            red += (p shr 16) and 0xFF
+            green += (p shr 8) and 0xFF
+            blue += p and 0xFF
+            n++
+        }
+    }
+    val steps = 32
+    for (i in 0..steps) {
+        val x = l + (r - l) * i / steps
+        val y = t + (b - t) * i / steps
+        add(x, t); add(x, b); add(l, y); add(r, y)
+    }
+    if (n == 0) return null
+    return Color(red = (red / n).toInt(), green = (green / n).toInt(), blue = (blue / n).toInt())
+}
 
 /**
  * Purpose: connect existing Compose icons to one launcher-owned card, without View snapshots.
@@ -155,7 +197,7 @@ internal class AppLaunchTransitions {
         val image = source.artwork() ?: return false
         sequence.begin()
         returnPlayed = false
-        request = AppLaunchRequest(source, bounds, image, launch, source.splash ?: Tokens.AppCardColor)
+        request = AppLaunchRequest(source, bounds, image, launch, source.splash ?: Tokens.AppCardColor, iconBackgroundColor(image))
         publish()
         return true
     }

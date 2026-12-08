@@ -422,7 +422,7 @@
     <string name="tune_dock_delay">ドックの遅延</string>
     <string name="tune_dock_delay_desc">アプリを開くとき、ドックが下がり始めるまで待つ時間です。</string>
     <string name="tune_splash_fit">スプラッシュサイズのアイコン</string>
-    <string name="tune_splash_fit_desc">アイコンがアプリのスプラッシュ画面と同じサイズで終わります（77 のような文字が拡大されません）。カードがアプリの色に変わるとき、小さなコピーが現れます。</string>
+    <string name="tune_splash_fit_desc">アイコンはアプリのスプラッシュ画面と同じサイズのまま（77 のような文字が拡大されません）、背景はアイコン自身の色からアプリの色に変わります。</string>
     <string name="tune_splash_icon">スプラッシュアイコンのサイズ</string>
     <string name="tune_splash_icon_desc">アプリのスプラッシュ画面でのアイコンサイズです。スプラッシュサイズのアイコンで使います。</string>
     <string name="tune_reset">デフォルトに戻す</string>

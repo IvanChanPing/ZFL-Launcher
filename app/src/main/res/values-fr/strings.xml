@@ -429,7 +429,7 @@
     <string name="tune_dock_delay">Délai du dock</string>
     <string name="tune_dock_delay_desc">Temps d’attente du dock avant de descendre à l’ouverture d’une app.</string>
     <string name="tune_splash_fit">Icône à la taille du splash</string>
-    <string name="tune_splash_fit_desc">L’icône finit à la taille affichée par l’écran de démarrage de l’app (un texte comme 77 n’est pas agrandi) : une petite copie apparaît pendant que la carte prend la couleur de l’app.</string>
+    <string name="tune_splash_fit_desc">L’icône garde la taille affichée par l’écran de démarrage de l’app (un texte comme 77 n’est pas agrandi), sur sa propre couleur de fond qui devient la couleur de l’app.</string>
     <string name="tune_splash_icon">Taille de l’icône du splash</string>
     <string name="tune_splash_icon_desc">Taille de l’icône sur l’écran de démarrage de l’app, utilisée par Icône à la taille du splash.</string>
     <string name="tune_reset">Rétablir les valeurs par défaut</string>

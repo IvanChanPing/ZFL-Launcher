@@ -442,7 +442,7 @@
     <string name="tune_dock_delay">Задержка дока</string>
     <string name="tune_dock_delay_desc">Сколько док ждёт, прежде чем опуститься при открытии приложения.</string>
     <string name="tune_splash_fit">Иконка размера заставки</string>
-    <string name="tune_splash_fit_desc">Иконка заканчивается в размере заставки приложения (текст вроде 77 не раздувается): маленькая копия проявляется, пока карточка принимает цвет приложения.</string>
+    <string name="tune_splash_fit_desc">Иконка остаётся в размере заставки приложения (текст вроде 77 не раздувается), на своём цвете фона, который переходит в цвет приложения.</string>
     <string name="tune_splash_icon">Размер иконки заставки</string>
     <string name="tune_splash_icon_desc">Размер иконки на заставке приложения, для параметра Иконка размера заставки.</string>
     <string name="tune_reset">Сбросить по умолчанию</string>

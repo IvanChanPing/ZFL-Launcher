@@ -429,7 +429,7 @@
     <string name="tune_dock_delay">Кашњење дока</string>
     <string name="tune_dock_delay_desc">Колико док чека пре него што се спусти при отварању апликације.</string>
     <string name="tune_splash_fit">Икона величине уводног екрана</string>
-    <string name="tune_splash_fit_desc">Икона завршава у величини коју приказује уводни екран апликације (текст као 77 се не надувава): мала копија се појављује док картица прелази у боју апликације.</string>
+    <string name="tune_splash_fit_desc">Икона остаје у величини коју приказује уводни екран апликације (текст као 77 се не надувава), на својој боји позадине која прелази у боју апликације.</string>
     <string name="tune_splash_icon">Величина иконе уводног екрана</string>
     <string name="tune_splash_icon_desc">Величина иконе на уводном екрану апликације, за опцију Икона величине уводног екрана.</string>
     <string name="tune_reset">Врати подразумевано</string>
