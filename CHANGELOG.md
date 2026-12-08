@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-08 11:30 — Close starts as the closing app's background colour again: the card begins fully opaque in the app colour (the same colour the open ends on) and turns back into the icon as it shrinks, instead of starting as the plain icon (undoes the 10:55 change). Nothing on the card fades in. With Icon at splash size on, the close starts at the app colour and turns back into the icon's own colour.
+
 - 2026-12-08 11:10 — "Icon at splash size" reworked: the card is now the icon's own background colour (sampled from the icon's edge) that blends into the app's splash colour as it grows, with the icon drawn on top at its own size, capped at the splash icon size. The blown-up icon and the fading copy are gone in this mode; on close the card stays the icon colour with the icon at its size. Description updated in all languages.
 
 - 2026-12-08 10:55 — Close starts at zero colour alpha: the closing card is the plain app icon from the first frame and shrinks into place, with no app-colour layer, no splash-size icon and nothing fading in (the earlier close faded from the app colour back to the icon). Open is unchanged.
