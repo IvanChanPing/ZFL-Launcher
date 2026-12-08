@@ -21,7 +21,7 @@ import kotlin.math.roundToInt
  * Contract: each slider shows a one-line description under its title, keeps its dragged value
  * locally and saves once released; the home screen uses the new values on the next open/close.
  * "Reset to defaults" restores the shipped values. Labels are in strings.xml, translated like
- * the rest of the app (values-*/strings.xml).
+ * the rest of the app (every values-LANG folder).
  */
 @Composable
 fun LaunchTuningScreen(vm: SettingsViewModel, onBack: () -> Unit) {
