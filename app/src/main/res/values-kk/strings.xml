@@ -416,6 +416,10 @@
     <string name="tune_color_start_desc">Белгіше қолданба түсіне ауыса бастағанға дейін карта қаншалықты үлкейеді.</string>
     <string name="tune_color_end">Толық түс</string>
     <string name="tune_color_end_desc">Карта толығымен қолданба түсіне ауысқанда қаншалықты үлкейген.</string>
+    <string name="tune_close_color_full">Жабу: түс дейін</string>
+    <string name="tune_close_color_full_desc" formatted="false">Жабу кезінде карта осы өлшемге дейін кішірейгенше қолданба түсінде қалады (100% = толық экран).</string>
+    <string name="tune_close_color_gone">Жабу: белгіше</string>
+    <string name="tune_close_color_gone_desc">Жабу кезінде карта осы өлшемде толықтай белгішеге оралады.</string>
     <string name="tune_screen_corner">Толық экрандағы бұрыш</string>
     <string name="tune_screen_corner_desc">Карта экранды толтырғандағы бұрыш өлшемі. Экран — телефоныңыздың бұрыштары.</string>
     <string name="tune_corner_screen">Экран</string>

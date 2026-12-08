@@ -147,8 +147,11 @@ internal fun AppLaunchOverlay() {
         // The card IS the icon: one uniform scale that covers the card (cropped on the long axis,
         // never stretched). From LaunchTuning.colorStart it changes into the splash colour while it keeps
         // growing; no separate colour card grows behind it. Close is the reverse: it starts as the
-        // closing app's background colour (fully opaque, nothing fades in) and turns into the icon.
-        val fade = LaunchMotion.cardColorFade(g, tune.colorStart, tune.colorEnd)
+        // closing app's background colour (fully opaque, nothing fades in) and turns into the icon
+        // between its own points (closeColorFull..closeColorGone), late enough that it is never the
+        // icon colour while the card is still much bigger than the icon.
+        val fade = if (target != null) LaunchMotion.cardColorFade(g, tune.closeColorGone, tune.closeColorFull)
+            else LaunchMotion.cardColorFade(g, tune.colorStart, tune.colorEnd)
         // Corners are never sharp: they ease from the icon's rounding to the phone screen's corner
         // radius (Display rounded corner, else Tokens.AppCardScreenCorner), never sharper than the
         // enlarged icon's own corner so its masked corners never show Home.

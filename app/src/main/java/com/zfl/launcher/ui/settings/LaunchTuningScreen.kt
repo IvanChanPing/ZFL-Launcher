@@ -55,6 +55,8 @@ fun LaunchTuningScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 TuneSlider(R.string.tune_easing_y1, R.string.tune_close_y1_desc, t.closeY1, LaunchTuning.CURVE_Y_RANGE, ::decimal) { v -> save { it.copy(closeY1 = v) } }
                 TuneSlider(R.string.tune_easing_x2, R.string.tune_close_x2_desc, t.closeX2, LaunchTuning.CURVE_X_RANGE, ::decimal) { v -> save { it.copy(closeX2 = v) } }
                 TuneSlider(R.string.tune_easing_y2, R.string.tune_close_y2_desc, t.closeY2, LaunchTuning.CURVE_Y_RANGE, ::decimal) { v -> save { it.copy(closeY2 = v) } }
+                TuneSlider(R.string.tune_close_color_full, R.string.tune_close_color_full_desc, t.closeColorFull, LaunchTuning.FRACTION_RANGE, ::percent) { v -> save { it.copy(closeColorFull = v) } }
+                TuneSlider(R.string.tune_close_color_gone, R.string.tune_close_color_gone_desc, t.closeColorGone, LaunchTuning.FRACTION_RANGE, ::percent) { v -> save { it.copy(closeColorGone = v) } }
             }
         }
         item { SectionHeader(stringResource(R.string.tune_section_look)) }

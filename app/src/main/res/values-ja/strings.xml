@@ -412,6 +412,10 @@
     <string name="tune_color_start_desc">アイコンがアプリの色に変わり始めるまでにカードが広がる割合です。</string>
     <string name="tune_color_end">色の完了</string>
     <string name="tune_color_end_desc">カードが完全にアプリの色になるときに広がっている割合です。</string>
+    <string name="tune_close_color_full">閉じる：色の維持</string>
+    <string name="tune_close_color_full_desc" formatted="false">閉じるとき、カードはこの大きさに縮むまでアプリの色のままです（100% = 全画面）。</string>
+    <string name="tune_close_color_gone">閉じる：アイコンに戻る大きさ</string>
+    <string name="tune_close_color_gone_desc">閉じるとき、カードはこの大きさで完全にアイコンに戻ります。</string>
     <string name="tune_screen_corner">全画面時の角</string>
     <string name="tune_screen_corner_desc">カードが画面いっぱいのときの角の大きさです。画面はスマホの角に合わせます。</string>
     <string name="tune_corner_screen">画面</string>

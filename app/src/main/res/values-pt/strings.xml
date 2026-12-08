@@ -418,6 +418,10 @@
     <string name="tune_color_start_desc">Quanto o cartão já cresceu antes de o ícone passar à cor da aplicação.</string>
     <string name="tune_color_end">Cor total em</string>
     <string name="tune_color_end_desc">Quanto o cartão já cresceu quando tem toda a cor da aplicação.</string>
+    <string name="tune_close_color_full">Fecho: cor até</string>
+    <string name="tune_close_color_full_desc" formatted="false">Ao fechar, o cartão mantém a cor da aplicação até encolher para este tamanho (100% = ecrã inteiro).</string>
+    <string name="tune_close_color_gone">Fecho: ícone a partir de</string>
+    <string name="tune_close_color_gone_desc">Ao fechar, o cartão volta totalmente ao ícone neste tamanho.</string>
     <string name="tune_screen_corner">Canto em ecrã inteiro</string>
     <string name="tune_screen_corner_desc">Tamanho dos cantos quando o cartão enche o ecrã. Ecrã usa os cantos do seu telemóvel.</string>
     <string name="tune_corner_screen">Ecrã</string>

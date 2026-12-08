@@ -32,6 +32,10 @@ data class LaunchTuning(
     val colorStart: Float = Tokens.AppCardFadeStart,
     /** Card growth where it is fully the splash colour. */
     val colorEnd: Float = Tokens.AppCardFadeEnd,
+    /** Close: card growth down to which it keeps the app colour (then it starts turning into the icon). */
+    val closeColorFull: Float = Tokens.AppCardCloseColorFull,
+    /** Close: card growth by which it is fully the icon again. */
+    val closeColorGone: Float = Tokens.AppCardCloseColorGone,
     /** Corner radius at full screen in dp; 0 = the phone screen's own corner. */
     val screenCornerDp: Float = 0f,
     /** Speed of the other icons flying out and back in (2 = twice as long). */
@@ -60,7 +64,7 @@ data class LaunchTuning(
         PRESS_MS to pressMs, PRESS_SCALE to pressScale, GROW_MS to growMs,
         OPEN_X1 to openX1, OPEN_Y1 to openY1, OPEN_X2 to openX2, OPEN_Y2 to openY2,
         CLOSE_MS to closeMs, CLOSE_X1 to closeX1, CLOSE_Y1 to closeY1, CLOSE_X2 to closeX2, CLOSE_Y2 to closeY2,
-        COLOR_START to colorStart, COLOR_END to colorEnd, SCREEN_CORNER to screenCornerDp,
+        COLOR_START to colorStart, COLOR_END to colorEnd, CLOSE_COLOR_FULL to closeColorFull, CLOSE_COLOR_GONE to closeColorGone, SCREEN_CORNER to screenCornerDp,
         ICON_TIME to iconTime, ICON_SPREAD to iconSpread, DOCK_DELAY to dockDelayMs,
         PER_RING_CLOSE to perRingClose, SPLASH_FIT to splashIconFit, SPLASH_ICON to splashIconDp,
     )
@@ -91,6 +95,8 @@ data class LaunchTuning(
         private const val CLOSE_Y2 = "tune_close_y2"
         private const val COLOR_START = "tune_color_start"
         private const val COLOR_END = "tune_color_end"
+        private const val CLOSE_COLOR_FULL = "tune_close_color_full"
+        private const val CLOSE_COLOR_GONE = "tune_close_color_gone"
         private const val SCREEN_CORNER = "tune_screen_corner"
         private const val ICON_TIME = "tune_icon_time"
         private const val ICON_SPREAD = "tune_icon_spread"
@@ -119,6 +125,8 @@ data class LaunchTuning(
                 closeY2 = n(CLOSE_Y2, d.closeY2, CURVE_Y_RANGE),
                 colorStart = n(COLOR_START, d.colorStart, FRACTION_RANGE),
                 colorEnd = n(COLOR_END, d.colorEnd, FRACTION_RANGE),
+                closeColorFull = n(CLOSE_COLOR_FULL, d.closeColorFull, FRACTION_RANGE),
+                closeColorGone = n(CLOSE_COLOR_GONE, d.closeColorGone, FRACTION_RANGE),
                 screenCornerDp = n(SCREEN_CORNER, d.screenCornerDp, CORNER_RANGE),
                 iconTime = n(ICON_TIME, d.iconTime, ICON_TIME_RANGE),
                 iconSpread = n(ICON_SPREAD, d.iconSpread, ICON_SPREAD_RANGE),

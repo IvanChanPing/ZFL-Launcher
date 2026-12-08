@@ -432,6 +432,10 @@
     <string name="tune_color_start_desc">Насколько выросла карточка, прежде чем иконка начнёт принимать цвет приложения.</string>
     <string name="tune_color_end">Полный цвет при</string>
     <string name="tune_color_end_desc">Насколько выросла карточка, когда она полностью цвета приложения.</string>
+    <string name="tune_close_color_full">Закрытие: цвет до</string>
+    <string name="tune_close_color_full_desc" formatted="false">При закрытии карточка остаётся цвета приложения, пока не уменьшится до этого размера (100% = весь экран).</string>
+    <string name="tune_close_color_gone">Закрытие: иконка с</string>
+    <string name="tune_close_color_gone_desc">При закрытии карточка полностью становится иконкой на этом размере.</string>
     <string name="tune_screen_corner">Угол на весь экран</string>
     <string name="tune_screen_corner_desc">Размер углов, когда карточка заполняет экран. Экран — как углы вашего телефона.</string>
     <string name="tune_corner_screen">Экран</string>

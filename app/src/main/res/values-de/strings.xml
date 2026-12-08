@@ -415,6 +415,10 @@
     <string name="tune_color_start_desc">Wie weit die Karte gewachsen ist, bevor das Symbol die App-Farbe annimmt.</string>
     <string name="tune_color_end">Farbe voll bei</string>
     <string name="tune_color_end_desc">Wie weit die Karte gewachsen ist, wenn sie ganz die App-Farbe hat.</string>
+    <string name="tune_close_color_full">Schließen: Farbe bis</string>
+    <string name="tune_close_color_full_desc" formatted="false">Beim Schließen behält die Karte die App-Farbe, bis sie auf diese Größe geschrumpft ist (100% = ganzer Bildschirm).</string>
+    <string name="tune_close_color_gone">Schließen: Symbol ab</string>
+    <string name="tune_close_color_gone_desc">Beim Schließen ist die Karte bei dieser Größe wieder ganz das Symbol.</string>
     <string name="tune_screen_corner">Ecke im Vollbild</string>
     <string name="tune_screen_corner_desc">Eckengröße, sobald die Karte den Bildschirm füllt. Bildschirm passt zu den Ecken deines Telefons.</string>
     <string name="tune_corner_screen">Bildschirm</string>

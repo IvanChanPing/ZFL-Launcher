@@ -94,6 +94,9 @@ object Tokens {
     /** Card growth where the icon starts changing into the splash colour, and where it is solid. */
     const val AppCardFadeStart = 0.5f
     const val AppCardFadeEnd = 0.85f
+    /** Close: the card keeps the app colour until this growth, and is fully the icon again by the second. */
+    const val AppCardCloseColorFull = 0.51f
+    const val AppCardCloseColorGone = 0.22f
     /** The dock and page pill start dropping this long after the sibling icons. */
     const val AppLaunchDockDelayMs = 300
     /** Sibling icons: outward time, shortest scene, and the outer ring tail cut from the scene. */

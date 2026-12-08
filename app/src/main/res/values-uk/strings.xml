@@ -422,6 +422,10 @@
     <string name="tune_color_start_desc">Наскільки картка виросла, перш ніж піктограма почне набувати кольору застосунку.</string>
     <string name="tune_color_end">Повний колір при</string>
     <string name="tune_color_end_desc">Наскільки картка виросла, коли вона повністю кольору застосунку.</string>
+    <string name="tune_close_color_full">Закриття: колір до</string>
+    <string name="tune_close_color_full_desc" formatted="false">Під час закриття картка лишається кольору застосунку, доки не зменшиться до цього розміру (100% = весь екран).</string>
+    <string name="tune_close_color_gone">Закриття: піктограма з</string>
+    <string name="tune_close_color_gone_desc">Під час закриття картка повністю стає піктограмою на цьому розмірі.</string>
     <string name="tune_screen_corner">Кут на весь екран</string>
     <string name="tune_screen_corner_desc">Розмір кутів, коли картка заповнює екран. Екран — як кути вашого телефона.</string>
     <string name="tune_corner_screen">Екран</string>

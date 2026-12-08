@@ -419,6 +419,10 @@
     <string name="tune_color_start_desc">Колико је картица порасла пре него што икона почне да прелази у боју апликације.</string>
     <string name="tune_color_end">Пуна боја на</string>
     <string name="tune_color_end_desc">Колико је картица порасла када је потпуно у боји апликације.</string>
+    <string name="tune_close_color_full">Затварање: боја до</string>
+    <string name="tune_close_color_full_desc" formatted="false">При затварању картица задржава боју апликације док се не смањи на ову величину (100% = цео екран).</string>
+    <string name="tune_close_color_gone">Затварање: икона од</string>
+    <string name="tune_close_color_gone_desc">При затварању картица се на овој величини потпуно враћа у икону.</string>
     <string name="tune_screen_corner">Угао преко целог екрана</string>
     <string name="tune_screen_corner_desc">Величина углова када картица испуни екран. Екран прати углове вашег телефона.</string>
     <string name="tune_corner_screen">Екран</string>

@@ -419,6 +419,10 @@
     <string name="tune_color_start_desc">Taille atteinte par la carte avant que l’icône prenne la couleur de l’app.</string>
     <string name="tune_color_end">Couleur complète à</string>
     <string name="tune_color_end_desc">Taille atteinte par la carte quand elle a entièrement la couleur de l’app.</string>
+    <string name="tune_close_color_full">Fermeture : couleur jusqu’à</string>
+    <string name="tune_close_color_full_desc" formatted="false">À la fermeture, la carte garde la couleur de l’app jusqu’à cette taille (100% = plein écran).</string>
+    <string name="tune_close_color_gone">Fermeture : icône dès</string>
+    <string name="tune_close_color_gone_desc">À la fermeture, la carte redevient entièrement l’icône à cette taille.</string>
     <string name="tune_screen_corner">Coin en plein écran</string>
     <string name="tune_screen_corner_desc">Taille des coins quand la carte remplit l’écran. Écran reprend les coins de votre téléphone.</string>
     <string name="tune_corner_screen">Écran</string>

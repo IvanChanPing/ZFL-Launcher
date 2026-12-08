@@ -416,6 +416,10 @@
     <string name="tune_color_start_desc">Simge uygulama rengine dönmeye başlamadan önce kartın ne kadar büyüdüğü.</string>
     <string name="tune_color_end">Tam renk</string>
     <string name="tune_color_end_desc">Kart tamamen uygulama rengindeyken ne kadar büyümüş olduğu.</string>
+    <string name="tune_close_color_full">Kapatma: renk şu boyuta kadar</string>
+    <string name="tune_close_color_full_desc" formatted="false">Kapatırken kart bu boyuta küçülene kadar uygulama renginde kalır (%100 = tam ekran).</string>
+    <string name="tune_close_color_gone">Kapatma: simge şu boyutta</string>
+    <string name="tune_close_color_gone_desc">Kapatırken kart bu boyutta tamamen simgeye döner.</string>
     <string name="tune_screen_corner">Tam ekran köşesi</string>
     <string name="tune_screen_corner_desc">Kart ekranı doldurduğunda köşe boyutu. Ekran, telefonunuzun köşelerine uyar.</string>
     <string name="tune_corner_screen">Ekran</string>

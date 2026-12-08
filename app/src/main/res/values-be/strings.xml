@@ -422,6 +422,10 @@
     <string name="tune_color_start_desc">Наколькі вырасла картка, перш чым значок пачне набываць колер праграмы.</string>
     <string name="tune_color_end">Поўны колер пры</string>
     <string name="tune_color_end_desc">Наколькі вырасла картка, калі яна цалкам колеру праграмы.</string>
+    <string name="tune_close_color_full">Закрыццё: колер да</string>
+    <string name="tune_close_color_full_desc" formatted="false">Пры закрыцці картка застаецца колеру праграмы, пакуль не зменшыцца да гэтага памеру (100% = увесь экран).</string>
+    <string name="tune_close_color_gone">Закрыццё: значок з</string>
+    <string name="tune_close_color_gone_desc">Пры закрыцці картка цалкам становіцца значком на гэтым памеры.</string>
     <string name="tune_screen_corner">Вугал на ўвесь экран</string>
     <string name="tune_screen_corner_desc">Памер вуглоў, калі картка запаўняе экран. Экран — як вуглы вашага тэлефона.</string>
     <string name="tune_corner_screen">Экран</string>

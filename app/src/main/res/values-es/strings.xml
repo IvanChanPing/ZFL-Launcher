@@ -419,6 +419,10 @@
     <string name="tune_color_start_desc">Cuánto ha crecido la tarjeta antes de que el icono empiece a tomar el color de la app.</string>
     <string name="tune_color_end">Color completo en</string>
     <string name="tune_color_end_desc">Cuánto ha crecido la tarjeta cuando ya tiene todo el color de la app.</string>
+    <string name="tune_close_color_full">Cierre: color hasta</string>
+    <string name="tune_close_color_full_desc" formatted="false">Al cerrar, la tarjeta mantiene el color de la app hasta encogerse a este tamaño (100% = pantalla completa).</string>
+    <string name="tune_close_color_gone">Cierre: icono desde</string>
+    <string name="tune_close_color_gone_desc">Al cerrar, la tarjeta vuelve a ser del todo el icono a este tamaño.</string>
     <string name="tune_screen_corner">Esquina a pantalla completa</string>
     <string name="tune_screen_corner_desc">Tamaño de las esquinas cuando la tarjeta llena la pantalla. Pantalla usa las esquinas de tu teléfono.</string>
     <string name="tune_corner_screen">Pantalla</string>

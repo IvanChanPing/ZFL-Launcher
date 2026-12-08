@@ -422,6 +422,10 @@
     <string name="tune_color_start_desc">Jak bardzo karta urosła, zanim ikona zacznie przybierać kolor aplikacji.</string>
     <string name="tune_color_end">Pełny kolor przy</string>
     <string name="tune_color_end_desc">Jak bardzo karta urosła, gdy ma już całkowicie kolor aplikacji.</string>
+    <string name="tune_close_color_full">Zamykanie: kolor do</string>
+    <string name="tune_close_color_full_desc" formatted="false">Przy zamykaniu karta ma kolor aplikacji, dopóki nie zmniejszy się do tego rozmiaru (100% = cały ekran).</string>
+    <string name="tune_close_color_gone">Zamykanie: ikona od</string>
+    <string name="tune_close_color_gone_desc">Przy zamykaniu karta jest w pełni ikoną przy tym rozmiarze.</string>
     <string name="tune_screen_corner">Róg na pełnym ekranie</string>
     <string name="tune_screen_corner_desc">Rozmiar rogów, gdy karta wypełnia ekran. Ekran dopasowuje rogi telefonu.</string>
     <string name="tune_corner_screen">Ekran</string>

@@ -161,6 +161,10 @@ class AppLaunchSequenceTest {
         assertEquals(0f, LaunchMotion.cardColorFade(0f, 0.5f, 0.85f), 0f)
         assertEquals(0f, LaunchMotion.cardColorFade(0.5f, 0.5f, 0.85f), 0f)
         assertEquals(0.5f, LaunchMotion.cardColorFade(0.675f, 0.5f, 0.85f), 1e-5f)
+        // Close has its own colour points: the app colour until 51%, fully the icon by 22%.
+        val close = com.zfl.launcher.settings.LaunchTuning()
+        assertEquals(1f, LaunchMotion.cardColorFade(0.51f, close.closeColorGone, close.closeColorFull), 0f)
+        assertEquals(0f, LaunchMotion.cardColorFade(0.22f, close.closeColorGone, close.closeColorFull), 0f)
         assertEquals(1f, LaunchMotion.cardColorFade(0.85f, 0.5f, 0.85f), 0f)
         assertEquals(1f, LaunchMotion.cardColorFade(1f, 0.5f, 0.85f), 0f)
         var last = 0f

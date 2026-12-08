@@ -419,6 +419,10 @@
     <string name="tune_color_start_desc">Quanto è cresciuta la scheda prima che l’icona prenda il colore dell’app.</string>
     <string name="tune_color_end">Colore pieno a</string>
     <string name="tune_color_end_desc">Quanto è cresciuta la scheda quando ha del tutto il colore dell’app.</string>
+    <string name="tune_close_color_full">Chiusura: colore fino a</string>
+    <string name="tune_close_color_full_desc" formatted="false">In chiusura la scheda resta del colore dell’app finché non si riduce a questa dimensione (100% = schermo intero).</string>
+    <string name="tune_close_color_gone">Chiusura: icona da</string>
+    <string name="tune_close_color_gone_desc">In chiusura la scheda torna del tutto all’icona a questa dimensione.</string>
     <string name="tune_screen_corner">Angolo a schermo intero</string>
     <string name="tune_screen_corner_desc">Dimensione degli angoli quando la scheda riempie lo schermo. Schermo usa gli angoli del telefono.</string>
     <string name="tune_corner_screen">Schermo</string>
