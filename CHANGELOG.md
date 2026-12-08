@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-08 19:45 — Preview CI: the new APK signer check stopped the d8ac61c build even though the runner restored the right key. The check now prints what the signing tool reports and accepts the APK only if every reported signer is the fixed key (it still fails on an empty or different signer).
+
 - 2026-12-08 19:10 — Dock on open is back to the earlier look (it starts sliding down right away and is gone at about 300 ms), as preferred on the phone; the 18:17 "forward wait" dock change is undone. The Dock delay slider works as it did before. The other review fixes stay: all icons fly in when the original icon is not on screen at full size, and corner icons on tall grids move.
 
 - 2026-12-08 12:30 — Close has its own colour points: the card keeps the app colour until it has shrunk to 51% and is fully the icon again by 22% (measured from the 07:04 phone recording; before, the close used the open's 85%..50%, so with Icon at splash size the card was already the icon's blue while still large and the icon looked smaller-bigger-smaller). Two new sliders under Close, "Close: colour until" and "Close: icon by", translated in all app languages. Host test added.

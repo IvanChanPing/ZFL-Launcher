@@ -96,9 +96,13 @@ jobs:
             apksigner=$(find "$ANDROID_HOME/build-tools" -mindepth 2 -maxdepth 2 -type f -name apksigner | sort -V | tail -n 1)
             test -x "$apksigner"
             "$apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk > "$RUNNER_TEMP/zfl-apk-signature.txt"
-            actual_signer=$(awk -F ': ' '/^Signer #[0-9]+ certificate SHA-256 digest:/{print tolower($2)}' "$RUNNER_TEMP/zfl-apk-signature.txt")
-            if [ "$actual_signer" != "$ZFL_PREVIEW_CERT_SHA256" ]; then
-              echo "::error::The APK certificate does not match the fixed preview signer."
+            # Certificate fingerprints are public; print them so a mismatch can be diagnosed.
+            echo "apksigner: $apksigner"
+            cat "$RUNNER_TEMP/zfl-apk-signature.txt"
+            # Every reported signer digest must be the fixed one (some apksigner versions repeat a signer).
+            digests=$(grep -i 'certificate SHA-256 digest:' "$RUNNER_TEMP/zfl-apk-signature.txt" | awk -F ': ' '{print tolower($NF)}' | tr -d '\r' | sort -u)
+            if [ "$digests" != "$ZFL_PREVIEW_CERT_SHA256" ]; then
+              echo "::error::The APK certificate does not match the fixed preview signer (got: $digests)."
               exit 1
             fi
           fi
