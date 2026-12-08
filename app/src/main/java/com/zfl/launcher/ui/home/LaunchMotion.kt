@@ -21,6 +21,9 @@ internal object LaunchMotion {
     /** Sibling icons' outward time (Tokens.AppLaunchSpreadMs), scaled by the icon timing. */
     val OPEN_MS: Int get() = (Tokens.AppLaunchSpreadMs * tuning.iconTime).toInt().coerceAtLeast(1)
     val STRIP_START_MS: Int get() = tuning.dockDelayMs.toInt()
+    /** Dock exit keeps its default travel time; changing its wait never reverses the wait. */
+    val STRIP_OUT_END_MS: Int get() = STRIP_START_MS +
+        ((Tokens.AppLaunchSpreadMs - Tokens.AppLaunchDockDelayMs) * tuning.iconTime).toInt().coerceAtLeast(1)
 
     private val DELAYS = Tokens.AppLaunchRingDelaysMs
     private val DURATIONS = Tokens.AppLaunchRingDurationsMs
@@ -44,8 +47,21 @@ internal object LaunchMotion {
 
     fun sceneDuration(maxRing: Int): Int {
         val reference = delay(maxRing) + duration(maxRing) - (Tokens.AppLaunchSceneTrimMs * tuning.iconTime).toInt()
-        return if (reference > STRIP_START_MS) reference else (Tokens.AppLaunchSceneFloorMs * tuning.iconTime).toInt()
+        val floor = (Tokens.AppLaunchSceneFloorMs * tuning.iconTime).toInt()
+        val scene = if (reference > STRIP_START_MS) reference else floor
+        // A legal long dock wait still needs a travel interval before the grid clock cleans up.
+        return if (scene > STRIP_START_MS) scene else STRIP_START_MS + floor
     }
+
+    /**
+     * Purpose: keep every supported ring in the sibling flight, including ring 6 on tall grids.
+     * Invocation: AppLaunchTransitions.cellScale, for both directions of the shared grid clock.
+     * Contract: rings 0..5 retain their tuned spread; ring 6 uses the minimum moving spread.
+     * Verification: LaunchMotionRegressionTest enumerates all supported grid cells.
+     * Visual: bottom-corner icons fly with their page instead of only appearing/disappearing.
+     */
+    fun cellScale(ring: Int, remaining: Float): Float =
+        1f + (6 - ring).coerceAtLeast(1) * remaining * tuning.iconSpread
 
     fun remaining(ring: Int, elapsed: Float): Float {
         val inverse = 1f - clamp((elapsed - delay(ring)) / duration(ring))
@@ -114,6 +130,21 @@ internal object LaunchMotion {
     fun cardCornerPx(growth: Float, startPx: Float, endPx: Float, minimumPx: Float): Float =
         maxOf(minimumPx, startPx + (endPx - startPx) * clamp(growth))
 
+    /**
+     * Purpose: honor the dock's opening wait on forward elapsed time, separately from icon reversal.
+     * Invocation: AppLaunchTransitions.stripOffset while the grid moves outward.
+     * Contract: zero displacement through dockDelayMs, then the existing eighth-power travel;
+     * its default travel interval comes from the existing spread/dock-delay tokens and iconTime.
+     * Verification: LaunchMotionRegressionTest covers timing extremes and monotonic displacement.
+     * Visual: the bottom dock/page pill stays home during the wait, then drops below the screen.
+     */
+    fun stripOutFraction(elapsed: Float): Float {
+        val progress = clamp((elapsed - STRIP_START_MS) / (STRIP_OUT_END_MS - STRIP_START_MS))
+        val square = progress * progress
+        return square * square * square * square
+    }
+
+    /** Inward dock displacement: fully away during the wait, home at the scene's final frame. */
     fun stripRemaining(elapsed: Float, sceneDuration: Int): Float {
         val inverse = 1f - clamp((elapsed - STRIP_START_MS) / maxOf(1f, (sceneDuration - STRIP_START_MS).toFloat()))
         val square = inverse * inverse

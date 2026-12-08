@@ -125,6 +125,9 @@ internal class AppLaunchTransitions {
     /** True once the current return actually played (ZFL's own resume zoom stays off then). */
     var returnPlayed: Boolean = false
         private set
+    /** Grid-only return: release the card and its hidden source while every visible icon enters. */
+    var returningWithoutCard: Boolean by mutableStateOf(false)
+        private set
 
     /** Home-page grids that take part in the sibling fly-out / fly-in. */
     val scenes: MutableSet<LaunchGridScene> = linkedSetOf()
@@ -151,7 +154,8 @@ internal class AppLaunchTransitions {
         val maxRing = scene?.maxRing ?: 0
         gridDuration = LaunchMotion.sceneDuration(maxRing)
         // Inward, the clock also runs until the app card has closed (its own tuned length).
-        val length = if (outward) LaunchMotion.OPEN_MS else maxOf(gridDuration, minLength(maxRing))
+        val length = if (outward) maxOf(LaunchMotion.OPEN_MS, LaunchMotion.STRIP_OUT_END_MS)
+            else maxOf(gridDuration, minLength(maxRing))
         gridElapsed = 0f
         activeScene = scene
         if (scene != null) gridMode = if (outward) GridMotion.Out else GridMotion.In
@@ -171,22 +175,24 @@ internal class AppLaunchTransitions {
         else -> gridElapsed
     }
 
-    /** Scale of one sibling icon about the grid anchor: 1 + (6 - ring) × remaining. */
+    /** Scale about the grid anchor; every supported ring has a nonzero flight distance. */
     fun cellScale(ring: Int): Float {
         if (gridMode == GridMotion.None) return 1f
         val remaining = if (gridMode == GridMotion.Out && gridElapsed == 0f) 0f else LaunchMotion.remaining(ring, gridTime())
-        return 1f + (6 - ring) * remaining * LaunchMotion.tuning.iconSpread
+        return LaunchMotion.cellScale(ring, remaining)
     }
 
     /** Inward, a ring is not drawn until its delay has passed. */
     fun cellAlpha(ring: Int): Float =
         if (gridMode == GridMotion.In && gridElapsed < LaunchMotion.delay(ring)) 0f else 1f
 
-    /** Dock/page-pill drop: travel from its top to the bottom edge, after 300 ms. */
+    /** Dock/page-pill travel: opening uses a forward wait; return uses the inward scene clock. */
     fun stripOffset(groupTop: Float): Float {
         if (gridMode == GridMotion.None) return 0f
         val travel = (rootBounds.current().bottom - groupTop).coerceAtLeast(0f)
-        return travel * LaunchMotion.stripRemaining(gridTime(), gridDuration)
+        val fraction = if (gridMode == GridMotion.Out) LaunchMotion.stripOutFraction(gridElapsed)
+            else LaunchMotion.stripRemaining(gridElapsed, gridDuration)
+        return travel * fraction
     }
 
     fun start(app: AppInfo, bounds: Rect, launch: () -> Boolean): Boolean {
@@ -197,6 +203,7 @@ internal class AppLaunchTransitions {
         val image = source.artwork() ?: return false
         sequence.begin()
         returnPlayed = false
+        returningWithoutCard = false
         request = AppLaunchRequest(source, bounds, image, launch, source.splash ?: Tokens.AppCardColor, iconBackgroundColor(image))
         publish()
         return true
@@ -215,14 +222,26 @@ internal class AppLaunchTransitions {
     fun finish(token: Long) { sequence.finish(token); publish() }
     fun reset() { sequence.reset(); publish() }
 
-    fun markReturnPlayed() { returnPlayed = true }
+    /**
+     * Purpose: claim the shared-grid return even when there is no full-size card destination.
+     * Invocation: AppLaunchOverlay after the existing focus/layout readiness gate.
+     * Contract: suppress HomeScreen's separate resume zoom; grid-only mode also releases the
+     * original source and full-screen card. A new accepted launch clears this mode.
+     * Verification: return branch/source/draw checks plus the host regression probe.
+     * Visual: a missing, folder-preview or clipped icon yields the all-icons fly-in alone.
+     */
+    fun markReturnPlayed(hasLanding: Boolean) {
+        returningWithoutCard = !hasLanding
+        returnPlayed = true
+    }
 
     fun dispose() { reset(); sources.clear(); scenes.clear() }
 
     fun returnBounds(): Rect? {
-        val source = request?.source ?: return null
+        val pending = request ?: return null
+        val source = pending.source
         if (source !in sources || !source.enabled) return null
-        return source.bounds.current().takeIf(::visible)
+        return fullSizeAppReturnBounds(source.bounds.current(), pending.bounds, rootBounds.current())
     }
 
     private fun publish() {
@@ -233,12 +252,28 @@ internal class AppLaunchTransitions {
     private fun visible(bounds: Rect): Boolean {
         val root = rootBounds.current()
         return bounds.width > 0f && bounds.height > 0f && root.width > 0f && root.height > 0f &&
-            root.contains(bounds.topLeft) && root.contains(bounds.center)
+            bounds.left >= root.left && bounds.top >= root.top &&
+            bounds.right <= root.right && bounds.bottom <= root.bottom
     }
 
     private fun sameBounds(a: Rect, b: Rect): Boolean =
         abs(a.left - b.left) < 1f && abs(a.top - b.top) < 1f &&
             abs(a.right - b.right) < 1f && abs(a.bottom - b.bottom) < 1f
+}
+
+/**
+ * Purpose: accept only the complete original icon as an app-card return destination.
+ * Invocation: AppLaunchTransitions.returnBounds after exact-source registration/enabled checks.
+ * Contract: boundsInWindow can clip a partly hidden icon to the window; both containment and the
+ * original artwork dimensions must match (the existing sub-pixel geometry tolerance is 1 px).
+ * Position may change while the app is away; no folder thumbnail or off-page substitute qualifies.
+ * Verification: AppLaunchReturnTargetTest covers clipping, scale, relocation and empty geometry.
+ * Visual: absent full-size artwork selects the grid-only entrance, without a shrinking card.
+ */
+internal fun fullSizeAppReturnBounds(bounds: Rect, original: Rect, root: Rect): Rect? = bounds.takeIf {
+    it.width > 0f && it.height > 0f && root.width > 0f && root.height > 0f &&
+        it.left >= root.left && it.top >= root.top && it.right <= root.right && it.bottom <= root.bottom &&
+        abs(it.width - original.width) < 1f && abs(it.height - original.height) < 1f
 }
 
 /**
@@ -275,8 +310,8 @@ internal fun RegisterAppLaunchSource(entry: HomeEntry, slot: IconSlot, bounds: W
         host.sources.add(source)
         onDispose { host.sources.remove(source) }
     }
-    // The card stands in for this icon while it opens, waits and lands (reference hides it too).
-    return host.request?.source === source
+    // Hide only the artwork the card stands in for; grid-only return includes every icon.
+    return host.request?.source === source && !host.returningWithoutCard
 }
 
 internal enum class GridMotion { None, Out, In }

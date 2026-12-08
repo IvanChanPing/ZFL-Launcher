@@ -48,6 +48,7 @@ import kotlin.math.roundToInt
  *  3. Return: the card stays full until Home is resumed, focused and laid out (35 ms minimum,
  *     48 ms stable), then shrinks into the icon while siblings fly back in by ring, on ONE
  *     clock: the card closes over LaunchTuning.closeMs (512 ms) on its eased close curve.
+ *     Without the original icon visible at full size, the card is omitted and all icons fly in.
  * Contract: generation-checked; a new tap, pause before dispatch, rotation or disposal never
  * dispatches an old tap. If Home is not paused within 3 s of dispatch the card is released.
  * Verification: host sequence/readiness tests; Android build + on-device look still required.
@@ -110,13 +111,16 @@ internal fun AppLaunchOverlay() {
                     decision = readiness.observe(now, host.focused && root.width > 0f, root.width, root.height)
                 }
                 val landing = if (decision == AppEntryDecision.Ready) host.returnBounds() else null
-                if (landing != null) {
+                if (decision == AppEntryDecision.Ready) {
                     target = landing
                     press.snapTo(1f)
-                    host.markReturnPlayed()
+                    host.markReturnPlayed(hasLanding = landing != null)
                     val ring = request.source.ring
-                    host.runGrid(outward = false, minLength = { maxRing -> LaunchMotion.cardCloseEnd(ring, maxRing) }) { elapsed, maxRing ->
-                        returnRemaining = LaunchMotion.cardReturnRemaining(ring, maxRing, elapsed)
+                    // The grid owns both return paths; only a full-size destination adds the card.
+                    host.runGrid(outward = false, minLength = { maxRing ->
+                        if (landing != null) LaunchMotion.cardCloseEnd(ring, maxRing) else 0
+                    }) { elapsed, maxRing ->
+                        if (landing != null) returnRemaining = LaunchMotion.cardReturnRemaining(ring, maxRing, elapsed)
                     }
                 }
                 host.finish(stage.generation)
@@ -132,6 +136,7 @@ internal fun AppLaunchOverlay() {
         // full card and the app, and the card is still full when Home comes back.
         val pending = request ?: return@Canvas
         if (stage.phase == AppLaunchPhase.Idle) return@Canvas
+        if (host.returningWithoutCard) return@Canvas
         val root = host.rootBounds.current()
         val icon = (target ?: pending.bounds).translate(-root.topLeft)
         if (icon.width <= 0f || icon.height <= 0f) return@Canvas

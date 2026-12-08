@@ -52,26 +52,28 @@
 
 - 2026-12-07 16:40 — Restore the app card open/return animation and make it match the approved demo: white card presses to 0.84 then fills the screen (150+150 ms), the tapped icon hides, sibling icons fly out/in by ring and the dock drops/rises; the card stays full until Home is paused, the app opens with a clip-reveal from the full card plus its icon splash, and on return the card waits for Home focus (35 ms min, 48 ms stable) then shrinks into the icon (300 ms). Fixes the Home flash, the second app zoom, the overlap with the closing app, the visible duplicate icon and the dark border. ZFL's resume zoom is skipped only when the card return plays. Host tests updated; Android build and on-device look pending.
 
-- Restores the white app card open/return animation (press to 0.84, fill screen, clip-reveal launch with icon splash, focus-gated 300 ms shrink back into the icon), and skips ZFL's resume zoom only when the card return plays.
+- 2026-12-07 16:31 — Restores the white app card open/return animation (press to 0.84, fill screen, clip-reveal launch with icon splash, focus-gated 300 ms shrink back into the icon), and skips ZFL's resume zoom only when the card return plays.
 
 - 2026-12-07 17:15 — App card return now shares the sibling-icon clock (card lands on the grid's final frame, no separate 300 ms animator); card colour moved to Tokens.AppCardColor; comments no longer cite outside sources. Addresses the upstream closing review (Compose-only, no bitmaps/AndroidView, no hardcoded colour, no draw blocking, settle check, resume zoom kept as fallback). Host tests extended; Android build/device test pending.
 
-- App card return now runs on the same clock as the sibling icons and lands on the grid's final frame; the card colour comes from Tokens.AppCardColor.
+- 2026-12-07 16:37 — App card return now runs on the same clock as the sibling icons and lands on the grid's final frame; the card colour comes from Tokens.AppCardColor.
 
-- Updates AppLaunchSequenceTest so the scene-2 remaining-time check expects completion at 1115ms (45 + 1070).
+- 2026-12-07 16:38 — Updates AppLaunchSequenceTest so the scene-2 remaining-time check expects completion at 1115ms (45 + 1070).
 
 - 2026-12-07 17:40 — App card now uses each app's own splash background colour (activity theme windowSplashScreenBackground, else a plain windowBackground; white token fallback), resolved off the main thread per visible icon and cached by component/user/app version/night mode, so the card blends straight into the app's splash. New SplashColors.kt. Device check pending.
 
-- App launch card now uses the app's own splash background colour (windowSplashScreenBackground, else a plain windowBackground, else white), resolved off the main thread and cached per component/user/version/night mode.
+- 2026-12-07 16:44 — App launch card now uses the app's own splash background colour (windowSplashScreenBackground, else a plain windowBackground, else white), resolved off the main thread and cached per component/user/version/night mode.
 
-- Fixes the lint failure in SplashColors by reading the window and splash background colours through named @StyleableRes indices instead of plain numbers.
+- 2026-12-07 17:03 — Fixes the lint failure in SplashColors by reading the window and splash background colours through named @StyleableRes indices instead of plain numbers.
 
-- Resolves each app's splash/window background colour via Theme.resolveAttribute per attribute, dropping the TypedArray index constants.
+- 2026-12-07 17:11 — Resolves each app's splash/window background colour via Theme.resolveAttribute per attribute, dropping the TypedArray index constants.
 
-- App card keeps the icon at its own shape with one uniform scale, centred on the card, instead of stretching it across the whole card; preview CI signs with a fixed debug keystore so each preview installs over the last one.
+- 2026-12-07 17:50 — App card keeps the icon at its own shape with one uniform scale, centred on the card, instead of stretching it across the whole card; preview CI signs with a fixed debug keystore so each preview installs over the last one.
 
-- CI restores a fixed debug keystore from a repo secret so every preview APK has the same signature and installs over the previous one.
+- 2026-12-07 17:51 — CI restores a fixed debug keystore from a repo secret so every preview APK has the same signature and installs over the previous one.
 
-- Preview CI passes the fixed debug keystore path as ZFL_DEBUG_KEYSTORE_FILE and the debug signingConfig uses it explicitly, so preview APKs carry the same signer (2e32612d...d834) and install over the previous one.
+- 2026-12-07 18:22 — Preview CI passes the fixed debug keystore path as ZFL_DEBUG_KEYSTORE_FILE and the debug signingConfig uses it explicitly, so preview APKs carry the same signer (2e32612d...d834) and install over the previous one.
 
 - 2026-12-08 14:28 — Preview CI now requires and verifies the fixed signer before build/upload. Added tuning persistence/default/invalid-value coverage and isolated non-default motion tests. 14 shell cases and syntax checks passed; no app UI, motion or dependency changes. No Android build or Gradle test run.
+
+- 2026-12-08 18:17 — Correct dock-delay direction and long-delay return cleanup; restore grid-only all-icons return when the original full-size icon is absent; include tall-grid corner icons in flight. Add motion/geometry regression coverage, fix splash KDoc/public return type and add nine missing historical timestamps from git provenance.26host JUnit tests,6regression checks and11Kotlin parser checks pass; no APK built or device test.

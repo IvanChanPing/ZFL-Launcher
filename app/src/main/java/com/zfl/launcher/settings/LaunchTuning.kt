@@ -50,9 +50,9 @@ data class LaunchTuning(
      */
     val perRingClose: Boolean = false,
     /**
-     * Icon at splash size: as the card turns into the splash colour, a copy of the icon at
-     * [splashIconDp] fades in on top, centred, so the artwork (text like "77") ends at the size the
-     * app's own splash screen shows instead of blown up to full screen.
+     * Icon at splash size: the card blends from the icon's background into the splash colour,
+     * with opaque artwork centred on top from the first frame and capped at [splashIconDp].
+     * Artwork (text like "77") ends at the app's splash size instead of filling the screen.
      */
     val splashIconFit: Boolean = false,
     val splashIconDp: Float = Tokens.AppCardSplashIconDp,

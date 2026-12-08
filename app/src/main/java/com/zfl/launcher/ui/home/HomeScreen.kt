@@ -236,8 +236,8 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
     LaunchedEffect(Unit) {
         vm.returnedHome.collect {
             if (!resumeEnabled) return@collect
-            // The app card's own return (card shrink + icon fly-in) replaces this zoom.
-            // If that return cannot play (icon gone), the zoom still runs afterwards.
+            // The shared grid return, with or without a card destination, replaces this zoom.
+            // If focus/layout readiness prevents that return, the zoom still runs afterwards.
             if (launchHost != null && launchHost.stage.phase == AppLaunchPhase.Returning) {
                 snapshotFlow { launchHost.stage.phase }.first { it != AppLaunchPhase.Returning }
                 if (launchHost.returnPlayed) return@collect

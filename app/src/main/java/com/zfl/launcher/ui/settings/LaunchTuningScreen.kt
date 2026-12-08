@@ -24,7 +24,7 @@ import kotlin.math.roundToInt
  * the rest of the app (every values-LANG folder).
  */
 @Composable
-fun LaunchTuningScreen(vm: SettingsViewModel, onBack: () -> Unit) {
+fun LaunchTuningScreen(vm: SettingsViewModel, onBack: () -> Unit): Unit {
     val settings by vm.settings.state.collectAsStateWithLifecycle()
     val t = settings.launchTuning
     fun save(change: (LaunchTuning) -> LaunchTuning) = vm.settings.update { it.copy(launchTuning = change(it.launchTuning)) }
