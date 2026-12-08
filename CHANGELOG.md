@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-08 19:10 — Dock on open is back to the earlier look (it starts sliding down right away and is gone at about 300 ms), as preferred on the phone; the 18:17 "forward wait" dock change is undone. The Dock delay slider works as it did before. The other review fixes stay: all icons fly in when the original icon is not on screen at full size, and corner icons on tall grids move.
+
 - 2026-12-08 12:30 — Close has its own colour points: the card keeps the app colour until it has shrunk to 51% and is fully the icon again by 22% (measured from the 07:04 phone recording; before, the close used the open's 85%..50%, so with Icon at splash size the card was already the icon's blue while still large and the icon looked smaller-bigger-smaller). Two new sliders under Close, "Close: colour until" and "Close: icon by", translated in all app languages. Host test added.
 
 - 2026-12-08 11:30 — Close starts as the closing app's background colour again: the card begins fully opaque in the app colour (the same colour the open ends on) and turns back into the icon as it shrinks, instead of starting as the plain icon (undoes the 10:55 change). Nothing on the card fades in. With Icon at splash size on, the close starts at the app colour and turns back into the icon's own colour.

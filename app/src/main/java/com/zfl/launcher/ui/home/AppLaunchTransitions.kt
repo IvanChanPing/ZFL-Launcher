@@ -154,8 +154,7 @@ internal class AppLaunchTransitions {
         val maxRing = scene?.maxRing ?: 0
         gridDuration = LaunchMotion.sceneDuration(maxRing)
         // Inward, the clock also runs until the app card has closed (its own tuned length).
-        val length = if (outward) maxOf(LaunchMotion.OPEN_MS, LaunchMotion.STRIP_OUT_END_MS)
-            else maxOf(gridDuration, minLength(maxRing))
+        val length = if (outward) LaunchMotion.OPEN_MS else maxOf(gridDuration, minLength(maxRing))
         gridElapsed = 0f
         activeScene = scene
         if (scene != null) gridMode = if (outward) GridMotion.Out else GridMotion.In
@@ -186,13 +185,11 @@ internal class AppLaunchTransitions {
     fun cellAlpha(ring: Int): Float =
         if (gridMode == GridMotion.In && gridElapsed < LaunchMotion.delay(ring)) 0f else 1f
 
-    /** Dock/page-pill travel: opening uses a forward wait; return uses the inward scene clock. */
+    /** Dock/page-pill drop: travel from its top to the bottom edge, on the grid clock (open runs it reversed). */
     fun stripOffset(groupTop: Float): Float {
         if (gridMode == GridMotion.None) return 0f
         val travel = (rootBounds.current().bottom - groupTop).coerceAtLeast(0f)
-        val fraction = if (gridMode == GridMotion.Out) LaunchMotion.stripOutFraction(gridElapsed)
-            else LaunchMotion.stripRemaining(gridElapsed, gridDuration)
-        return travel * fraction
+        return travel * LaunchMotion.stripRemaining(gridTime(), gridDuration)
     }
 
     fun start(app: AppInfo, bounds: Rect, launch: () -> Boolean): Boolean {

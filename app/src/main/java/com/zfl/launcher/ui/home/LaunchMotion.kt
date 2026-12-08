@@ -21,9 +21,6 @@ internal object LaunchMotion {
     /** Sibling icons' outward time (Tokens.AppLaunchSpreadMs), scaled by the icon timing. */
     val OPEN_MS: Int get() = (Tokens.AppLaunchSpreadMs * tuning.iconTime).toInt().coerceAtLeast(1)
     val STRIP_START_MS: Int get() = tuning.dockDelayMs.toInt()
-    /** Dock exit keeps its default travel time; changing its wait never reverses the wait. */
-    val STRIP_OUT_END_MS: Int get() = STRIP_START_MS +
-        ((Tokens.AppLaunchSpreadMs - Tokens.AppLaunchDockDelayMs) * tuning.iconTime).toInt().coerceAtLeast(1)
 
     private val DELAYS = Tokens.AppLaunchRingDelaysMs
     private val DURATIONS = Tokens.AppLaunchRingDurationsMs
@@ -129,20 +126,6 @@ internal object LaunchMotion {
      */
     fun cardCornerPx(growth: Float, startPx: Float, endPx: Float, minimumPx: Float): Float =
         maxOf(minimumPx, startPx + (endPx - startPx) * clamp(growth))
-
-    /**
-     * Purpose: honor the dock's opening wait on forward elapsed time, separately from icon reversal.
-     * Invocation: AppLaunchTransitions.stripOffset while the grid moves outward.
-     * Contract: zero displacement through dockDelayMs, then the existing eighth-power travel;
-     * its default travel interval comes from the existing spread/dock-delay tokens and iconTime.
-     * Verification: LaunchMotionRegressionTest covers timing extremes and monotonic displacement.
-     * Visual: the bottom dock/page pill stays home during the wait, then drops below the screen.
-     */
-    fun stripOutFraction(elapsed: Float): Float {
-        val progress = clamp((elapsed - STRIP_START_MS) / (STRIP_OUT_END_MS - STRIP_START_MS))
-        val square = progress * progress
-        return square * square * square * square
-    }
 
     /** Inward dock displacement: fully away during the wait, home at the scene's final frame. */
     fun stripRemaining(elapsed: Float, sceneDuration: Int): Float {
