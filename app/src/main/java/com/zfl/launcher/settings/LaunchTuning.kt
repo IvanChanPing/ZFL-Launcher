@@ -39,16 +39,22 @@ data class LaunchTuning(
     val iconSpread: Float = 1f,
     /** When the dock starts to drop away, in ms (before the icon timing above). */
     val dockDelayMs: Float = 300f,
+    /**
+     * Per-ring close: each card shrinks on its own icon's ring curve (centre fast, edge and dock
+     * slower, landing with the icons around it), scaled by [closeMs]; the close easing is not used.
+     */
+    val perRingClose: Boolean = false,
 ) {
     val openEasing: Easing by lazy { CubicBezierEasing(openX1, openY1, openX2, openY2) }
     val closeEasing: Easing by lazy { CubicBezierEasing(closeX1, closeY1, closeX2, closeY2) }
 
-    fun storedValues(): Map<String, Float> = mapOf(
+    fun storedValues(): Map<String, Any> = mapOf(
         PRESS_MS to pressMs, PRESS_SCALE to pressScale, GROW_MS to growMs,
         OPEN_X1 to openX1, OPEN_Y1 to openY1, OPEN_X2 to openX2, OPEN_Y2 to openY2,
         CLOSE_MS to closeMs, CLOSE_X1 to closeX1, CLOSE_Y1 to closeY1, CLOSE_X2 to closeX2, CLOSE_Y2 to closeY2,
         COLOR_START to colorStart, COLOR_END to colorEnd, SCREEN_CORNER to screenCornerDp,
         ICON_TIME to iconTime, ICON_SPREAD to iconSpread, DOCK_DELAY to dockDelayMs,
+        PER_RING_CLOSE to perRingClose,
     )
 
     companion object {
@@ -80,6 +86,7 @@ data class LaunchTuning(
         private const val ICON_TIME = "tune_icon_time"
         private const val ICON_SPREAD = "tune_icon_spread"
         private const val DOCK_DELAY = "tune_dock_delay"
+        private const val PER_RING_CLOSE = "tune_per_ring_close"
 
         /** Missing or wrongly typed values fall back to the defaults; others are clamped. */
         fun fromStored(values: Map<String, *>): LaunchTuning {
@@ -105,11 +112,17 @@ data class LaunchTuning(
                 iconTime = n(ICON_TIME, d.iconTime, ICON_TIME_RANGE),
                 iconSpread = n(ICON_SPREAD, d.iconSpread, ICON_SPREAD_RANGE),
                 dockDelayMs = n(DOCK_DELAY, d.dockDelayMs, DOCK_DELAY_RANGE),
+                perRingClose = values[PER_RING_CLOSE] as? Boolean ?: d.perRingClose,
             )
         }
     }
 }
 
 internal fun SharedPreferences.Editor.putLaunchTuning(value: LaunchTuning) {
-    value.storedValues().forEach { (key, stored) -> putFloat(key, stored) }
+    value.storedValues().forEach { (key, stored) ->
+        when (stored) {
+            is Boolean -> putBoolean(key, stored)
+            is Float -> putFloat(key, stored)
+        }
+    }
 }

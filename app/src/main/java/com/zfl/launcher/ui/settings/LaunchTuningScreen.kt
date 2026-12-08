@@ -40,6 +40,12 @@ fun LaunchTuningScreen(vm: SettingsViewModel, onBack: () -> Unit) {
         item { SectionHeader("Close") }
         item {
             SettingsCard {
+                SwitchRow(
+                    title = "Per-ring close",
+                    checked = t.perRingClose,
+                    onCheckedChange = { on -> save { it.copy(perRingClose = on) } },
+                    description = "Each card closes with its own ring of icons: middle fast, edge and dock slower (the earlier look). Close time sets the middle; easing is not used.",
+                )
                 TuneSlider("Close time", t.closeMs, LaunchTuning.TIME_RANGE, ::ms) { v -> save { it.copy(closeMs = v) } }
                 TuneSlider("Easing x1", t.closeX1, LaunchTuning.CURVE_X_RANGE, ::decimal) { v -> save { it.copy(closeX1 = v) } }
                 TuneSlider("Easing y1", t.closeY1, LaunchTuning.CURVE_Y_RANGE, ::decimal) { v -> save { it.copy(closeY1 = v) } }

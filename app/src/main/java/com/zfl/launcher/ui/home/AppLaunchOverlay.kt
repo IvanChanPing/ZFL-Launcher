@@ -111,8 +111,9 @@ internal fun AppLaunchOverlay() {
                     target = landing
                     press.snapTo(1f)
                     host.markReturnPlayed()
-                    host.runGrid(outward = false) { elapsed, _ ->
-                        returnRemaining = LaunchMotion.cardReturnRemaining(elapsed)
+                    val ring = request.source.ring
+                    host.runGrid(outward = false, minLength = { maxRing -> LaunchMotion.cardCloseEnd(ring, maxRing) }) { elapsed, maxRing ->
+                        returnRemaining = LaunchMotion.cardReturnRemaining(ring, maxRing, elapsed)
                     }
                 }
                 host.finish(stage.generation)

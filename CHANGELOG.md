@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-08 03:30 — New "Per-ring close" switch in Settings → Animation tuning → Close. When on, each app card closes with its own ring of icons like the earlier builds: the middle icon lands at the Close time, edge and dock icons later together with the icons around them (the close easing sliders are not used). Off (default) keeps the same eased close for every icon. Host tests cover both.
+
 - 2026-12-08 03:05 — Preview APK is about 1 MB bigger (new assets/build-size-marker.bin, 1 MB of random bytes that do not compress) so this build is easy to tell apart from the last one by its file size. It is not used by the app and stays out of the upstream PR.
 
 - 2026-12-08 02:30 — Eased close and a new Animation tuning page. The app card now closes on a smooth ease (cubic-bezier 0.4, 0, 0.2, 1 over 525 ms) instead of starting at full speed. New Settings row "Animation tuning" (under App Animations) opens a page of sliders for every part of the motion: press time and size, grow time, open easing (x1, y1, x2, y2), close time and easing, where the splash colour starts and ends, the full-screen corner (0 = the phone's own), the other icons' timing and spread, and the dock delay, plus Reset to defaults. Values are saved like the other settings and used on the next open/close. Host tests updated.

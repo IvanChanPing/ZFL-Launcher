@@ -66,16 +66,31 @@ internal object LaunchMotion {
      * Every card, centre, edge or dock, closes over [LaunchTuning.closeMs] (525 ms) on the eased
      * close curve ([LaunchTuning.closeEasing], cubic-bezier 0.4, 0, 0.2, 1): it starts gently and
      * lands softly. The icons around it keep their own ring timing.
+     * With [LaunchTuning.perRingClose] the card instead follows its own icon's ring curve
+     * ([sourceRing]; null = dock, which uses the outer ring), stretched by closeMs / 350 so the
+     * centre lands at closeMs and edge icons later, together with the icons around them.
      */
-    fun cardReturnRemaining(elapsed: Float): Float {
-        val end = cardCloseMs.toFloat()
+    fun cardReturnRemaining(sourceRing: Int?, maxRing: Int, elapsed: Float): Float {
+        val end = cardCloseEnd(sourceRing, maxRing).toFloat()
         if (elapsed <= 0f) return 1f
         if (elapsed >= end) return 0f
-        return 1f - tuning.closeEasing.transform(elapsed / end)
+        if (!tuning.perRingClose) return 1f - tuning.closeEasing.transform(elapsed / end)
+        val ring = sourceRing ?: maxRing
+        val stretch = ringStretch
+        val tail = remaining(ring, end / stretch)
+        return clamp((remaining(ring, elapsed / stretch) - tail) / (1f - tail))
     }
 
-    /** Length of the card's close, in ms. */
-    val cardCloseMs: Int get() = tuning.closeMs.toInt().coerceAtLeast(1)
+    /** Length of the card's close in ms for an icon in [sourceRing] (null = dock). */
+    fun cardCloseEnd(sourceRing: Int?, maxRing: Int): Int {
+        if (!tuning.perRingClose) return tuning.closeMs.toInt().coerceAtLeast(1)
+        val ring = sourceRing ?: maxRing
+        val span = minOf(delay(ring) + duration(ring), sceneDuration(maxRing))
+        return kotlin.math.ceil(span * ringStretch).toInt().coerceAtLeast(1)
+    }
+
+    /** Per-ring close: the close time is the centre ring's length (350 ms at 1x). */
+    private val ringStretch: Float get() = tuning.closeMs / (delay(0) + duration(0)).toFloat()
 
     /**
      * App card colour change: 0 = the icon, 1 = the splash colour, rising linearly between growth

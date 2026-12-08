@@ -121,18 +121,39 @@ class AppLaunchSequenceTest {
         assertEquals(0f, LaunchMotion.remaining(2, 1115f), 0f) // 45 + 1070
         assertEquals(1f, LaunchMotion.stripRemaining(299f, 1015), 0f)
         // Every card (centre, edge or dock) closes over the tuned close time on the eased curve.
-        val cardEnd = LaunchMotion.cardCloseMs
+        val cardEnd = LaunchMotion.cardCloseEnd(2, 3)
         assertEquals(525, cardEnd)
-        assertEquals(1f, LaunchMotion.cardReturnRemaining(0f), 0f)
-        assertEquals(0f, LaunchMotion.cardReturnRemaining(cardEnd.toFloat()), 0f)
+        assertEquals(1f, LaunchMotion.cardReturnRemaining(2, 3, 0f), 0f)
+        assertEquals(0f, LaunchMotion.cardReturnRemaining(2, 3, cardEnd.toFloat()), 0f)
         var last = 1f
         for (t in 0..cardEnd step 5) {
-            val r = LaunchMotion.cardReturnRemaining(t.toFloat())
+            val r = LaunchMotion.cardReturnRemaining(2, 3, t.toFloat())
             assertTrue(r <= last + 1e-6f)
             last = r
         }
         // Eased: it starts gently (less than a tenth of the way after 5% of the time).
-        assertTrue(LaunchMotion.cardReturnRemaining(cardEnd * 0.05f) > 0.9f)
+        assertTrue(LaunchMotion.cardReturnRemaining(0, 3, cardEnd * 0.05f) > 0.9f)
+        // Per-ring close: the centre lands at the close time, outer rings and the dock later.
+        val saved = LaunchMotion.tuning
+        try {
+            LaunchMotion.tuning = com.zfl.launcher.settings.LaunchTuning(perRingClose = true)
+            assertEquals(525, LaunchMotion.cardCloseEnd(0, 3))
+            assertTrue(LaunchMotion.cardCloseEnd(2, 3) > 525)
+            assertEquals(LaunchMotion.cardCloseEnd(3, 3), LaunchMotion.cardCloseEnd(null, 3))
+            for (ring in listOf(0, 1, 2, 3, null)) {
+                val end = LaunchMotion.cardCloseEnd(ring, 3)
+                assertEquals(1f, LaunchMotion.cardReturnRemaining(ring, 3, 0f), 0f)
+                assertEquals(0f, LaunchMotion.cardReturnRemaining(ring, 3, end.toFloat()), 0f)
+                var prev = 1f
+                for (t in 0..end step 5) {
+                    val r = LaunchMotion.cardReturnRemaining(ring, 3, t.toFloat())
+                    assertTrue(r <= prev + 1e-6f)
+                    prev = r
+                }
+            }
+        } finally {
+            LaunchMotion.tuning = saved
+        }
         assertEquals(350f, LaunchMotion.delay(0).toFloat() + LaunchMotion.duration(0), 0f)
     }
 
