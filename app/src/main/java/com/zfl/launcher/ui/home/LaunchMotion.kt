@@ -55,8 +55,8 @@ internal object LaunchMotion {
 
     /**
      * Card return progress (1 = full screen, 0 = on its icon) at [elapsed] ms of the grid return.
-     * Every card, centre, edge or dock, closes over [LaunchTuning.closeMs] (525 ms) on the eased
-     * close curve ([LaunchTuning.closeEasing], cubic-bezier 0.4, 0, 0.2, 1): it starts gently and
+     * Every card, centre, edge or dock, closes over [LaunchTuning.closeMs] (512 ms) on the eased
+     * close curve ([LaunchTuning.closeEasing], cubic-bezier 0.13, 0.15, 0.02, 1): it starts gently and
      * lands softly. The icons around it keep their own ring timing.
      * With [LaunchTuning.perRingClose] the card instead follows its own icon's ring curve
      * ([sourceRing]; null = dock, which uses the outer ring), stretched by closeMs / 350 so the

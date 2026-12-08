@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-08 06:45 — New close defaults from the phone tuning: Close time 512 ms (was 525) and close easing cubic-bezier(0.13, 0.15, 0.02, 1) (was 0.4, 0, 0.2, 1); Per-ring close stays off. Reset to defaults now gives these values. Host tests updated.
+
 - 2026-12-08 04:50 — New "Icon at splash size" switch (Animation tuning → Colour and corners) with a "Splash icon size" slider (default 216 dp): as the card turns into the app colour, a centred copy of the icon at splash size fades in on top, so icon artwork such as the text "77" ends at the size the app's own splash screen shows instead of blown up to full screen. Off by default; translated in all app languages.
 
 - 2026-12-08 04:30 — Animation tuning page translated: all 41 labels and descriptions now exist in every app language (be, de, es, fr, it, ja, kk, pl, pt, ru, sr, tr, uk, zh-Hans) like the rest of the settings; the page ships in the same PR as the animation.

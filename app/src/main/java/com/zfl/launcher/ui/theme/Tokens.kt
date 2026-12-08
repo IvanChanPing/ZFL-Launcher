@@ -90,7 +90,7 @@ object Tokens {
     /** Size the tapped icon presses down to before it grows. */
     const val AppLaunchPressScale = 0.84f
     const val AppLaunchGrowMs = 225
-    const val AppLaunchCloseMs = 525
+    const val AppLaunchCloseMs = 512
     /** Card growth where the icon starts changing into the splash colour, and where it is solid. */
     const val AppCardFadeStart = 0.5f
     const val AppCardFadeEnd = 0.85f

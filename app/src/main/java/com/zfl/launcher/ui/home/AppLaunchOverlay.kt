@@ -46,7 +46,7 @@ import kotlin.math.roundToInt
  *     paused/stopped (removing it at dispatch flashed Home before the app drew).
  *  3. Return: the card stays full until Home is resumed, focused and laid out (35 ms minimum,
  *     48 ms stable), then shrinks into the icon while siblings fly back in by ring, on ONE
- *     clock: the card closes over LaunchTuning.closeMs (525 ms) on its eased close curve.
+ *     clock: the card closes over LaunchTuning.closeMs (512 ms) on its eased close curve.
  * Contract: generation-checked; a new tap, pause before dispatch, rotation or disposal never
  * dispatches an old tap. If Home is not paused within 3 s of dispatch the card is released.
  * Verification: host sequence/readiness tests; Android build + on-device look still required.

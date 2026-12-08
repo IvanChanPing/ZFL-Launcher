@@ -122,7 +122,7 @@ class AppLaunchSequenceTest {
         assertEquals(1f, LaunchMotion.stripRemaining(299f, 1015), 0f)
         // Every card (centre, edge or dock) closes over the tuned close time on the eased curve.
         val cardEnd = LaunchMotion.cardCloseEnd(2, 3)
-        assertEquals(525, cardEnd)
+        assertEquals(512, cardEnd)
         assertEquals(1f, LaunchMotion.cardReturnRemaining(2, 3, 0f), 0f)
         assertEquals(0f, LaunchMotion.cardReturnRemaining(2, 3, cardEnd.toFloat()), 0f)
         var last = 1f
@@ -131,14 +131,14 @@ class AppLaunchSequenceTest {
             assertTrue(r <= last + 1e-6f)
             last = r
         }
-        // Eased: it starts gently (less than a tenth of the way after 5% of the time).
-        assertTrue(LaunchMotion.cardReturnRemaining(0, 3, cardEnd * 0.05f) > 0.9f)
+        // Eased: it starts gently (under 15% of the way after 5% of the time).
+        assertTrue(LaunchMotion.cardReturnRemaining(0, 3, cardEnd * 0.05f) > 0.85f)
         // Per-ring close: the centre lands at the close time, outer rings and the dock later.
         val saved = LaunchMotion.tuning
         try {
             LaunchMotion.tuning = com.zfl.launcher.settings.LaunchTuning(perRingClose = true)
-            assertEquals(525, LaunchMotion.cardCloseEnd(0, 3))
-            assertTrue(LaunchMotion.cardCloseEnd(2, 3) > 525)
+            assertEquals(512, LaunchMotion.cardCloseEnd(0, 3))
+            assertTrue(LaunchMotion.cardCloseEnd(2, 3) > 512)
             assertEquals(LaunchMotion.cardCloseEnd(3, 3), LaunchMotion.cardCloseEnd(null, 3))
             for (ring in listOf(0, 1, 2, 3, null)) {
                 val end = LaunchMotion.cardCloseEnd(ring, 3)

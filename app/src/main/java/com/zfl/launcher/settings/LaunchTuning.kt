@@ -24,9 +24,9 @@ data class LaunchTuning(
     val openY2: Float = 1f,
     /** Close: the card shrinks back into its icon. */
     val closeMs: Float = Tokens.AppLaunchCloseMs.toFloat(),
-    val closeX1: Float = 0.4f,
-    val closeY1: Float = 0f,
-    val closeX2: Float = 0.2f,
+    val closeX1: Float = 0.13f,
+    val closeY1: Float = 0.15f,
+    val closeX2: Float = 0.02f,
     val closeY2: Float = 1f,
     /** Card growth (0 = icon, 1 = full screen) where the icon starts turning into the splash colour. */
     val colorStart: Float = Tokens.AppCardFadeStart,
