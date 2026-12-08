@@ -425,5 +425,9 @@
     <string name="tune_icon_spread_desc">Басқа белгішелер қаншалықты алысқа ұшады. 0 — орнында қалады.</string>
     <string name="tune_dock_delay">Док кідірісі</string>
     <string name="tune_dock_delay_desc">Қолданба ашылғанда док төмен түспес бұрын қанша күтеді.</string>
+    <string name="tune_splash_fit">Бастапқы экран өлшеміндегі белгіше</string>
+    <string name="tune_splash_fit_desc">Белгіше қолданбаның бастапқы экранындағы өлшемде аяқталады (77 сияқты мәтін үлкеймейді): карта қолданба түсіне ауысқанда кішкене көшірмесі пайда болады.</string>
+    <string name="tune_splash_icon">Бастапқы экран белгішесінің өлшемі</string>
+    <string name="tune_splash_icon_desc">Қолданбаның бастапқы экранындағы белгіше өлшемі, Бастапқы экран өлшеміндегі белгіше үшін.</string>
     <string name="tune_reset">Әдепкі мәндерге қайтару</string>
 </resources>

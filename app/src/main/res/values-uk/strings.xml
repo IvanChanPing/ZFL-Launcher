@@ -431,5 +431,9 @@
     <string name="tune_icon_spread_desc">Наскільки далеко відлітають інші піктограми. 0 лишає їх на місці.</string>
     <string name="tune_dock_delay">Затримка дока</string>
     <string name="tune_dock_delay_desc">Скільки док чекає, перш ніж опуститися під час відкриття застосунку.</string>
+    <string name="tune_splash_fit">Піктограма розміру заставки</string>
+    <string name="tune_splash_fit_desc">Піктограма завершується в розмірі заставки застосунку (текст як 77 не роздувається): маленька копія з’являється, поки картка набуває кольору застосунку.</string>
+    <string name="tune_splash_icon">Розмір піктограми заставки</string>
+    <string name="tune_splash_icon_desc">Розмір піктограми на заставці застосунку, для параметра Піктограма розміру заставки.</string>
     <string name="tune_reset">Скинути до типових</string>
 </resources>

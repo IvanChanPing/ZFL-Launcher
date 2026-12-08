@@ -421,5 +421,9 @@
     <string name="tune_icon_spread_desc">其他图标飞出的距离。0 表示不动。</string>
     <string name="tune_dock_delay">程序坞延迟</string>
     <string name="tune_dock_delay_desc">打开应用时，程序坞开始下移前等待的时间。</string>
+    <string name="tune_splash_fit">图标保持启动画面大小</string>
+    <string name="tune_splash_fit_desc">图标最终停在应用启动画面中的大小（像 77 这样的文字不会被放大）：卡片变成应用颜色时，一个小图标渐显出来。</string>
+    <string name="tune_splash_icon">启动画面图标大小</string>
+    <string name="tune_splash_icon_desc">应用启动画面上的图标大小，用于“图标保持启动画面大小”。</string>
     <string name="tune_reset">恢复默认值</string>
 </resources>

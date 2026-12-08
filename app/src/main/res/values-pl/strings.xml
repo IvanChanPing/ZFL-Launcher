@@ -431,5 +431,9 @@
     <string name="tune_icon_spread_desc">Jak daleko odlatują pozostałe ikony. 0 zostawia je w miejscu.</string>
     <string name="tune_dock_delay">Opóźnienie doku</string>
     <string name="tune_dock_delay_desc">Jak długo dok czeka, zanim zjedzie przy otwieraniu aplikacji.</string>
+    <string name="tune_splash_fit">Ikona w rozmiarze ekranu startowego</string>
+    <string name="tune_splash_fit_desc">Ikona kończy w rozmiarze z ekranu startowego aplikacji (tekst jak 77 nie jest powiększany): mała kopia pojawia się, gdy karta przybiera kolor aplikacji.</string>
+    <string name="tune_splash_icon">Rozmiar ikony startowej</string>
+    <string name="tune_splash_icon_desc">Rozmiar ikony na ekranie startowym aplikacji, używany przez Ikona w rozmiarze ekranu startowego.</string>
     <string name="tune_reset">Przywróć domyślne</string>
 </resources>

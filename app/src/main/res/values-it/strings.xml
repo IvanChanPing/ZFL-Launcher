@@ -428,5 +428,9 @@
     <string name="tune_icon_spread_desc">Quanto si allontanano le altre icone. 0 le lascia ferme.</string>
     <string name="tune_dock_delay">Ritardo del dock</string>
     <string name="tune_dock_delay_desc">Quanto aspetta il dock prima di scendere quando si apre un’app.</string>
+    <string name="tune_splash_fit">Icona a dimensione splash</string>
+    <string name="tune_splash_fit_desc">L’icona finisce alla dimensione mostrata dalla schermata iniziale dell’app (un testo come 77 non viene ingrandito): una piccola copia appare mentre la scheda prende il colore dell’app.</string>
+    <string name="tune_splash_icon">Dimensione icona splash</string>
+    <string name="tune_splash_icon_desc">Dimensione dell’icona nella schermata iniziale dell’app, usata da Icona a dimensione splash.</string>
     <string name="tune_reset">Ripristina predefiniti</string>
 </resources>

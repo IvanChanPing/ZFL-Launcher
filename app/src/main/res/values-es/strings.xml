@@ -428,5 +428,9 @@
     <string name="tune_icon_spread_desc">Cuánto se alejan los demás iconos. 0 los deja quietos.</string>
     <string name="tune_dock_delay">Retraso del dock</string>
     <string name="tune_dock_delay_desc">Cuánto espera el dock antes de bajar al abrir una app.</string>
+    <string name="tune_splash_fit">Icono a tamaño de bienvenida</string>
+    <string name="tune_splash_fit_desc">El icono termina al tamaño que muestra la pantalla de bienvenida de la app (el texto como 77 no se agranda): una copia pequeña aparece mientras la tarjeta toma el color de la app.</string>
+    <string name="tune_splash_icon">Tamaño del icono de bienvenida</string>
+    <string name="tune_splash_icon_desc">Tamaño del icono en la pantalla de bienvenida de la app, usado por Icono a tamaño de bienvenida.</string>
     <string name="tune_reset">Restablecer valores</string>
 </resources>

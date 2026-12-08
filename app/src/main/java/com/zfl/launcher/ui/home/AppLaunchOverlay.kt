@@ -173,6 +173,19 @@ internal fun AppLaunchOverlay() {
                     )
                 }
                 if (fade > 0f) drawRect(pending.color.copy(alpha = pending.color.alpha * fade), size = Size(width, height))
+                // Animation tuning "Icon at splash size": a centred copy of the icon, capped at the
+                // splash icon size, fades in with the colour so the card ends like the app's splash.
+                if (tune.splashIconFit && fade > 0f) {
+                    val fit = minOf(cover, tune.splashIconDp.dp.toPx() / maxOf(icon.width, icon.height))
+                    val fitW = icon.width * fit
+                    val fitH = icon.height * fit
+                    drawImage(
+                        pending.image,
+                        dstOffset = IntOffset(((width - fitW) / 2f).roundToInt(), ((height - fitH) / 2f).roundToInt()),
+                        dstSize = IntSize(fitW.roundToInt().coerceAtLeast(1), fitH.roundToInt().coerceAtLeast(1)),
+                        alpha = fade,
+                    )
+                }
             }
         }
     }

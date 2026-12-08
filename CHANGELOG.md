@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-08 04:50 — New "Icon at splash size" switch (Animation tuning → Colour and corners) with a "Splash icon size" slider (default 216 dp): as the card turns into the app colour, a centred copy of the icon at splash size fades in on top, so icon artwork such as the text "77" ends at the size the app's own splash screen shows instead of blown up to full screen. Off by default; translated in all app languages.
+
 - 2026-12-08 04:30 — Animation tuning page translated: all 41 labels and descriptions now exist in every app language (be, de, es, fr, it, ja, kk, pl, pt, ru, sr, tr, uk, zh-Hans) like the rest of the settings; the page ships in the same PR as the animation.
 
 - 2026-12-08 04:10 — Every slider on the Animation tuning page now has a one-line description under its title (labels kept in strings.xml, English only for this developer page). Review fixes: splash colours are read from the app as installed for the icon's own user (work-profile apps no longer fall back to white); the colour cache is bounded, keyed by the whole configuration, and no longer keeps transient failures; the card outline reuses one path instead of allocating every frame; the open/close timing defaults now live in Tokens (values unchanged); LauncherActions.launchFromIcon declares its Unit return type.

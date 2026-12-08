@@ -83,6 +83,8 @@ object Tokens {
     val AppCardColor = Color(0xFFFFFFFF)
     /** App card corner at full screen when the display reports no rounded corner. */
     val AppCardScreenCorner = 24.dp
+    /** Size of an app icon on its own splash screen (dp), for the "Icon at splash size" option. */
+    const val AppCardSplashIconDp = 216f
     /** App open/close motion defaults (AppLaunchOverlay, LaunchMotion, LaunchTuning); ms unless noted. */
     const val AppLaunchPressMs = 225
     /** Size the tapped icon presses down to before it grows. */

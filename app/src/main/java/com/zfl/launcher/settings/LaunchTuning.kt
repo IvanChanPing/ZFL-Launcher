@@ -45,6 +45,13 @@ data class LaunchTuning(
      * slower, landing with the icons around it), scaled by [closeMs]; the close easing is not used.
      */
     val perRingClose: Boolean = false,
+    /**
+     * Icon at splash size: as the card turns into the splash colour, a copy of the icon at
+     * [splashIconDp] fades in on top, centred, so the artwork (text like "77") ends at the size the
+     * app's own splash screen shows instead of blown up to full screen.
+     */
+    val splashIconFit: Boolean = false,
+    val splashIconDp: Float = Tokens.AppCardSplashIconDp,
 ) {
     val openEasing: Easing by lazy { CubicBezierEasing(openX1, openY1, openX2, openY2) }
     val closeEasing: Easing by lazy { CubicBezierEasing(closeX1, closeY1, closeX2, closeY2) }
@@ -55,7 +62,7 @@ data class LaunchTuning(
         CLOSE_MS to closeMs, CLOSE_X1 to closeX1, CLOSE_Y1 to closeY1, CLOSE_X2 to closeX2, CLOSE_Y2 to closeY2,
         COLOR_START to colorStart, COLOR_END to colorEnd, SCREEN_CORNER to screenCornerDp,
         ICON_TIME to iconTime, ICON_SPREAD to iconSpread, DOCK_DELAY to dockDelayMs,
-        PER_RING_CLOSE to perRingClose,
+        PER_RING_CLOSE to perRingClose, SPLASH_FIT to splashIconFit, SPLASH_ICON to splashIconDp,
     )
 
     companion object {
@@ -65,6 +72,7 @@ data class LaunchTuning(
         val CURVE_Y_RANGE: ClosedFloatingPointRange<Float> = -0.5f..1.5f
         val FRACTION_RANGE: ClosedFloatingPointRange<Float> = 0f..1f
         val CORNER_RANGE: ClosedFloatingPointRange<Float> = 0f..64f
+        val SPLASH_ICON_RANGE: ClosedFloatingPointRange<Float> = 96f..320f
         val ICON_TIME_RANGE: ClosedFloatingPointRange<Float> = 0.25f..3f
         val ICON_SPREAD_RANGE: ClosedFloatingPointRange<Float> = 0f..2f
         val DOCK_DELAY_RANGE: ClosedFloatingPointRange<Float> = 0f..1000f
@@ -88,6 +96,8 @@ data class LaunchTuning(
         private const val ICON_SPREAD = "tune_icon_spread"
         private const val DOCK_DELAY = "tune_dock_delay"
         private const val PER_RING_CLOSE = "tune_per_ring_close"
+        private const val SPLASH_FIT = "tune_splash_fit"
+        private const val SPLASH_ICON = "tune_splash_icon"
 
         /** Missing or wrongly typed values fall back to the defaults; others are clamped. */
         fun fromStored(values: Map<String, *>): LaunchTuning {
@@ -114,6 +124,8 @@ data class LaunchTuning(
                 iconSpread = n(ICON_SPREAD, d.iconSpread, ICON_SPREAD_RANGE),
                 dockDelayMs = n(DOCK_DELAY, d.dockDelayMs, DOCK_DELAY_RANGE),
                 perRingClose = values[PER_RING_CLOSE] as? Boolean ?: d.perRingClose,
+                splashIconFit = values[SPLASH_FIT] as? Boolean ?: d.splashIconFit,
+                splashIconDp = n(SPLASH_ICON, d.splashIconDp, SPLASH_ICON_RANGE),
             )
         }
     }

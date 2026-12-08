@@ -63,6 +63,13 @@ fun LaunchTuningScreen(vm: SettingsViewModel, onBack: () -> Unit) {
             SettingsCard {
                 TuneSlider(R.string.tune_color_start, R.string.tune_color_start_desc, t.colorStart, LaunchTuning.FRACTION_RANGE, ::percent) { v -> save { it.copy(colorStart = v) } }
                 TuneSlider(R.string.tune_color_end, R.string.tune_color_end_desc, t.colorEnd, LaunchTuning.FRACTION_RANGE, ::percent) { v -> save { it.copy(colorEnd = v) } }
+                SwitchRow(
+                    title = stringResource(R.string.tune_splash_fit),
+                    checked = t.splashIconFit,
+                    onCheckedChange = { on -> save { it.copy(splashIconFit = on) } },
+                    description = stringResource(R.string.tune_splash_fit_desc),
+                )
+                TuneSlider(R.string.tune_splash_icon, R.string.tune_splash_icon_desc, t.splashIconDp, LaunchTuning.SPLASH_ICON_RANGE, { v -> "${v.roundToInt()} dp" }) { v -> save { it.copy(splashIconDp = v) } }
                 TuneSlider(R.string.tune_screen_corner, R.string.tune_screen_corner_desc, t.screenCornerDp, LaunchTuning.CORNER_RANGE, { v -> if (v < 0.5f) screen else "${v.roundToInt()} dp" }) { v -> save { it.copy(screenCornerDp = v) } }
             }
         }

@@ -424,5 +424,9 @@
     <string name="tune_icon_spread_desc">Wie weit die anderen Symbole wegfliegen. 0 lässt sie stehen.</string>
     <string name="tune_dock_delay">Dock-Verzögerung</string>
     <string name="tune_dock_delay_desc">Wie lange das Dock wartet, bevor es beim Öffnen einer App wegfährt.</string>
+    <string name="tune_splash_fit">Symbol in Splash-Größe</string>
+    <string name="tune_splash_fit_desc">Das Symbol endet in der Größe, die der Splash-Screen der App zeigt (Text wie 77 wird nicht aufgeblasen): Eine kleine Kopie blendet ein, während die Karte die App-Farbe annimmt.</string>
+    <string name="tune_splash_icon">Splash-Symbolgröße</string>
+    <string name="tune_splash_icon_desc">Größe des Symbols auf dem Splash-Screen der App, genutzt von Symbol in Splash-Größe.</string>
     <string name="tune_reset">Auf Standard zurücksetzen</string>
 </resources>

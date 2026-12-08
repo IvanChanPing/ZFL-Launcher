@@ -431,5 +431,9 @@
     <string name="tune_icon_spread_desc">Наколькі далёка разлятаюцца іншыя значкі. 0 пакідае іх на месцы.</string>
     <string name="tune_dock_delay">Затрымка дока</string>
     <string name="tune_dock_delay_desc">Колькі док чакае, перш чым апусціцца пры адкрыцці праграмы.</string>
+    <string name="tune_splash_fit">Значок памеру застаўкі</string>
+    <string name="tune_splash_fit_desc">Значок заканчваецца ў памеры застаўкі праграмы (тэкст як 77 не раздзімаецца): маленькая копія праяўляецца, пакуль картка набывае колер праграмы.</string>
+    <string name="tune_splash_icon">Памер значка застаўкі</string>
+    <string name="tune_splash_icon_desc">Памер значка на застаўцы праграмы, для параметра Значок памеру застаўкі.</string>
     <string name="tune_reset">Скінуць да прадвызначаных</string>
 </resources>

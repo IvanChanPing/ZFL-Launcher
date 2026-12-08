@@ -425,5 +425,9 @@
     <string name="tune_icon_spread_desc">Diğer simgelerin ne kadar uzağa gittiği. 0 onları yerinde tutar.</string>
     <string name="tune_dock_delay">Dock gecikmesi</string>
     <string name="tune_dock_delay_desc">Bir uygulama açılırken dock aşağı inmeden önce ne kadar beklediği.</string>
+    <string name="tune_splash_fit">Açılış ekranı boyutunda simge</string>
+    <string name="tune_splash_fit_desc">Simge, uygulamanın açılış ekranındaki boyutta biter (77 gibi yazılar büyümez): kart uygulama rengine dönerken küçük bir kopya belirir.</string>
+    <string name="tune_splash_icon">Açılış simgesi boyutu</string>
+    <string name="tune_splash_icon_desc">Uygulama açılış ekranındaki simge boyutu; Açılış ekranı boyutunda simge için kullanılır.</string>
     <string name="tune_reset">Varsayılanlara sıfırla</string>
 </resources>

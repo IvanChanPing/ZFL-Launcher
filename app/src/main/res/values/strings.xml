@@ -445,5 +445,9 @@
     <string name="tune_icon_spread_desc">How far the other icons fly out. 0 keeps them still.</string>
     <string name="tune_dock_delay">Dock delay</string>
     <string name="tune_dock_delay_desc">How long the dock waits before it drops away when an app opens.</string>
+    <string name="tune_splash_fit">Icon at splash size</string>
+    <string name="tune_splash_fit_desc">The icon ends at the size the app splash screen shows it (so text like 77 is not blown up): a small copy fades in as the card turns into the app colour.</string>
+    <string name="tune_splash_icon">Splash icon size</string>
+    <string name="tune_splash_icon_desc">Size of the icon on the app splash screen, used by Icon at splash size.</string>
     <string name="tune_reset">Reset to defaults</string>
 </resources>
