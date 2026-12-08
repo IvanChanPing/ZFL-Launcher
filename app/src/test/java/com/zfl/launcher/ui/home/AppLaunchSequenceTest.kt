@@ -1,9 +1,32 @@
 package com.zfl.launcher.ui.home
 
+import com.zfl.launcher.settings.LaunchTuning
 import org.junit.Assert.*
+import org.junit.After
+import org.junit.Before
 import org.junit.Test
 
+/**
+ * Purpose: protect launch sequencing and motion math without changing the shipped animation.
+ * Invocation: the existing JVM unit-test suite.
+ * Contract: each test starts with default tuning and restores the exact previous global value,
+ * including when an assertion fails; non-default controls are exercised separately.
+ * Verification: run AppLaunchSequenceTest with the existing JUnit dependency.
+ */
 class AppLaunchSequenceTest {
+    private lateinit var savedTuning: LaunchTuning
+
+    @Before
+    fun saveTuningAndUseDefaults() {
+        savedTuning = LaunchMotion.tuning
+        LaunchMotion.tuning = LaunchTuning()
+    }
+
+    @After
+    fun restoreTuning() {
+        LaunchMotion.tuning = savedTuning
+    }
+
     @Test fun newerTapReplacesPendingLaunchAndOldCallbacksCannotDispatch() {
         val sequence = AppLaunchSequence()
         val first = sequence.begin()
@@ -155,6 +178,33 @@ class AppLaunchSequenceTest {
             LaunchMotion.tuning = saved
         }
         assertEquals(350f, LaunchMotion.delay(0).toFloat() + LaunchMotion.duration(0), 0f)
+    }
+
+    @Test fun nonDefaultCloseTimingsStayFiniteAndLandOnEveryRing() {
+        val tunings = listOf(
+            LaunchTuning(closeMs = 50f, iconTime = 0.25f, dockDelayMs = 0f),
+            LaunchTuning(closeMs = 1500f, iconTime = 3f, dockDelayMs = 1000f),
+            LaunchTuning(closeMs = 777f, iconTime = 1.5f, dockDelayMs = 450f,
+                closeX1 = 0.2f, closeY1 = 0.1f, closeX2 = 0.8f, closeY2 = 1f),
+        )
+        for (tuning in tunings) {
+            for (perRing in listOf(false, true)) {
+                LaunchMotion.tuning = tuning.copy(perRingClose = perRing)
+                for (ring in listOf(0, 1, 2, 3, 4, 5, 6, null)) {
+                    val end = LaunchMotion.cardCloseEnd(ring, 6)
+                    assertTrue(end > 0)
+                    assertEquals(1f, LaunchMotion.cardReturnRemaining(ring, 6, 0f), 0f)
+                    assertEquals(0f, LaunchMotion.cardReturnRemaining(ring, 6, end.toFloat()), 0f)
+                    var previous = 1f
+                    for (step in 0..20) {
+                        val remaining = LaunchMotion.cardReturnRemaining(ring, 6, end * (step / 20f))
+                        assertTrue(remaining.isFinite() && remaining in 0f..1f)
+                        assertTrue(remaining <= previous + 1e-6f)
+                        previous = remaining
+                    }
+                }
+            }
+        }
     }
 
     @Test fun cardTurnsFromIconToColourPastHalfway() {

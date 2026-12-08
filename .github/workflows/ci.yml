@@ -23,6 +23,7 @@ jobs:
     # Contract: upstream keeps its ID; package verification below rejects a mismatched artifact.
     env:
       ZFL_APPLICATION_ID: ${{ github.repository == 'IvanChanPing/ZFL-Launcher' && 'com.zfl.launcher.preview' || 'com.zfl.launcher' }}
+      ZFL_PREVIEW_CERT_SHA256: 2e32612d25c8372d3323e748eb9e1cbaaef2397a5cb208613fbddf01c4e4d834
     steps:
       - uses: actions/checkout@v5
 
@@ -50,24 +51,57 @@ jobs:
           org.gradle.workers.max=4
           EOF
 
-      # A fixed debug keystore (repo secret) keeps every preview signed with the same key, so a
-      # new preview installs over the last one. Without the secret the runner's default is used.
+      # Purpose: keep preview updates installable with the existing fixed signer.
+      # Invocation: the existing CI triggers, before Gradle creates an APK.
+      # Contract: our fork requires the secret and its expected certificate; upstream retains
+      # its ordinary debug signing. Missing, malformed or incorrect keys stop the preview.
+      # Verification: exercise empty, malformed, wrong-certificate and matching-key inputs.
       - name: Restore fixed debug keystore
         env:
           DEBUG_KEYSTORE_BASE64: ${{ secrets.ZFL_DEBUG_KEYSTORE_BASE64 }}
         run: |
+          set -euo pipefail
+          if [ "$GITHUB_REPOSITORY" = "IvanChanPing/ZFL-Launcher" ] && [ -z "$DEBUG_KEYSTORE_BASE64" ]; then
+            echo "::error::ZFL_DEBUG_KEYSTORE_BASE64 is required for preview builds."
+            exit 1
+          fi
           if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
-            echo "$DEBUG_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/zfl-debug.keystore"
+            printf '%s' "$DEBUG_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/zfl-debug.keystore"
+            if [ "$GITHUB_REPOSITORY" = "IvanChanPing/ZFL-Launcher" ]; then
+              actual_signer=$(keytool -J-Duser.language=en -J-Duser.country=US -list -v \
+                -keystore "$RUNNER_TEMP/zfl-debug.keystore" -storepass android -alias androiddebugkey \
+                | awk '/SHA256:/{gsub(":", "", $2); print tolower($2)}')
+              if [ "$actual_signer" != "$ZFL_PREVIEW_CERT_SHA256" ]; then
+                echo "::error::The preview keystore certificate does not match the fixed signer."
+                exit 1
+              fi
+            fi
             echo "ZFL_DEBUG_KEYSTORE_FILE=$RUNNER_TEMP/zfl-debug.keystore" >> "$GITHUB_ENV"
           fi
 
       - name: Build debug APK, run unit tests and lint
         run: ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug -PzflApplicationId="$ZFL_APPLICATION_ID" --stacktrace
 
-      - name: Verify APK application ID
+      # Purpose: reject an APK that cannot update the installed preview before upload.
+      # Invocation: after the existing build/test/lint step, before Upload debug APK.
+      # Contract: package verification applies everywhere; our fork also requires a valid
+      # APK signature and exactly the fixed certificate. No signing key is printed or uploaded.
+      # Verification: exercise wrong package, invalid signature and mismatched/matching signer.
+      - name: Verify APK application ID and preview signer
         run: |
+          set -euo pipefail
           actual_id=$("$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest application-id app/build/outputs/apk/debug/app-debug.apk)
           test "$actual_id" = "$ZFL_APPLICATION_ID"
+          if [ "$GITHUB_REPOSITORY" = "IvanChanPing/ZFL-Launcher" ]; then
+            apksigner=$(find "$ANDROID_HOME/build-tools" -mindepth 2 -maxdepth 2 -type f -name apksigner | sort -V | tail -n 1)
+            test -x "$apksigner"
+            "$apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk > "$RUNNER_TEMP/zfl-apk-signature.txt"
+            actual_signer=$(awk -F ': ' '/^Signer #[0-9]+ certificate SHA-256 digest:/{print tolower($2)}' "$RUNNER_TEMP/zfl-apk-signature.txt")
+            if [ "$actual_signer" != "$ZFL_PREVIEW_CERT_SHA256" ]; then
+              echo "::error::The APK certificate does not match the fixed preview signer."
+              exit 1
+            fi
+          fi
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4

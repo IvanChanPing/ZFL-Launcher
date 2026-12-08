@@ -73,3 +73,5 @@
 - CI restores a fixed debug keystore from a repo secret so every preview APK has the same signature and installs over the previous one.
 
 - Preview CI passes the fixed debug keystore path as ZFL_DEBUG_KEYSTORE_FILE and the debug signingConfig uses it explicitly, so preview APKs carry the same signer (2e32612d...d834) and install over the previous one.
+
+- 2026-12-08 14:28 — Preview CI now requires and verifies the fixed signer before build/upload. Added tuning persistence/default/invalid-value coverage and isolated non-default motion tests. 14 shell cases and syntax checks passed; no app UI, motion or dependency changes. No Android build or Gradle test run.
