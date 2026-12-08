@@ -53,7 +53,8 @@ import kotlin.math.roundToInt
  * Visual: appCard — the tapped icon grows (one uniform scale, cropped on the long axis, never
  * stretched) and changes into the app's splash colour (white if unknown) past halfway; its corners
  * are never sharp: they ease from the icon's rounding to the phone screen's own corner radius and
- * back on close. The app's splash then appears on that colour. Closing is the exact reverse.
+ * back on close. The app's splash then appears on that colour. Closing shrinks the same card
+ * but shows only the icon from the first frame (colour alpha 0, nothing fades in).
  */
 @Composable
 internal fun AppLaunchOverlay() {
@@ -144,8 +145,9 @@ internal fun AppLaunchOverlay() {
         val centerY = icon.center.y + (size.height / 2f - icon.center.y) * g
         // The card IS the icon: one uniform scale that covers the card (cropped on the long axis,
         // never stretched). From LaunchTuning.colorStart it changes into the splash colour while it keeps
-        // growing; no separate colour card grows behind it. Close runs the same path in reverse.
-        val fade = LaunchMotion.cardColorFade(g, tune.colorStart, tune.colorEnd)
+        // growing; no separate colour card grows behind it. Close shrinks the same card but starts at
+        // zero colour alpha: the plain icon from the first frame, with no colour or icon fade.
+        val fade = if (target != null) 0f else LaunchMotion.cardColorFade(g, tune.colorStart, tune.colorEnd)
         // Corners are never sharp: they ease from the icon's rounding to the phone screen's corner
         // radius (Display rounded corner, else Tokens.AppCardScreenCorner), never sharper than the
         // enlarged icon's own corner so its masked corners never show Home.
