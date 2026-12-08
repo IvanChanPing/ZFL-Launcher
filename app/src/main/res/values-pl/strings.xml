@@ -399,7 +399,7 @@
     <string name="tune_press_time">Czas wciśnięcia</string>
     <string name="tune_press_time_desc">Jak długo dotknięta ikona się wciska, zanim zacznie rosnąć.</string>
     <string name="tune_press_size">Rozmiar wciśnięcia</string>
-    <string name="tune_press_size_desc">Jak bardzo ikona maleje po wciśnięciu. 100% oznacza brak wciśnięcia.</string>
+    <string name="tune_press_size_desc" formatted="false">Jak bardzo ikona maleje po wciśnięciu. 100% oznacza brak wciśnięcia.</string>
     <string name="tune_grow_time">Czas rośnięcia</string>
     <string name="tune_grow_time_desc">Jak długo ikona rośnie od wciśnięcia do pełnego ekranu.</string>
     <string name="tune_easing_x1">Krzywa x1</string>

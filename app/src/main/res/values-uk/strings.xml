@@ -399,7 +399,7 @@
     <string name="tune_press_time">Час натискання</string>
     <string name="tune_press_time_desc">Скільки часу натиснута піктограма втискається, перш ніж рости.</string>
     <string name="tune_press_size">Розмір натискання</string>
-    <string name="tune_press_size_desc">Наскільки піктограма зменшується при натисканні. 100% означає без натискання.</string>
+    <string name="tune_press_size_desc" formatted="false">Наскільки піктограма зменшується при натисканні. 100% означає без натискання.</string>
     <string name="tune_grow_time">Час збільшення</string>
     <string name="tune_grow_time_desc">Скільки часу піктограма росте від натискання до повного екрана.</string>
     <string name="tune_easing_x1">Крива x1</string>

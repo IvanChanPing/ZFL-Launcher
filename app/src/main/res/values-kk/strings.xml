@@ -393,7 +393,7 @@
     <string name="tune_press_time">Басу уақыты</string>
     <string name="tune_press_time_desc">Түртілген белгіше үлкеймес бұрын қанша уақыт басылады.</string>
     <string name="tune_press_size">Басу өлшемі</string>
-    <string name="tune_press_size_desc">Басқанда белгіше қаншалықты кішірейеді. 100% — басылмайды.</string>
+    <string name="tune_press_size_desc" formatted="false">Басқанда белгіше қаншалықты кішірейеді. 100% — басылмайды.</string>
     <string name="tune_grow_time">Үлкею уақыты</string>
     <string name="tune_grow_time_desc">Белгіше басылған күйден толық экранға дейін қанша уақыт үлкейеді.</string>
     <string name="tune_easing_x1">Қисық x1</string>

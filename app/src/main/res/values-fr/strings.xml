@@ -396,7 +396,7 @@
     <string name="tune_press_time">Durée d’appui</string>
     <string name="tune_press_time_desc">Temps que met l’icône touchée à s’enfoncer avant de grandir.</string>
     <string name="tune_press_size">Taille à l’appui</string>
-    <string name="tune_press_size_desc">Taille de l’icône une fois enfoncée. 100 % signifie aucun enfoncement.</string>
+    <string name="tune_press_size_desc" formatted="false">Taille de l’icône une fois enfoncée. 100 % signifie aucun enfoncement.</string>
     <string name="tune_grow_time">Durée d’agrandissement</string>
     <string name="tune_grow_time_desc">Temps que met l’icône à passer de enfoncée à plein écran.</string>
     <string name="tune_easing_x1">Courbe x1</string>

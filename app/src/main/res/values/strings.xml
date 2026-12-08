@@ -413,7 +413,7 @@
     <string name="tune_press_time">Press time</string>
     <string name="tune_press_time_desc">How long the tapped icon takes to press in before it grows.</string>
     <string name="tune_press_size">Press size</string>
-    <string name="tune_press_size_desc">How small the icon gets when pressed. 100% means no press.</string>
+    <string name="tune_press_size_desc" formatted="false">How small the icon gets when pressed. 100% means no press.</string>
     <string name="tune_grow_time">Grow time</string>
     <string name="tune_grow_time_desc">How long the icon takes to grow from pressed to full screen.</string>
     <string name="tune_easing_x1">Easing x1</string>

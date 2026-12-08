@@ -396,7 +396,7 @@
     <string name="tune_press_time">Tiempo de pulsación</string>
     <string name="tune_press_time_desc">Cuánto tarda el icono tocado en hundirse antes de crecer.</string>
     <string name="tune_press_size">Tamaño al pulsar</string>
-    <string name="tune_press_size_desc">Cuánto se reduce el icono al pulsarlo. 100 % significa que no se hunde.</string>
+    <string name="tune_press_size_desc" formatted="false">Cuánto se reduce el icono al pulsarlo. 100 % significa que no se hunde.</string>
     <string name="tune_grow_time">Tiempo de crecimiento</string>
     <string name="tune_grow_time_desc">Cuánto tarda el icono en crecer de pulsado a pantalla completa.</string>
     <string name="tune_easing_x1">Curva x1</string>

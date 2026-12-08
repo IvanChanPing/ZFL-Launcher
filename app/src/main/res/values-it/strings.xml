@@ -396,7 +396,7 @@
     <string name="tune_press_time">Durata pressione</string>
     <string name="tune_press_time_desc">Quanto impiega l’icona toccata a premersi prima di crescere.</string>
     <string name="tune_press_size">Dimensione pressione</string>
-    <string name="tune_press_size_desc">Quanto si rimpicciolisce l’icona quando è premuta. 100% significa nessuna pressione.</string>
+    <string name="tune_press_size_desc" formatted="false">Quanto si rimpicciolisce l’icona quando è premuta. 100% significa nessuna pressione.</string>
     <string name="tune_grow_time">Durata crescita</string>
     <string name="tune_grow_time_desc">Quanto impiega l’icona a passare da premuta a schermo intero.</string>
     <string name="tune_easing_x1">Curva x1</string>

@@ -389,7 +389,7 @@
     <string name="tune_press_time">按下时间</string>
     <string name="tune_press_time_desc">点按的图标在放大前按下所需的时间。</string>
     <string name="tune_press_size">按下尺寸</string>
-    <string name="tune_press_size_desc">按下时图标缩小的程度。100% 表示不按下。</string>
+    <string name="tune_press_size_desc" formatted="false">按下时图标缩小的程度。100% 表示不按下。</string>
     <string name="tune_grow_time">放大时间</string>
     <string name="tune_grow_time_desc">图标从按下状态放大到全屏所需的时间。</string>
     <string name="tune_easing_x1">曲线 x1</string>

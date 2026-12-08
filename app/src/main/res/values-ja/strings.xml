@@ -389,7 +389,7 @@
     <string name="tune_press_time">押し込み時間</string>
     <string name="tune_press_time_desc">タップしたアイコンが拡大する前に押し込まれる時間です。</string>
     <string name="tune_press_size">押し込みサイズ</string>
-    <string name="tune_press_size_desc">押したときにアイコンが縮む大きさです。100% は押し込みなしです。</string>
+    <string name="tune_press_size_desc" formatted="false">押したときにアイコンが縮む大きさです。100% は押し込みなしです。</string>
     <string name="tune_grow_time">拡大時間</string>
     <string name="tune_grow_time_desc">押し込まれた状態から全画面に広がるまでの時間です。</string>
     <string name="tune_easing_x1">カーブ x1</string>

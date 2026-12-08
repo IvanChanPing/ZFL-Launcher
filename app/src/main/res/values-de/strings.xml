@@ -392,7 +392,7 @@
     <string name="tune_press_time">Drückdauer</string>
     <string name="tune_press_time_desc">Wie lange das angetippte Symbol eingedrückt wird, bevor es wächst.</string>
     <string name="tune_press_size">Drückgröße</string>
-    <string name="tune_press_size_desc">Wie klein das Symbol beim Drücken wird. 100 % heißt: kein Eindrücken.</string>
+    <string name="tune_press_size_desc" formatted="false">Wie klein das Symbol beim Drücken wird. 100 % heißt: kein Eindrücken.</string>
     <string name="tune_grow_time">Wachsdauer</string>
     <string name="tune_grow_time_desc">Wie lange das Symbol vom Eindrücken bis zum Vollbild wächst.</string>
     <string name="tune_easing_x1">Kurve x1</string>

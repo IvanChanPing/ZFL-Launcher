@@ -395,7 +395,7 @@
     <string name="tune_press_time">Tempo de pressão</string>
     <string name="tune_press_time_desc">Quanto tempo o ícone tocado demora a afundar antes de crescer.</string>
     <string name="tune_press_size">Tamanho ao premir</string>
-    <string name="tune_press_size_desc">Quanto o ícone encolhe ao ser premido. 100% significa sem afundar.</string>
+    <string name="tune_press_size_desc" formatted="false">Quanto o ícone encolhe ao ser premido. 100% significa sem afundar.</string>
     <string name="tune_grow_time">Tempo de crescimento</string>
     <string name="tune_grow_time_desc">Quanto tempo o ícone demora a crescer de premido até ao ecrã inteiro.</string>
     <string name="tune_easing_x1">Curva x1</string>

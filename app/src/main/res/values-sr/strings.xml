@@ -396,7 +396,7 @@
     <string name="tune_press_time">Трајање притиска</string>
     <string name="tune_press_time_desc">Колико дуго се додирнута икона утискује пре него што порасте.</string>
     <string name="tune_press_size">Величина притиска</string>
-    <string name="tune_press_size_desc">Колико се икона смањи када је притиснута. 100% значи без утискивања.</string>
+    <string name="tune_press_size_desc" formatted="false">Колико се икона смањи када је притиснута. 100% значи без утискивања.</string>
     <string name="tune_grow_time">Трајање раста</string>
     <string name="tune_grow_time_desc">Колико дуго икона расте од притиснуте до целог екрана.</string>
     <string name="tune_easing_x1">Крива x1</string>

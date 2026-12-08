@@ -399,7 +399,7 @@
     <string name="tune_press_time">Час націскання</string>
     <string name="tune_press_time_desc">Колькі часу націснуты значок уціскаецца, перш чым расці.</string>
     <string name="tune_press_size">Памер націскання</string>
-    <string name="tune_press_size_desc">Наколькі значок памяншаецца пры націсканні. 100% — без уціскання.</string>
+    <string name="tune_press_size_desc" formatted="false">Наколькі значок памяншаецца пры націсканні. 100% — без уціскання.</string>
     <string name="tune_grow_time">Час росту</string>
     <string name="tune_grow_time_desc">Колькі часу значок расце ад націскання да поўнага экрана.</string>
     <string name="tune_easing_x1">Крывая x1</string>
