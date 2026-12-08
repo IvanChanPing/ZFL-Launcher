@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">ZFL Launcher</string>
+    <string name="app_name" translatable="false">ZFL Launcher</string>
 
     <!-- Home screen -->
     <string name="search">Search</string>
