@@ -440,6 +440,13 @@
     <string name="tune_close_color_full_desc" formatted="false">On close, the card keeps the app colour until it has shrunk to this size (100% = full screen).</string>
     <string name="tune_close_color_gone">Close: icon by</string>
     <string name="tune_close_color_gone_desc">On close, the card is fully back to the icon by this size.</string>
+    <string name="tune_close_snapshot">Close: app\'s last screen</string>
+    <string name="tune_close_snapshot_desc">On close, the card starts as a picture of the app\'s last screen and shrinks into the icon. Needs the “ZFL app close snapshot” accessibility service.</string>
+    <string name="tune_close_snapshot_ready">On close, the card starts as a picture of the app\'s last screen. The accessibility service is on.</string>
+    <string name="tune_close_snapshot_needed">Turn on “ZFL app close snapshot” in Accessibility settings (Downloaded apps) to use this.</string>
+    <string name="tune_close_snapshot_open">Open Accessibility settings</string>
+    <string name="close_snapshot_title">ZFL app close snapshot</string>
+    <string name="close_snapshot_description">Takes pictures of the app you opened from a ZFL icon, kept only in memory, so the close animation can shrink the app\'s last screen into its icon. Nothing is saved or sent.</string>
     <string name="tune_screen_corner">Full-screen corner</string>
     <string name="tune_screen_corner_desc">Corner size once the card fills the screen. Screen matches your phone corners.</string>
     <string name="tune_corner_screen">Screen</string>

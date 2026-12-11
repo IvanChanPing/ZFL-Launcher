@@ -56,6 +56,12 @@ data class LaunchTuning(
      */
     val splashIconFit: Boolean = false,
     val splashIconDp: Float = Tokens.AppCardSplashIconDp,
+    /**
+     * Close: app's last screen. With the optional "ZFL app close snapshot" accessibility service on,
+     * the closing card starts as a picture of the app's last screen (CloseSnapshots) instead of the
+     * app colour, and fades into the icon between the close colour points.
+     */
+    val closeSnapshot: Boolean = false,
 ) {
     val openEasing: Easing by lazy { CubicBezierEasing(openX1, openY1, openX2, openY2) }
     val closeEasing: Easing by lazy { CubicBezierEasing(closeX1, closeY1, closeX2, closeY2) }
@@ -67,6 +73,7 @@ data class LaunchTuning(
         COLOR_START to colorStart, COLOR_END to colorEnd, CLOSE_COLOR_FULL to closeColorFull, CLOSE_COLOR_GONE to closeColorGone, SCREEN_CORNER to screenCornerDp,
         ICON_TIME to iconTime, ICON_SPREAD to iconSpread, DOCK_DELAY to dockDelayMs,
         PER_RING_CLOSE to perRingClose, SPLASH_FIT to splashIconFit, SPLASH_ICON to splashIconDp,
+        CLOSE_SNAPSHOT to closeSnapshot,
     )
 
     companion object {
@@ -104,6 +111,7 @@ data class LaunchTuning(
         private const val PER_RING_CLOSE = "tune_per_ring_close"
         private const val SPLASH_FIT = "tune_splash_fit"
         private const val SPLASH_ICON = "tune_splash_icon"
+        private const val CLOSE_SNAPSHOT = "tune_close_snapshot"
 
         /** Missing or wrongly typed values fall back to the defaults; others are clamped. */
         fun fromStored(values: Map<String, *>): LaunchTuning {
@@ -134,6 +142,7 @@ data class LaunchTuning(
                 perRingClose = values[PER_RING_CLOSE] as? Boolean ?: d.perRingClose,
                 splashIconFit = values[SPLASH_FIT] as? Boolean ?: d.splashIconFit,
                 splashIconDp = n(SPLASH_ICON, d.splashIconDp, SPLASH_ICON_RANGE),
+                closeSnapshot = values[CLOSE_SNAPSHOT] as? Boolean ?: d.closeSnapshot,
             )
         }
     }

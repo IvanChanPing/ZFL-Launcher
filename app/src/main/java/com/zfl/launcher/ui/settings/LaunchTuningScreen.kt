@@ -1,17 +1,22 @@
 package com.zfl.launcher.ui.settings
 
+import android.content.Intent
+import android.provider.Settings
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zfl.launcher.R
 import com.zfl.launcher.settings.LaunchTuning
+import com.zfl.launcher.snapshot.CloseSnapshots
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -50,6 +55,35 @@ fun LaunchTuningScreen(vm: SettingsViewModel, onBack: () -> Unit): Unit {
                     onCheckedChange = { on -> save { it.copy(perRingClose = on) } },
                     description = stringResource(R.string.tune_per_ring_desc),
                 )
+                // "Close: app's last screen" switch; its description shows whether the ZFL app close
+                // snapshot accessibility service is on. Off by default.
+                val snapshotService by CloseSnapshots.connected.collectAsStateWithLifecycle()
+                val context = LocalContext.current
+                SwitchRow(
+                    title = stringResource(R.string.tune_close_snapshot),
+                    checked = t.closeSnapshot,
+                    onCheckedChange = { on ->
+                        save { it.copy(closeSnapshot = on) }
+                        if (!on) CloseSnapshots.clear()
+                    },
+                    description = stringResource(
+                        when {
+                            !t.closeSnapshot -> R.string.tune_close_snapshot_desc
+                            snapshotService -> R.string.tune_close_snapshot_ready
+                            else -> R.string.tune_close_snapshot_needed
+                        },
+                    ),
+                )
+                // Purple layers-tile row, shown only while the option is on but the service is off:
+                // opens Android's Accessibility settings, where the service is turned on.
+                if (t.closeSnapshot && !snapshotService) {
+                    NavRow(
+                        Icons.Rounded.Layers,
+                        stringResource(R.string.tune_close_snapshot_open),
+                        onClick = { runCatching { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) } },
+                        tileColor = SettingsStyle.Tile.Purple,
+                    )
+                }
                 TuneSlider(R.string.tune_close_time, R.string.tune_close_time_desc, t.closeMs, LaunchTuning.TIME_RANGE, ::ms) { v -> save { it.copy(closeMs = v) } }
                 TuneSlider(R.string.tune_easing_x1, R.string.tune_close_x1_desc, t.closeX1, LaunchTuning.CURVE_X_RANGE, ::decimal) { v -> save { it.copy(closeX1 = v) } }
                 TuneSlider(R.string.tune_easing_y1, R.string.tune_close_y1_desc, t.closeY1, LaunchTuning.CURVE_Y_RANGE, ::decimal) { v -> save { it.copy(closeY1 = v) } }

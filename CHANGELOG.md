@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-11 18:30 — New option "Close: app's last screen" (Animation tuning → Close, off by default). With the new optional accessibility service "ZFL app close snapshot" turned on, ZFL takes a picture of the app you opened from an icon every half second while it is in front (kept only in memory), stops as soon as the home screen or recents comes in front, and the closing card then starts as that picture and shrinks into the icon, fading into the icon between the close colour points. Without the service, or when a capture fails (secure apps), the close is unchanged. Separate service from Island, so Island still cannot read the screen. Preview builds send one status line per close (counts only, never the picture) to the box log. Labels in all 15 languages; tuning test updated. Not tried on a phone yet.
+
 - 2026-12-08 19:45 — Preview CI: the new APK signer check stopped the d8ac61c build even though the runner restored the right key. The check now prints what the signing tool reports and accepts the APK only if every reported signer is the fixed key (it still fails on an empty or different signer).
 
 - 2026-12-08 19:10 — Dock on open is back to the earlier look (it starts sliding down right away and is gone at about 300 ms), as preferred on the phone; the 18:17 "forward wait" dock change is undone. The Dock delay slider works as it did before. The other review fixes stay: all icons fly in when the original icon is not on screen at full size, and corner icons on tall grids move.

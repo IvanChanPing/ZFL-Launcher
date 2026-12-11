@@ -423,6 +423,13 @@
     <string name="tune_close_color_full_desc" formatted="false">À la fermeture, la carte garde la couleur de l’app jusqu’à cette taille (100% = plein écran).</string>
     <string name="tune_close_color_gone">Fermeture : icône dès</string>
     <string name="tune_close_color_gone_desc">À la fermeture, la carte redevient entièrement l’icône à cette taille.</string>
+    <string name="tune_close_snapshot">Fermeture : dernier écran de l\'app</string>
+    <string name="tune_close_snapshot_desc">À la fermeture, la carte commence par une image du dernier écran de l\'app et rétrécit jusqu\'à l\'icône. Nécessite le service d\'accessibilité « Capture de fermeture ZFL ».</string>
+    <string name="tune_close_snapshot_ready">À la fermeture, la carte commence par une image du dernier écran de l\'app. Le service d\'accessibilité est activé.</string>
+    <string name="tune_close_snapshot_needed">Activez « Capture de fermeture ZFL » dans les paramètres d\'accessibilité (Applications téléchargées) pour l\'utiliser.</string>
+    <string name="tune_close_snapshot_open">Ouvrir les paramètres d\'accessibilité</string>
+    <string name="close_snapshot_title">Capture de fermeture ZFL</string>
+    <string name="close_snapshot_description">Prend des images de l\'app ouverte depuis une icône ZFL, gardées uniquement en mémoire, pour que l\'animation de fermeture réduise le dernier écran de l\'app jusqu\'à son icône. Rien n\'est enregistré ni envoyé.</string>
     <string name="tune_screen_corner">Coin en plein écran</string>
     <string name="tune_screen_corner_desc">Taille des coins quand la carte remplit l’écran. Écran reprend les coins de votre téléphone.</string>
     <string name="tune_corner_screen">Écran</string>

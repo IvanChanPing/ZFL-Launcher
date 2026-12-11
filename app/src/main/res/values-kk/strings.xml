@@ -420,6 +420,13 @@
     <string name="tune_close_color_full_desc" formatted="false">Жабу кезінде карта осы өлшемге дейін кішірейгенше қолданба түсінде қалады (100% = толық экран).</string>
     <string name="tune_close_color_gone">Жабу: белгіше</string>
     <string name="tune_close_color_gone_desc">Жабу кезінде карта осы өлшемде толықтай белгішеге оралады.</string>
+    <string name="tune_close_snapshot">Жабу: қолданбаның соңғы экраны</string>
+    <string name="tune_close_snapshot_desc">Жабу кезінде карточка қолданбаның соңғы экранының суреті ретінде басталып, белгішеге кішірейеді. «ZFL жабу суреті» арнайы мүмкіндіктер қызметі қажет.</string>
+    <string name="tune_close_snapshot_ready">Жабу кезінде карточка қолданбаның соңғы экранының суреті ретінде басталады. Арнайы мүмкіндіктер қызметі қосулы.</string>
+    <string name="tune_close_snapshot_needed">Мұны пайдалану үшін арнайы мүмкіндіктер параметрлерінде (Жүктелген қолданбалар) «ZFL жабу суреті» қызметін қосыңыз.</string>
+    <string name="tune_close_snapshot_open">Арнайы мүмкіндіктерді ашу</string>
+    <string name="close_snapshot_title">ZFL жабу суреті</string>
+    <string name="close_snapshot_description">ZFL белгішесінен ашылған қолданбаның суреттерін тек жадта сақтап түсіреді, жабу анимациясы соңғы экранды белгішеге кішірейте алуы үшін. Ештеңе сақталмайды және жіберілмейді.</string>
     <string name="tune_screen_corner">Толық экрандағы бұрыш</string>
     <string name="tune_screen_corner_desc">Карта экранды толтырғандағы бұрыш өлшемі. Экран — телефоныңыздың бұрыштары.</string>
     <string name="tune_corner_screen">Экран</string>

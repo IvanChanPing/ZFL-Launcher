@@ -426,6 +426,13 @@
     <string name="tune_close_color_full_desc" formatted="false">Під час закриття картка лишається кольору застосунку, доки не зменшиться до цього розміру (100% = весь екран).</string>
     <string name="tune_close_color_gone">Закриття: піктограма з</string>
     <string name="tune_close_color_gone_desc">Під час закриття картка повністю стає піктограмою на цьому розмірі.</string>
+    <string name="tune_close_snapshot">Закриття: останній екран застосунку</string>
+    <string name="tune_close_snapshot_desc">Під час закриття картка починається як знімок останнього екрана застосунку і стискається в значок. Потрібна служба спеціальних можливостей «Знімок закриття ZFL».</string>
+    <string name="tune_close_snapshot_ready">Під час закриття картка починається як знімок останнього екрана застосунку. Службу спеціальних можливостей увімкнено.</string>
+    <string name="tune_close_snapshot_needed">Увімкніть «Знімок закриття ZFL» у налаштуваннях спеціальних можливостей (Завантажені застосунки).</string>
+    <string name="tune_close_snapshot_open">Відкрити спеціальні можливості</string>
+    <string name="close_snapshot_title">Знімок закриття ZFL</string>
+    <string name="close_snapshot_description">Робить знімки застосунку, відкритого зі значка ZFL, лише в пам\'яті, щоб анімація закриття стискала останній екран застосунку в його значок. Нічого не зберігається і не надсилається.</string>
     <string name="tune_screen_corner">Кут на весь екран</string>
     <string name="tune_screen_corner_desc">Розмір кутів, коли картка заповнює екран. Екран — як кути вашого телефона.</string>
     <string name="tune_corner_screen">Екран</string>

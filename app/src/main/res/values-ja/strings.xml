@@ -416,6 +416,13 @@
     <string name="tune_close_color_full_desc" formatted="false">閉じるとき、カードはこの大きさに縮むまでアプリの色のままです（100% = 全画面）。</string>
     <string name="tune_close_color_gone">閉じる：アイコンに戻る大きさ</string>
     <string name="tune_close_color_gone_desc">閉じるとき、カードはこの大きさで完全にアイコンに戻ります。</string>
+    <string name="tune_close_snapshot">閉じる: アプリの最後の画面</string>
+    <string name="tune_close_snapshot_desc">閉じるとき、カードはアプリの最後の画面の画像から始まり、アイコンへ縮みます。ユーザー補助サービス「ZFL 終了スナップショット」が必要です。</string>
+    <string name="tune_close_snapshot_ready">閉じるとき、カードはアプリの最後の画面の画像から始まります。ユーザー補助サービスはオンです。</string>
+    <string name="tune_close_snapshot_needed">使うにはユーザー補助設定（ダウンロードしたアプリ）で「ZFL 終了スナップショット」をオンにしてください。</string>
+    <string name="tune_close_snapshot_open">ユーザー補助設定を開く</string>
+    <string name="close_snapshot_title">ZFL 終了スナップショット</string>
+    <string name="close_snapshot_description">ZFL のアイコンから開いたアプリの画像をメモリ内だけで撮り、閉じるアニメーションでアプリの最後の画面をアイコンへ縮められるようにします。保存も送信もしません。</string>
     <string name="tune_screen_corner">全画面時の角</string>
     <string name="tune_screen_corner_desc">カードが画面いっぱいのときの角の大きさです。画面はスマホの角に合わせます。</string>
     <string name="tune_corner_screen">画面</string>

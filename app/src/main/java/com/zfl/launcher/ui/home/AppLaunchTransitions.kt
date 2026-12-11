@@ -32,6 +32,7 @@ import com.zfl.launcher.data.AppEntry
 import com.zfl.launcher.data.AppInfo
 import com.zfl.launcher.data.HomeEntry
 import com.zfl.launcher.settings.LocalSettingsState
+import com.zfl.launcher.snapshot.CloseSnapshots
 import com.zfl.launcher.ui.icon.LocalIconLoader
 import com.zfl.launcher.ui.library.WindowBounds
 import kotlin.math.abs
@@ -198,6 +199,7 @@ internal class AppLaunchTransitions {
         } ?: return false
         if (!visible(bounds)) return false
         val image = source.artwork() ?: return false
+        CloseSnapshots.clear()
         sequence.begin()
         returnPlayed = false
         returningWithoutCard = false
@@ -214,8 +216,15 @@ internal class AppLaunchTransitions {
         if (!pending.launch()) finish(token)
     }
 
-    fun pause() { sequence.pause(); publish() }
-    fun resume() { sequence.resume(); publish() }
+    fun pause() {
+        sequence.pause()
+        publish()
+        // "Close: app's last screen": capture the app this card opened while it is in front.
+        if (stage.phase == AppLaunchPhase.Away && LaunchMotion.tuning.closeSnapshot) {
+            CloseSnapshots.begin(request?.source?.app?.let { it.info.componentName.packageName })
+        }
+    }
+    fun resume() { CloseSnapshots.freeze("home resumed"); sequence.resume(); publish() }
     fun finish(token: Long) { sequence.finish(token); publish() }
     fun reset() { sequence.reset(); publish() }
 
@@ -243,7 +252,10 @@ internal class AppLaunchTransitions {
 
     private fun publish() {
         stage = sequence.stage
-        if (stage.phase == AppLaunchPhase.Idle) request = null
+        if (stage.phase == AppLaunchPhase.Idle) {
+            request = null
+            CloseSnapshots.clear()
+        }
     }
 
     private fun visible(bounds: Rect): Boolean {

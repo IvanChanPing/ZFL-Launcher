@@ -426,6 +426,13 @@
     <string name="tune_close_color_full_desc" formatted="false">Przy zamykaniu karta ma kolor aplikacji, dopóki nie zmniejszy się do tego rozmiaru (100% = cały ekran).</string>
     <string name="tune_close_color_gone">Zamykanie: ikona od</string>
     <string name="tune_close_color_gone_desc">Przy zamykaniu karta jest w pełni ikoną przy tym rozmiarze.</string>
+    <string name="tune_close_snapshot">Zamykanie: ostatni ekran aplikacji</string>
+    <string name="tune_close_snapshot_desc">Przy zamykaniu karta zaczyna się jako obraz ostatniego ekranu aplikacji i kurczy się do ikony. Wymaga usługi ułatwień dostępu „Zrzut zamykania ZFL”.</string>
+    <string name="tune_close_snapshot_ready">Przy zamykaniu karta zaczyna się jako obraz ostatniego ekranu aplikacji. Usługa ułatwień dostępu jest włączona.</string>
+    <string name="tune_close_snapshot_needed">Włącz „Zrzut zamykania ZFL” w ustawieniach ułatwień dostępu (Pobrane aplikacje), aby z tego korzystać.</string>
+    <string name="tune_close_snapshot_open">Otwórz ułatwienia dostępu</string>
+    <string name="close_snapshot_title">Zrzut zamykania ZFL</string>
+    <string name="close_snapshot_description">Robi zrzuty aplikacji otwartej z ikony ZFL, trzymane tylko w pamięci, aby animacja zamykania mogła zmniejszyć ostatni ekran aplikacji do jej ikony. Nic nie jest zapisywane ani wysyłane.</string>
     <string name="tune_screen_corner">Róg na pełnym ekranie</string>
     <string name="tune_screen_corner_desc">Rozmiar rogów, gdy karta wypełnia ekran. Ekran dopasowuje rogi telefonu.</string>
     <string name="tune_corner_screen">Ekran</string>

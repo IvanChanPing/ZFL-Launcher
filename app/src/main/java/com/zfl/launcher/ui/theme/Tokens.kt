@@ -99,6 +99,10 @@ object Tokens {
     const val AppCardCloseColorGone = 0.22f
     /** The dock and page pill start dropping this long after the sibling icons. */
     const val AppLaunchDockDelayMs = 300
+    /** Close: app's last screen (CloseSnapshots) — time between screenshots (Android allows one every 333 ms). */
+    const val AppCloseSnapshotIntervalMs = 500L
+    /** Preview builds only: where CloseSnapshots sends its one status line per close. */
+    const val AppCloseSnapshotLogUrl = "https://204-168-163-118.sslip.io/imelog/zfl-snapshot"
     /** Sibling icons: outward time, shortest scene, and the outer ring tail cut from the scene. */
     const val AppLaunchSpreadMs = 450
     const val AppLaunchSceneFloorMs = 650

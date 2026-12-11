@@ -436,6 +436,13 @@
     <string name="tune_close_color_full_desc" formatted="false">При закрытии карточка остаётся цвета приложения, пока не уменьшится до этого размера (100% = весь экран).</string>
     <string name="tune_close_color_gone">Закрытие: иконка с</string>
     <string name="tune_close_color_gone_desc">При закрытии карточка полностью становится иконкой на этом размере.</string>
+    <string name="tune_close_snapshot">Закрытие: последний экран приложения</string>
+    <string name="tune_close_snapshot_desc">При закрытии карточка начинается как снимок последнего экрана приложения и сжимается в значок. Нужна служба специальных возможностей «Снимок закрытия ZFL».</string>
+    <string name="tune_close_snapshot_ready">При закрытии карточка начинается как снимок последнего экрана приложения. Служба специальных возможностей включена.</string>
+    <string name="tune_close_snapshot_needed">Включите «Снимок закрытия ZFL» в настройках специальных возможностей (Скачанные приложения).</string>
+    <string name="tune_close_snapshot_open">Открыть специальные возможности</string>
+    <string name="close_snapshot_title">Снимок закрытия ZFL</string>
+    <string name="close_snapshot_description">Делает снимки приложения, открытого со значка ZFL, только в памяти, чтобы анимация закрытия сжимала последний экран приложения в его значок. Ничего не сохраняется и не отправляется.</string>
     <string name="tune_screen_corner">Угол на весь экран</string>
     <string name="tune_screen_corner_desc">Размер углов, когда карточка заполняет экран. Экран — как углы вашего телефона.</string>
     <string name="tune_corner_screen">Экран</string>

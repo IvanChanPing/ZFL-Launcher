@@ -423,6 +423,13 @@
     <string name="tune_close_color_full_desc" formatted="false">Al cerrar, la tarjeta mantiene el color de la app hasta encogerse a este tamaño (100% = pantalla completa).</string>
     <string name="tune_close_color_gone">Cierre: icono desde</string>
     <string name="tune_close_color_gone_desc">Al cerrar, la tarjeta vuelve a ser del todo el icono a este tamaño.</string>
+    <string name="tune_close_snapshot">Cerrar: última pantalla de la app</string>
+    <string name="tune_close_snapshot_desc">Al cerrar, la tarjeta empieza como una imagen de la última pantalla de la app y se encoge hasta el icono. Necesita el servicio de accesibilidad «Captura de cierre de ZFL».</string>
+    <string name="tune_close_snapshot_ready">Al cerrar, la tarjeta empieza como una imagen de la última pantalla de la app. El servicio de accesibilidad está activado.</string>
+    <string name="tune_close_snapshot_needed">Activa «Captura de cierre de ZFL» en Accesibilidad (Apps descargadas) para usarlo.</string>
+    <string name="tune_close_snapshot_open">Abrir ajustes de accesibilidad</string>
+    <string name="close_snapshot_title">Captura de cierre de ZFL</string>
+    <string name="close_snapshot_description">Toma imágenes de la app que abriste desde un icono de ZFL, solo en memoria, para que la animación de cierre encoja la última pantalla de la app hasta su icono. No se guarda ni se envía nada.</string>
     <string name="tune_screen_corner">Esquina a pantalla completa</string>
     <string name="tune_screen_corner_desc">Tamaño de las esquinas cuando la tarjeta llena la pantalla. Pantalla usa las esquinas de tu teléfono.</string>
     <string name="tune_corner_screen">Pantalla</string>

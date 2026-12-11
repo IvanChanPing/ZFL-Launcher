@@ -420,6 +420,13 @@
     <string name="tune_close_color_full_desc" formatted="false">Kapatırken kart bu boyuta küçülene kadar uygulama renginde kalır (%100 = tam ekran).</string>
     <string name="tune_close_color_gone">Kapatma: simge şu boyutta</string>
     <string name="tune_close_color_gone_desc">Kapatırken kart bu boyutta tamamen simgeye döner.</string>
+    <string name="tune_close_snapshot">Kapatma: uygulamanın son ekranı</string>
+    <string name="tune_close_snapshot_desc">Kapatırken kart, uygulamanın son ekranının bir resmi olarak başlar ve simgeye küçülür. “ZFL kapanış görüntüsü” erişilebilirlik hizmeti gerekir.</string>
+    <string name="tune_close_snapshot_ready">Kapatırken kart, uygulamanın son ekranının bir resmi olarak başlar. Erişilebilirlik hizmeti açık.</string>
+    <string name="tune_close_snapshot_needed">Bunu kullanmak için Erişilebilirlik ayarlarında (İndirilen uygulamalar) “ZFL kapanış görüntüsü”nü açın.</string>
+    <string name="tune_close_snapshot_open">Erişilebilirlik ayarlarını aç</string>
+    <string name="close_snapshot_title">ZFL kapanış görüntüsü</string>
+    <string name="close_snapshot_description">ZFL simgesinden açtığınız uygulamanın görüntülerini yalnızca bellekte alır; böylece kapanış animasyonu uygulamanın son ekranını simgesine küçültebilir. Hiçbir şey kaydedilmez veya gönderilmez.</string>
     <string name="tune_screen_corner">Tam ekran köşesi</string>
     <string name="tune_screen_corner_desc">Kart ekranı doldurduğunda köşe boyutu. Ekran, telefonunuzun köşelerine uyar.</string>
     <string name="tune_corner_screen">Ekran</string>

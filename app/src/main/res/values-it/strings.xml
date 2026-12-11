@@ -423,6 +423,13 @@
     <string name="tune_close_color_full_desc" formatted="false">In chiusura la scheda resta del colore dell’app finché non si riduce a questa dimensione (100% = schermo intero).</string>
     <string name="tune_close_color_gone">Chiusura: icona da</string>
     <string name="tune_close_color_gone_desc">In chiusura la scheda torna del tutto all’icona a questa dimensione.</string>
+    <string name="tune_close_snapshot">Chiusura: ultima schermata dell\'app</string>
+    <string name="tune_close_snapshot_desc">Alla chiusura, la scheda parte come immagine dell\'ultima schermata dell\'app e si rimpicciolisce nell\'icona. Richiede il servizio di accessibilità “Istantanea di chiusura ZFL”.</string>
+    <string name="tune_close_snapshot_ready">Alla chiusura, la scheda parte come immagine dell\'ultima schermata dell\'app. Il servizio di accessibilità è attivo.</string>
+    <string name="tune_close_snapshot_needed">Attiva “Istantanea di chiusura ZFL” nelle impostazioni di accessibilità (App scaricate) per usarlo.</string>
+    <string name="tune_close_snapshot_open">Apri impostazioni di accessibilità</string>
+    <string name="close_snapshot_title">Istantanea di chiusura ZFL</string>
+    <string name="close_snapshot_description">Scatta immagini dell\'app aperta da un\'icona ZFL, tenute solo in memoria, così l\'animazione di chiusura può rimpicciolire l\'ultima schermata dell\'app nella sua icona. Nulla viene salvato o inviato.</string>
     <string name="tune_screen_corner">Angolo a schermo intero</string>
     <string name="tune_screen_corner_desc">Dimensione degli angoli quando la scheda riempie lo schermo. Schermo usa gli angoli del telefono.</string>
     <string name="tune_corner_screen">Schermo</string>

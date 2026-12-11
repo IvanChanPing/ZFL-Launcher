@@ -419,6 +419,13 @@
     <string name="tune_close_color_full_desc" formatted="false">Beim Schließen behält die Karte die App-Farbe, bis sie auf diese Größe geschrumpft ist (100% = ganzer Bildschirm).</string>
     <string name="tune_close_color_gone">Schließen: Symbol ab</string>
     <string name="tune_close_color_gone_desc">Beim Schließen ist die Karte bei dieser Größe wieder ganz das Symbol.</string>
+    <string name="tune_close_snapshot">Schließen: letzter Bildschirm der App</string>
+    <string name="tune_close_snapshot_desc">Beim Schließen beginnt die Karte als Bild des letzten Bildschirms der App und schrumpft ins Symbol. Benötigt den Bedienungshilfe-Dienst „ZFL App-Schließbild“.</string>
+    <string name="tune_close_snapshot_ready">Beim Schließen beginnt die Karte als Bild des letzten Bildschirms der App. Der Bedienungshilfe-Dienst ist an.</string>
+    <string name="tune_close_snapshot_needed">Schalte „ZFL App-Schließbild“ in den Bedienungshilfen (Heruntergeladene Apps) ein, um dies zu nutzen.</string>
+    <string name="tune_close_snapshot_open">Bedienungshilfen öffnen</string>
+    <string name="close_snapshot_title">ZFL App-Schließbild</string>
+    <string name="close_snapshot_description">Macht Bilder der App, die du über ein ZFL-Symbol geöffnet hast, nur im Speicher, damit die Schließanimation den letzten Bildschirm der App in ihr Symbol schrumpfen kann. Nichts wird gespeichert oder gesendet.</string>
     <string name="tune_screen_corner">Ecke im Vollbild</string>
     <string name="tune_screen_corner_desc">Eckengröße, sobald die Karte den Bildschirm füllt. Bildschirm passt zu den Ecken deines Telefons.</string>
     <string name="tune_corner_screen">Bildschirm</string>

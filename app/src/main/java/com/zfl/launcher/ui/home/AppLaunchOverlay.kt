@@ -17,7 +17,9 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
@@ -27,6 +29,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.zfl.launcher.settings.LocalSettingsState
+import com.zfl.launcher.snapshot.CloseSnapshots
 import com.zfl.launcher.ui.shape.iconOutline
 import com.zfl.launcher.ui.theme.Tokens
 import kotlinx.coroutines.coroutineScope
@@ -174,6 +177,8 @@ internal fun AppLaunchOverlay() {
         val cover = maxOf(scaleX, scaleY)
         val artW = icon.width * cover
         val artH = icon.height * cover
+        // Animation tuning "Close: app's last screen": the closing card is the app's last screen.
+        val shot = if (target != null && tune.closeSnapshot) CloseSnapshots.frame else null
         translate(centerX - width / 2f, centerY - height / 2f) {
             clipPath(outline) {
                 if (tune.splashIconFit) {
@@ -191,6 +196,17 @@ internal fun AppLaunchOverlay() {
                         dstOffset = IntOffset(((width - fitW) / 2f).roundToInt(), ((height - fitH) / 2f).roundToInt()),
                         dstSize = IntSize(fitW.roundToInt().coerceAtLeast(1), fitH.roundToInt().coerceAtLeast(1)),
                     )
+                    if (shot != null) drawLastScreen(shot, width, height, fade)
+                } else if (shot != null) {
+                    // The icon underneath, the app's last screen on top fading into it.
+                    if (fade < 1f) {
+                        drawImage(
+                            pending.image,
+                            dstOffset = IntOffset(((width - artW) / 2f).roundToInt(), ((height - artH) / 2f).roundToInt()),
+                            dstSize = IntSize(artW.roundToInt().coerceAtLeast(1), artH.roundToInt().coerceAtLeast(1)),
+                        )
+                    }
+                    drawLastScreen(shot, width, height, fade)
                 } else {
                     if (fade < 1f) {
                         drawImage(
@@ -204,4 +220,23 @@ internal fun AppLaunchOverlay() {
             }
         }
     }
+}
+
+/**
+ * "Close: app's last screen": draws [shot] (a full-screen picture) into the card, cropped on the
+ * long axis like the icon art (never stretched), at [alpha] (the close colour fade: 1 while the
+ * card is large, 0 once it is the icon).
+ */
+private fun DrawScope.drawLastScreen(shot: ImageBitmap, width: Float, height: Float, alpha: Float) {
+    if (alpha <= 0f || shot.width <= 0 || shot.height <= 0) return
+    val scale = maxOf(width / shot.width, height / shot.height)
+    val srcW = (width / scale).roundToInt().coerceIn(1, shot.width)
+    val srcH = (height / scale).roundToInt().coerceIn(1, shot.height)
+    drawImage(
+        shot,
+        srcOffset = IntOffset((shot.width - srcW) / 2, (shot.height - srcH) / 2),
+        srcSize = IntSize(srcW, srcH),
+        dstSize = IntSize(width.roundToInt().coerceAtLeast(1), height.roundToInt().coerceAtLeast(1)),
+        alpha = alpha.coerceIn(0f, 1f),
+    )
 }

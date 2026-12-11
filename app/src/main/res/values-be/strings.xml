@@ -426,6 +426,13 @@
     <string name="tune_close_color_full_desc" formatted="false">Пры закрыцці картка застаецца колеру праграмы, пакуль не зменшыцца да гэтага памеру (100% = увесь экран).</string>
     <string name="tune_close_color_gone">Закрыццё: значок з</string>
     <string name="tune_close_color_gone_desc">Пры закрыцці картка цалкам становіцца значком на гэтым памеры.</string>
+    <string name="tune_close_snapshot">Закрыццё: апошні экран праграмы</string>
+    <string name="tune_close_snapshot_desc">Пры закрыцці картка пачынаецца як здымак апошняга экрана праграмы і сціскаецца ў значок. Патрэбна служба спецыяльных магчымасцей «Здымак закрыцця ZFL».</string>
+    <string name="tune_close_snapshot_ready">Пры закрыцці картка пачынаецца як здымак апошняга экрана праграмы. Служба спецыяльных магчымасцей уключана.</string>
+    <string name="tune_close_snapshot_needed">Уключыце «Здымак закрыцця ZFL» у наладах спецыяльных магчымасцей (Спампаваныя праграмы).</string>
+    <string name="tune_close_snapshot_open">Адкрыць спецыяльныя магчымасці</string>
+    <string name="close_snapshot_title">Здымак закрыцця ZFL</string>
+    <string name="close_snapshot_description">Робіць здымкі праграмы, адкрытай са значка ZFL, толькі ў памяці, каб анімацыя закрыцця сціскала апошні экран праграмы ў яе значок. Нічога не захоўваецца і не адпраўляецца.</string>
     <string name="tune_screen_corner">Вугал на ўвесь экран</string>
     <string name="tune_screen_corner_desc">Памер вуглоў, калі картка запаўняе экран. Экран — як вуглы вашага тэлефона.</string>
     <string name="tune_corner_screen">Экран</string>

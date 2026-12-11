@@ -423,6 +423,13 @@
     <string name="tune_close_color_full_desc" formatted="false">При затварању картица задржава боју апликације док се не смањи на ову величину (100% = цео екран).</string>
     <string name="tune_close_color_gone">Затварање: икона од</string>
     <string name="tune_close_color_gone_desc">При затварању картица се на овој величини потпуно враћа у икону.</string>
+    <string name="tune_close_snapshot">Затварање: последњи екран апликације</string>
+    <string name="tune_close_snapshot_desc">При затварању картица почиње као слика последњег екрана апликације и смањује се у икону. Потребна је услуга приступачности „ZFL снимак затварања“.</string>
+    <string name="tune_close_snapshot_ready">При затварању картица почиње као слика последњег екрана апликације. Услуга приступачности је укључена.</string>
+    <string name="tune_close_snapshot_needed">Укључите „ZFL снимак затварања“ у подешавањима приступачности (Преузете апликације) да бисте ово користили.</string>
+    <string name="tune_close_snapshot_open">Отвори подешавања приступачности</string>
+    <string name="close_snapshot_title">ZFL снимак затварања</string>
+    <string name="close_snapshot_description">Снима слике апликације отворене са ZFL иконе, само у меморији, да би анимација затварања смањила последњи екран апликације у њену икону. Ништа се не чува нити шаље.</string>
     <string name="tune_screen_corner">Угао преко целог екрана</string>
     <string name="tune_screen_corner_desc">Величина углова када картица испуни екран. Екран прати углове вашег телефона.</string>
     <string name="tune_corner_screen">Екран</string>

@@ -44,10 +44,10 @@ class LaunchTuningTest {
             closeMs = 800f, closeX1 = 0.1f, closeY1 = 0.2f, closeX2 = 0.8f, closeY2 = 0.9f,
             colorStart = 0.35f, colorEnd = 0.75f, closeColorFull = 0.4f, closeColorGone = 0.15f,
             screenCornerDp = 32f, iconTime = 1.5f, iconSpread = 1.25f, dockDelayMs = 450f,
-            perRingClose = true, splashIconFit = true, splashIconDp = 180f,
+            perRingClose = true, splashIconFit = true, splashIconDp = 180f, closeSnapshot = true,
         )
         val stored = tuning.storedValues()
-        assertEquals(ranges.keys + setOf("tune_per_ring_close", "tune_splash_fit"), stored.keys)
+        assertEquals(ranges.keys + setOf("tune_per_ring_close", "tune_splash_fit", "tune_close_snapshot"), stored.keys)
         assertEquals(tuning, LaunchTuning.fromStored(stored))
     }
 
@@ -64,7 +64,7 @@ class LaunchTuningTest {
                 "tune_close_color_full" to 0.51f, "tune_close_color_gone" to 0.22f,
                 "tune_screen_corner" to 0f, "tune_icon_time" to 1f, "tune_icon_spread" to 1f,
                 "tune_dock_delay" to 300f, "tune_per_ring_close" to false,
-                "tune_splash_fit" to false, "tune_splash_icon" to 216f,
+                "tune_splash_fit" to false, "tune_splash_icon" to 216f, "tune_close_snapshot" to false,
             ),
             defaults.storedValues(),
         )

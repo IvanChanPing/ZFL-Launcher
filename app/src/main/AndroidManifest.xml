@@ -48,6 +48,20 @@
             <meta-data android:name="android.accessibilityservice" android:resource="@xml/island_window_service" />
         </service>
 
+        <!-- Optional "ZFL app close snapshot", turned on by the user: screenshots of the app opened
+             from a ZFL icon, kept in memory for the close animation only. Separate from Island so
+             Island still cannot read the screen. -->
+        <service
+            android:name=".snapshot.CloseSnapshotService"
+            android:label="@string/close_snapshot_title"
+            android:exported="false"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/close_snapshot_service" />
+        </service>
+
         <service
             android:name=".island.IslandListenerService"
             android:label="@string/island_title"

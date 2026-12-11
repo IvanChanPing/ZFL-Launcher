@@ -422,6 +422,13 @@
     <string name="tune_close_color_full_desc" formatted="false">Ao fechar, o cartão mantém a cor da aplicação até encolher para este tamanho (100% = ecrã inteiro).</string>
     <string name="tune_close_color_gone">Fecho: ícone a partir de</string>
     <string name="tune_close_color_gone_desc">Ao fechar, o cartão volta totalmente ao ícone neste tamanho.</string>
+    <string name="tune_close_snapshot">Fechar: última tela do app</string>
+    <string name="tune_close_snapshot_desc">Ao fechar, o cartão começa como uma imagem da última tela do app e encolhe até o ícone. Precisa do serviço de acessibilidade “Captura de fechamento do ZFL”.</string>
+    <string name="tune_close_snapshot_ready">Ao fechar, o cartão começa como uma imagem da última tela do app. O serviço de acessibilidade está ativado.</string>
+    <string name="tune_close_snapshot_needed">Ative “Captura de fechamento do ZFL” nas configurações de acessibilidade (Apps baixados) para usar isto.</string>
+    <string name="tune_close_snapshot_open">Abrir configurações de acessibilidade</string>
+    <string name="close_snapshot_title">Captura de fechamento do ZFL</string>
+    <string name="close_snapshot_description">Tira imagens do app aberto a partir de um ícone do ZFL, guardadas só na memória, para que a animação de fechamento encolha a última tela do app até o ícone. Nada é salvo nem enviado.</string>
     <string name="tune_screen_corner">Canto em ecrã inteiro</string>
     <string name="tune_screen_corner_desc">Tamanho dos cantos quando o cartão enche o ecrã. Ecrã usa os cantos do seu telemóvel.</string>
     <string name="tune_corner_screen">Ecrã</string>

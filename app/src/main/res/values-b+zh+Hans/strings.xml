@@ -416,6 +416,13 @@
     <string name="tune_close_color_full_desc" formatted="false">关闭时，卡片保持应用颜色，直到缩小到这个大小（100% = 全屏）。</string>
     <string name="tune_close_color_gone">关闭：图标出现于</string>
     <string name="tune_close_color_gone_desc">关闭时，卡片在这个大小时完全变回图标。</string>
+    <string name="tune_close_snapshot">关闭：应用的最后画面</string>
+    <string name="tune_close_snapshot_desc">关闭时，卡片从应用最后画面的图片开始并缩回图标。需要“ZFL 关闭快照”无障碍服务。</string>
+    <string name="tune_close_snapshot_ready">关闭时，卡片从应用最后画面的图片开始。无障碍服务已开启。</string>
+    <string name="tune_close_snapshot_needed">请在无障碍设置（已下载的应用）中开启“ZFL 关闭快照”以使用此功能。</string>
+    <string name="tune_close_snapshot_open">打开无障碍设置</string>
+    <string name="close_snapshot_title">ZFL 关闭快照</string>
+    <string name="close_snapshot_description">仅在内存中拍摄从 ZFL 图标打开的应用画面，让关闭动画能把应用的最后画面缩回图标。不会保存或发送任何内容。</string>
     <string name="tune_screen_corner">全屏圆角</string>
     <string name="tune_screen_corner_desc">卡片铺满屏幕时的圆角大小。屏幕表示与手机屏幕圆角一致。</string>
     <string name="tune_corner_screen">屏幕</string>
